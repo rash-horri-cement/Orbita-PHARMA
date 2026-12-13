@@ -90,3 +90,15 @@ The API and integration documents are contracts for future implementation; they 
 - CI workflow: `.github/workflows/backend-tests.yml`
 
 Run locally from the repository root with `uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000` after installing `backend/requirements.txt`. The API is read-only, demo-only and uses synthetic fixtures. It refuses to start with `DEMO_MODE=false`. It has no production authentication, database integration or plant connection.
+
+
+### Open the API-connected demo console
+
+1. Start the API from the repository root:
+   `pip install -r backend/requirements.txt`
+   `uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000`
+2. In a second terminal, serve the frontend:
+   `python -m http.server 5500 --directory frontend --bind 127.0.0.1`
+3. Open `http://127.0.0.1:5500/api-console.html` and select **Connect / Refresh**.
+
+The console reads the demo API and displays site, line, equipment, event and telemetry records. The API CORS allowlist includes only the local frontend origins on port 5500 by default. Keep both services bound to loopback for the demo.
