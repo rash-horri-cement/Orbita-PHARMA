@@ -37,3 +37,14 @@ No direct browser-to-PLC connection. Orbita is not a replacement for validated M
 
 ## Disclaimer
 Concept demonstration only. No equipment control, batch release, quality approval or claim of GMP / 21 CFR Part 11 compliance.
+
+
+## Current prototype modules
+- Executive overview: `frontend/index.html`
+- Plant monitoring center and clickable equipment detail: `frontend/areas/plant-monitor.html`
+- Solid dose, liquids and sterile injectable area pages: `frontend/areas/`
+- Reports and analytics: `frontend/areas/reports-analytics.html`
+- PostgreSQL starter schema and monitoring migration: `database/`
+- SCADA tag mapping and KPI/data dictionary: `docs/`
+
+All dashboards use synthetic demonstration values. The prototype is not connected to a live plant, is not a validated GxP system, and must not be used for batch release, product quality decisions or equipment control.
