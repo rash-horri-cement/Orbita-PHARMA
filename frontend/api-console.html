@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ORBITA PHARMA | API Integration Console</title>
+<style>
+:root{--navy:#10263f;--blue:#2878b9;--cyan:#54b7cf;--bg:#f2f6fa;--ink:#172b40;--muted:#718397;--line:#e4ebf1;--green:#199b75;--amber:#d99524;--red:#d34d55}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,Segoe UI,Arial,sans-serif}.top{background:var(--navy);color:white;padding:18px 26px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:800;letter-spacing:2px}.brand small{display:block;color:#9bb8cc;font-size:9px;letter-spacing:1.3px}.top a{color:#bde8f0;text-decoration:none;font-size:12px}.wrap{max-width:1250px;margin:26px auto;padding:0 18px}.head{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;flex-wrap:wrap;margin-bottom:18px}.eyebrow{font-size:10px;color:var(--blue);font-weight:800;letter-spacing:1.7px}h1{font-size:25px;margin:4px 0}.muted{color:var(--muted);font-size:12px}.banner{background:#fff5e3;border:1px solid #f1dfb8;color:#8d620f;border-radius:10px;padding:12px 14px;font-size:11px;margin:14px 0}.card{background:white;border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}.controls{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.controls input{min-width:260px;flex:1;border:1px solid var(--line);border-radius:7px;padding:10px;font:inherit;font-size:12px}.btn{border:0;background:var(--blue);color:white;padding:10px 15px;border-radius:7px;font-weight:700;cursor:pointer}.status{font-size:11px;font-weight:800;padding:6px 10px;border-radius:20px;background:#eef2f5;color:#607080}.status.ok{background:#e8f6f0;color:#16815e}.status.bad{background:#fff0f0;color:#b83f49}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.metric{background:#f8fafc;border:1px solid var(--line);border-radius:9px;padding:13px}.metric small{display:block;color:var(--muted);font-size:10px}.metric b{font-size:23px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}.card h2{font-size:13px;margin:0 0 12px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:11px}th,td{text-align:left;padding:9px;border-bottom:1px solid #edf1f5;white-space:nowrap}th{color:var(--muted);font-weight:700;background:#f8fafc}.empty{color:var(--muted);font-size:11px;padding:14px 0}.foot{text-align:right;color:#8b9aaa;font-size:10px;margin:16px 0}@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}}@media(max-width:480px){.grid{grid-template-columns:1fr 1fr}.wrap{padding:0 10px}.top{padding:15px}}
+</style></head><body>
+<header class="top"><div class="brand">ORBITA <small>PHARMA INTELLIGENCE</small></div><a href="index.html">← Executive Overview</a></header>
+<main class="wrap"><div class="head"><div><div class="eyebrow">ENGINEERING WORKSPACE</div><h1>API Integration Console</h1><div class="muted">Read-only data view from the local Orbita demo service.</div></div><span class="status" id="connection">NOT CHECKED</span></div>
+<div class="banner"><b>DEMO ONLY · SYNTHETIC DATA.</b> This console is not connected to a pharmaceutical plant. Do not enter production endpoints or credentials. No control-system commands or write operations are available.</div>
+<section class="card"><div class="controls"><input id="apiBase" value="http://127.0.0.1:8000" aria-label="API base URL"><button class="btn" id="refresh">Connect / Refresh</button><span class="muted" id="updated">Waiting for connection</span></div></section>
+<section class="grid" aria-live="polite"><div class="metric"><small>Sites</small><b id="siteCount">—</b></div><div class="metric"><small>Production lines</small><b id="lineCount">—</b></div><div class="metric"><small>Equipment assets</small><b id="assetCount">—</b></div><div class="metric"><small>Open events</small><b id="eventCount">—</b></div></section>
+<section class="cols" style="margin-top:14px"><div class="card"><h2>Production lines</h2><div class="tablewrap" id="lines"><div class="empty">Connect to the local API to load lines.</div></div></div><div class="card"><h2>Equipment register</h2><div class="tablewrap" id="equipment"><div class="empty">Connect to the local API to load assets.</div></div></div><div class="card"><h2>Events & alarms</h2><div class="tablewrap" id="events"><div class="empty">Connect to the local API to load events.</div></div></div><div class="card"><h2>Telemetry observations</h2><div class="tablewrap" id="telemetry"><div class="empty">Connect to the local API to load observations.</div></div></div></section>
+<div class="foot">ORBΙTA PHARMA · LOCAL API DEMONSTRATOR · SYNTHETIC RECORDS ONLY</div></main>
+<script>
+const $=id=>document.getElementById(id);
+const esc=value=>String(value??"—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function table(rows,columns){if(!rows.length)return '<div class="empty">No records returned.</div>';return '<table><thead><tr>'+columns.map(c=>'<th>'+esc(c.label)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+columns.map(c=>'<td>'+esc(row[c.key])+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+async function load(){
+ const base=$("apiBase").value.trim().replace(/\/$/,"");
+ if(!/^https?:\/\//i.test(base)){ $("connection").className="status bad";$("connection").textContent="INVALID URL";return; }
+ $("connection").className="status";$("connection").textContent="CONNECTING…";
+ try{
+  const get=async path=>{const response=await fetch(base+path,{headers:{Accept:"application/json"}});if(!response.ok)throw new Error("API returned HTTP "+response.status);return response.json()};
+  const health=await get("/api/v1/health");
+  if(health.meta?.dataMode!=="synthetic"||health.meta?.demoOnly!==true)throw new Error("The endpoint did not identify itself as the synthetic demo API.");
+  const sites=(await get("/api/v1/sites")).data||[];
+  const site=sites[0];if(!site)throw new Error("No demo site was returned.");
+  const id=encodeURIComponent(site.id);
+  const [lines,equipment,events,telemetry]=await Promise.all([
+   get("/api/v1/sites/"+id+"/lines"),get("/api/v1/sites/"+id+"/equipment"),get("/api/v1/sites/"+id+"/events"),get("/api/v1/sites/"+id+"/telemetry")
+  ]);
+  $("siteCount").textContent=sites.length;$("lineCount").textContent=lines.data.length;$("assetCount").textContent=equipment.data.length;$("eventCount").textContent=events.data.length;
+  $("lines").innerHTML=table(lines.data,[{key:"code",label:"Code"},{key:"name",label:"Line"},{key:"state",label:"State"}]);
+  $("equipment").innerHTML=table(equipment.data,[{key:"assetCode",label:"Asset"},{key:"name",label:"Equipment"},{key:"state",label:"State"}]);
+  $("events").innerHTML=table(events.data,[{key:"severity",label:"Severity"},{key:"title",label:"Event"},{key:"status",label:"Status"}]);
+  $("telemetry").innerHTML=table(telemetry.data,[{key:"tagCode",label:"Tag"},{key:"value",label:"Value"},{key:"unit",label:"Unit"},{key:"qualityCode",label:"Quality"}]);
+  $("connection").className="status ok";$("connection").textContent="CONNECTED · SYNTHETIC";
+  $("updated").textContent="Site: "+site.name+" · Updated "+new Date().toLocaleTimeString();
+ }catch(error){$("connection").className="status bad";$("connection").textContent="OFFLINE / ERROR";$("updated").textContent=error.message}
+}
+$("refresh").addEventListener("click",load);
+</script></body></html>
