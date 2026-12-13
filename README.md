@@ -81,3 +81,12 @@ The pilot plan defines scope, roles, data prerequisites, security boundaries, ac
 - GitHub Actions validation workflow: .github/workflows/validate.yml
 
 The API and integration documents are contracts for future implementation; they do not mean a running backend, identity provider, connector or production security control is currently deployed.
+
+
+## Executable local demo API
+- FastAPI service: `backend/app/main.py`
+- Setup and endpoints: `backend/README.md`
+- Automated API tests: `backend/tests/test_api.py`
+- CI workflow: `.github/workflows/backend-tests.yml`
+
+Run locally from the repository root with `uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000` after installing `backend/requirements.txt`. The API is read-only, demo-only and uses synthetic fixtures. It refuses to start with `DEMO_MODE=false`. It has no production authentication, database integration or plant connection.
