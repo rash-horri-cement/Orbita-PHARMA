@@ -10,7 +10,7 @@ def test_health_declares_demo_mode():
     assert response.status_code == 200
     body = response.json()
     assert body["meta"]["dataMode"] == "synthetic"
-    assert body["data"]["demoOnly"] is True
+    assert body["meta"]["demoOnly"] is True
 
 def test_site_and_overview_are_available():
     sites = client.get("/api/v1/sites").json()["data"]
