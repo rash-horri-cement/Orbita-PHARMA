@@ -64,3 +64,9 @@ The portfolio page contains illustrative sample sites only. Group/site authoriza
 - Environmental and utility data model: database/migrations/003_environment_utilities.sql
 
 These modules are demonstrator screens with synthetic values. The new migration is a design artifact and has not been executed or validated against a production database.
+
+## Factory-facing pilot package
+- Factory discovery and pilot plan: docs/FACTORY-PILOT-PLAN.md
+- Live-demo walkthrough and pre-meeting checklist: docs/DEMO-WALKTHROUGH.md
+
+The pilot plan defines scope, roles, data prerequisites, security boundaries, acceptance criteria and commercial-estimation inputs. It is a proposal template, not an agreed customer schedule or price.
