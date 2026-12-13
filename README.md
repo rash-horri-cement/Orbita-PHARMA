@@ -70,3 +70,14 @@ These modules are demonstrator screens with synthetic values. The new migration 
 - Live-demo walkthrough and pre-meeting checklist: docs/DEMO-WALKTHROUGH.md
 
 The pilot plan defines scope, roles, data prerequisites, security boundaries, acceptance criteria and commercial-estimation inputs. It is a proposal template, not an agreed customer schedule or price.
+
+## Security and integration engineering package
+- API design contract: docs/API-CONTRACT.md
+- OT read-only integration standard: docs/OT-READONLY-INTEGRATION.md
+- Proposed role/access matrix: docs/ROLE-ACCESS-MATRIX.md
+- Security/access/audit migration draft: database/migrations/004_security_access_audit.sql
+- Implementation status and remaining gates: docs/IMPLEMENTATION-STATUS.md
+- Dependency-free structural validation: scripts/validate_project.py
+- GitHub Actions validation workflow: .github/workflows/validate.yml
+
+The API and integration documents are contracts for future implementation; they do not mean a running backend, identity provider, connector or production security control is currently deployed.
