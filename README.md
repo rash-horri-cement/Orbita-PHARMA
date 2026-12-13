@@ -48,3 +48,10 @@ Concept demonstration only. No equipment control, batch release, quality approva
 - SCADA tag mapping and KPI/data dictionary: `docs/`
 
 All dashboards use synthetic demonstration values. The prototype is not connected to a live plant, is not a validated GxP system, and must not be used for batch release, product quality decisions or equipment control.
+
+
+## Holding / multi-site module
+- Holding portfolio overview: `frontend/areas/holding-overview.html`
+- Holding group and site membership migration: `database/migrations/002_holding_multisite.sql`
+
+The portfolio page contains illustrative sample sites only. Group/site authorization must be implemented and tested server-side before real multi-tenant deployment.
