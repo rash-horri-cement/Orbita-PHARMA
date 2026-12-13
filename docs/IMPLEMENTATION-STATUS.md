@@ -10,13 +10,16 @@
 - Environmental / HVAC and utilities / energy demonstrators.
 - Presentation Center.
 - Local FastAPI demo service with read-only site, area, line, equipment, event and telemetry endpoints.
-- API tests and a dedicated GitHub Actions backend test workflow.
+- API tests and GitHub Actions backend test workflow.
+- Automated PostgreSQL schema/migration smoke test covering the base schema and migrations 001–004.
+- Database test verifies required tables, permission seed data and append-only audit trigger behavior.
 
 All operational values remain synthetic. The API explicitly labels every response as synthetic and demo-only.
 
 ## Data model artifacts
 - Base PostgreSQL schema and migrations 001–004.
-- Migration files are design artifacts and have not been executed against PostgreSQL. Dependency review, migration-order testing, rollback testing and database security review remain open.
+- CI applies these scripts in order to a disposable PostgreSQL 16 service. This is a migration smoke test, not production migration approval.
+- Migration files remain design artifacts until reviewed, versioned migration tooling, rollback strategy, backup/restore, performance and database security reviews are completed for the target site.
 
 ## Not yet implemented / not yet evidenced
 - Production backend and database integration.
@@ -31,7 +34,7 @@ All operational values remain synthetic. The API explicitly labels every respons
 See `backend/README.md`. Start only on loopback (`127.0.0.1`). The API is read-only and refuses non-demo mode. It is not to be connected to production or OT networks.
 
 ## Next engineering increments
-1. Add PostgreSQL-backed repository layer and disposable-database migration tests.
+1. Add a PostgreSQL-backed repository layer only after migration smoke tests and database access patterns are reviewed.
 2. Implement OIDC using the customer's approved identity provider and enforce site/group grants.
 3. Add a connector simulator that emits explicitly synthetic, quality-tagged observations.
 4. Connect selected dashboard cards to the API.
