@@ -1,0 +1,102 @@
+{
+  "notice": "SYNTHETIC DEMO DATA — NOT CONNECTED TO A REAL PHARMACEUTICAL SITE",
+  "site": "DEMO-CAMPUS-01",
+  "kpis": {
+    "availabilityPct": 92.4,
+    "plannedOutputAttainmentPct": 87.8,
+    "activeAlarms": 4,
+    "openDowntimeEvents": 2,
+    "openQualityEventReferences": 3
+  },
+  "areas": [
+    {
+      "domain": "solid_dose",
+      "name": "Solid Dose",
+      "lines": 3
+    },
+    {
+      "domain": "liquids",
+      "name": "Liquids",
+      "lines": 2
+    },
+    {
+      "domain": "sterile_injectables",
+      "name": "Sterile Injectables",
+      "lines": 2
+    }
+  ],
+  "lines": [
+    {
+      "code": "SOL-01",
+      "name": "Tablet Compression",
+      "domain": "Solid Dose",
+      "state": "running",
+      "outputAttainmentPct": 91
+    },
+    {
+      "code": "SOL-02",
+      "name": "Capsule Filling",
+      "domain": "Solid Dose",
+      "state": "running",
+      "outputAttainmentPct": 86
+    },
+    {
+      "code": "LIQ-01",
+      "name": "Syrup Preparation & Filling",
+      "domain": "Liquids",
+      "state": "idle",
+      "outputAttainmentPct": 0
+    },
+    {
+      "code": "LIQ-02",
+      "name": "Oral Suspension",
+      "domain": "Liquids",
+      "state": "running",
+      "outputAttainmentPct": 88
+    },
+    {
+      "code": "STR-01",
+      "name": "Vial Filling",
+      "domain": "Sterile Injectables",
+      "state": "attention",
+      "outputAttainmentPct": 74
+    },
+    {
+      "code": "STR-02",
+      "name": "Ampoule Line",
+      "domain": "Sterile Injectables",
+      "state": "running",
+      "outputAttainmentPct": 83
+    }
+  ],
+  "alarms": [
+    {
+      "severity": "critical",
+      "title": "Environmental parameter deviation",
+      "area": "Sterile Suite A",
+      "time": "14:32",
+      "status": "Active"
+    },
+    {
+      "severity": "warning",
+      "title": "Line speed below demo target",
+      "area": "Tablet Compression",
+      "time": "14:18",
+      "status": "Active"
+    },
+    {
+      "severity": "warning",
+      "title": "Utility trend requires review",
+      "area": "Utilities",
+      "time": "13:56",
+      "status": "Acknowledged"
+    },
+    {
+      "severity": "info",
+      "title": "Planned maintenance reminder",
+      "area": "Capsule Filling",
+      "time": "12:40",
+      "status": "Active"
+    }
+  ]
+}
