@@ -1,1 +1,39 @@
-# Orbita-PHARMA
+# ORBITA PHARMA
+**Integrated Pharmaceutical Intelligence & Monitoring Platform**
+
+A multi-site operations visibility platform for solid-dose, liquid, and sterile injectable manufacturing.
+
+> **Prototype status:** synthetic demo data only. This repository is not connected to a production system and is not validated for GxP use.
+
+## Scope
+- Executive overview across sites and manufacturing areas
+- Solid-dose, liquid, and sterile injectable line monitoring
+- Equipment state, downtime, alarms, utility and environmental trends
+- Batch and quality-event references (read-only overview)
+- Role-aware views and auditability foundations
+- Approved industrial integration boundary for SCADA/Historian sources
+
+## Architecture principles
+1. Keep PLC/SCADA control functions separate from this application.
+2. Default to read-only data acquisition through an approved industrial gateway.
+3. Use a historian/time-series store for high-frequency telemetry.
+4. Use PostgreSQL for application entities, configuration, events and reporting metadata.
+5. Label all synthetic values clearly; never present them as plant facts.
+6. GxP suitability requires defined intended use, risk assessment, validation and site Quality approval.
+
+## Repository layout
+- `frontend/` — browser prototype
+- `database/` — PostgreSQL schema
+- `docs/` — architecture, security and integration notes
+- `sample-data/` — synthetic demo fixtures
+
+## Run
+Open `frontend/index.html` in a modern browser. No backend or plant connection is required for the initial demo.
+
+## Planned integration
+PLC / DCS / SCADA → site-approved read-only gateway (e.g. OPC UA where supported) → historian / integration service → application API → dashboard.
+
+No direct browser-to-PLC connection. Orbita is not a replacement for validated MES, QMS, LIMS, EMS, BMS, SCADA or ERP, and does not make product-release decisions.
+
+## Disclaimer
+Concept demonstration only. No equipment control, batch release, quality approval or claim of GMP / 21 CFR Part 11 compliance.
