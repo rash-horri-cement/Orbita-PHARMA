@@ -55,3 +55,12 @@ All dashboards use synthetic demonstration values. The prototype is not connecte
 - Holding group and site membership migration: `database/migrations/002_holding_multisite.sql`
 
 The portfolio page contains illustrative sample sites only. Group/site authorization must be implemented and tested server-side before real multi-tenant deployment.
+
+## Expanded modules and presentation
+- Environment & HVAC: frontend/areas/environment-hvac.html
+- Utilities & Energy: frontend/areas/utilities-energy.html
+- Presentation Center / pilot proposal: frontend/areas/presentation.html
+- International design benchmark: docs/INTERNATIONAL-BENCHMARK.md
+- Environmental and utility data model: database/migrations/003_environment_utilities.sql
+
+These modules are demonstrator screens with synthetic values. The new migration is a design artifact and has not been executed or validated against a production database.
