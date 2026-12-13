@@ -2,9 +2,6 @@ name: Deploy Orbita Pharma Web Demo
 on:
   push:
     branches: [main, master]
-    paths:
-      - "frontend/**"
-      - ".github/workflows/deploy-pages.yml"
   workflow_dispatch:
 
 permissions:
@@ -35,7 +32,6 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: frontend
-
   deploy:
     environment:
       name: github-pages
