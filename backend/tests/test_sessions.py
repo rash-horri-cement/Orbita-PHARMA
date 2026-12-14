@@ -31,11 +31,11 @@ class FakeConnection:
     def execute(self, query, params):
         sql = " ".join(query.split())
         if sql.startswith("INSERT INTO app_sessions"):
-            digest, user_id, created, expires, selected_user = params
+            digest, created, expires, selected_user = params
             if selected_user != USER_ID or not self.user_active:
                 return Cursor(rowcount=0)
             self.rows[digest] = {
-                "user_id": user_id, "created_at": created, "expires_at": expires,
+                "user_id": selected_user, "created_at": created, "expires_at": expires,
                 "revoked_at": None,
             }
             return Cursor(rowcount=1)
