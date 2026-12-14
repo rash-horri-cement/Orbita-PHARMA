@@ -6,6 +6,7 @@ The caller must validate the login transaction and provide its expected nonce.
 """
 from __future__ import annotations
 
+import hmac
 import os
 from dataclasses import dataclass
 from typing import Any, Mapping
@@ -36,7 +37,7 @@ class OIDCSettings:
             )
         if not issuer.startswith("https://") or not jwks_url.startswith("https://"):
             raise OIDCVerificationError("OIDC issuer and JWKS URL must use HTTPS")
-        return cls(issuer=issuer.rstrip("/"), audience=audience, jwks_url=jwks_url)
+        return cls(issuer=issuer, audience=audience, jwks_url=jwks_url)
 
 
 @dataclass(frozen=True)
@@ -99,7 +100,7 @@ def verify_id_token(
             "Unable to retrieve a trusted OIDC signing key"
         ) from exc
 
-    if claims.get("nonce") != expected_nonce:
+    if not hmac.compare_digest(str(claims.get("nonce", "")), expected_nonce):
         raise OIDCVerificationError("OIDC nonce mismatch")
 
     audiences = claims.get("aud")
@@ -111,6 +112,8 @@ def verify_id_token(
         raise OIDCVerificationError("Invalid audience claim")
 
     if len(audience_values) > 1 and claims.get("azp") != settings.audience:
+        raise OIDCVerificationError("Invalid authorized party claim")
+    if "azp" in claims and claims.get("azp") != settings.audience:
         raise OIDCVerificationError("Invalid authorized party claim")
 
     subject = claims.get("sub")
