@@ -25,3 +25,11 @@ Never construct a snapshot from browser-supplied identity, role, permission, sit
 ## Remaining production work
 
 No OIDC adapter, database repository, FastAPI authentication dependency, per-route enforcement, session revocation, runtime DB grants or immutable external audit sink is implemented here. The existing API remains demo-only and refuses DEMO_MODE=false. Do not deploy this policy module as proof of production authentication or GxP compliance.
+
+## PostgreSQL snapshot adapter
+
+`backend/app/security/authorization_repository.py` loads a fresh snapshot from PostgreSQL using a verified external identity subject. It resolves the local active user, scoped grants, active roles, permission mappings, active sites/groups and the explicit site-to-group mapping. Role and grant revocation flags are stored in the security migration. The adapter does not validate OIDC tokens and must only be called after a trusted identity layer has verified issuer, audience, signature, expiry and nonce.
+
+The database-backed migration smoke test now creates a group-scoped grant, maps one site to that group and verifies that the permission reaches only that site. It also verifies that a permission absent from the role catalogue remains denied.
+
+Do not cache snapshots across requests until revocation and cache-invalidation behavior has been designed and tested. Database errors must fail the request closed; they must never fall back to demo or permissive access.
