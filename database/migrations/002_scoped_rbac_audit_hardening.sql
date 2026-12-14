@@ -29,8 +29,9 @@ CREATE TABLE IF NOT EXISTS holding_group_sites (
  PRIMARY KEY(group_id, site_id)
 );
 
--- Replace the old composite key: PostgreSQL implicitly makes all primary-key
--- columns NOT NULL, which prevented global (NULL site_id) role assignments.
+-- Replace the old composite key. PostgreSQL leaves the former PK columns NOT
+-- NULL after dropping the key, so site_id must explicitly become nullable to
+-- represent approved global and holding-group grants.
 ALTER TABLE user_role_assignments
  ADD COLUMN IF NOT EXISTS id UUID DEFAULT gen_random_uuid();
 UPDATE user_role_assignments SET id = gen_random_uuid() WHERE id IS NULL;
@@ -39,10 +40,13 @@ ALTER TABLE user_role_assignments
  DROP CONSTRAINT IF EXISTS user_role_assignments_pkey;
 ALTER TABLE user_role_assignments
  ADD CONSTRAINT user_role_assignments_pkey PRIMARY KEY(id);
+ALTER TABLE user_role_assignments ALTER COLUMN site_id DROP NOT NULL;
 ALTER TABLE user_role_assignments
  ADD COLUMN IF NOT EXISTS group_id UUID REFERENCES holding_groups(id) ON DELETE RESTRICT;
 ALTER TABLE user_role_assignments
  ADD COLUMN IF NOT EXISTS created_at TIMESTAMPTZ NOT NULL DEFAULT now();
+ALTER TABLE user_role_assignments
+ DROP CONSTRAINT IF EXISTS user_role_assignments_one_scope;
 ALTER TABLE user_role_assignments
  ADD CONSTRAINT user_role_assignments_one_scope
  CHECK (NOT (site_id IS NOT NULL AND group_id IS NOT NULL));
