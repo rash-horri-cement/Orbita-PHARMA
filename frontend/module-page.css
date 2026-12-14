@@ -1,0 +1,9 @@
+:root{font-family:Tahoma,"Segoe UI",Arial,sans-serif}
+html,body{font-family:Tahoma,"Segoe UI",Arial,sans-serif!important;direction:rtl}
+#orbita-sidebar{font-family:Tahoma,"Segoe UI",Arial,sans-serif!important}
+#orbita-sidebar .nav-group{display:flex;flex-direction:column;gap:2px;margin:0 0 8px}
+#orbita-sidebar .nav-group-title{color:#7894aa;font-size:10px;font-weight:700;padding:10px 10px 5px;line-height:1.6}
+#orbita-sidebar .nav a{font-family:Tahoma,"Segoe UI",Arial,sans-serif!important;font-size:12px!important;line-height:1.7!important;min-height:39px!important}
+#orbita-sidebar .brand small{font-family:Tahoma,"Segoe UI",Arial,sans-serif!important;font-size:9px!important;letter-spacing:0!important}
+#orbita-sidebar .sidefoot{font-family:Tahoma,"Segoe UI",Arial,sans-serif!important;line-height:1.9!important}
+@media(max-width:760px){#orbita-sidebar .nav a{font-size:10px!important;line-height:1.65!important;min-height:37px!important}#orbita-sidebar .nav-group-title{font-size:9px!important;padding:8px 5px 4px}}
