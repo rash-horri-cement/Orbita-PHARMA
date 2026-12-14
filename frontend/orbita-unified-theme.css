@@ -1,7 +1,7 @@
 /* ORBITA PHARMA — unified soft-green visual system */
-:root{--orb-bg:#f2f7f3;--orb-surface:#ffffff;--orb-panel:#f6faf7;--orb-line:#dce9df;--orb-ink:#263d32;--orb-muted:#718579;--orb-primary:#47785b;--orb-accent:#83ad91;--orb-good:#3f8965;--orb-warn:#b48a45;--orb-bad:#b85f65}
+:root{--orb-bg:#f2f7f3;--orb-surface:#ffffff;--orb-panel:#f6faf7;--orb-line:#dce9df;--orb-ink:#263d32;--orb-muted:#718579;--orb-primary:#47785B;--orb-accent:#83ad91;--orb-good:#3f8965;--orb-warn:#b48a45;--orb-bad:#b85f65}
 html,body{background:var(--orb-bg)!important;color:var(--orb-ink)!important}
-body{--bg:#f2f7f3!important;--ink:#263d32!important;--muted:#718579!important;--line:#dce9df!important;--blue:#47785b!important;--cyan:#83ad91!important;--green:#3f8965!important}
+body{--bg:#f2f7f3!important;--ink:#263d32!important;--muted:#718579!important;--line:#dce9df!important;--blue:#47785B!important;--cyan:#83ad91!important;--green:#3f8965!important}
 .content,.module-content{background:transparent!important}
 .side{background:linear-gradient(180deg,#244b37,#183a2b)!important}
 .top,.topbar,.header,.toolbar{background:#fff!important;border-color:var(--orb-line)!important}
@@ -19,7 +19,7 @@ body{--bg:#f2f7f3!important;--ink:#263d32!important;--muted:#718579!important;--
 .bar,.scada-bar{background:#e6efe8!important}
 .bar span,.scada-bar i{background:linear-gradient(90deg,#56866a,#91b99a)!important}
 .eyebrow,.module-eyebrow{color:var(--orb-primary)!important}
-.pill.info,.demo-pill,.sample-tag,.orbita-line-tag{background:#edf5ee!important;color:#47785b!important}
+.pill.info,.demo-pill,.sample-tag,.orbita-line-tag{background:#edf5ee!important;color:#47785B!important}
 .pill.warn,.module-note{background:#faf5e9!important;color:#87682f!important}
 input,select,textarea,.select,.filters select{background:#fff!important;border-color:var(--orb-line)!important;color:var(--orb-ink)!important}
 table th{background:#f0f6f1!important;color:#687d70!important}
