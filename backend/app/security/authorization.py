@@ -41,13 +41,13 @@ def is_authorized(
     now: datetime | None = None,
 ) -> bool:
     """Return True only when an active role grants permission at exact scope."""
-    if snapshot is None or not snapshot.subject or not snapshot.user_active:
+    if snapshot is None or not isinstance(snapshot.subject, str) or not snapshot.subject.strip() or not snapshot.user_active:
         return False
-    if not permission or (site_id is not None and group_id is not None):
+    if not isinstance(permission, str) or not permission.strip() or (site_id is not None and group_id is not None):
         return False
 
     current = now or datetime.now(timezone.utc)
-    if current.tzinfo is None:
+    if current.tzinfo is None or current.utcoffset() is None:
         return False
     if site_id is not None and site_id not in snapshot.active_sites:
         return False
