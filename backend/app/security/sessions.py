@@ -55,7 +55,7 @@ def create_session(
     token = secrets.token_urlsafe(48)
     expires_at = current + ttl
     try:
-        conn.execute(
+        cursor = conn.execute(
             """
             INSERT INTO app_sessions (session_hash, user_id, created_at, expires_at)
             SELECT %s, id, %s, %s
@@ -64,7 +64,7 @@ def create_session(
             """,
             (_digest(token), current, expires_at, user_id),
         )
-        if getattr(conn, "rowcount", 1) == 0:
+        if getattr(cursor, "rowcount", 0) != 1:
             raise SessionStoreError("Local user is missing or inactive")
     except SessionStoreError:
         raise
