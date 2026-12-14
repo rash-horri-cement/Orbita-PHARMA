@@ -30,7 +30,7 @@ if(e.target.closest('#sales-new')){const m=modal('<div class="sw-dialog"><h3>ث�
 const view=e.target.closest('[data-view]');if(view){const o=orders.find(x=>x.id===view.dataset.view);if(!o)return;const m=modal('<div class="sw-dialog"><h3>جزئیات سفارش '+esc(o.id)+'</h3><div class="sw-detail">'+[['مشتری',o.customer],['محصول',o.product],['شناسه کالا',o.sku],['مقدار',o.qty],['تاریخ ثبت',o.date],['موعد تحویل',o.due],['ارزش سفارش',o.value],['وضعیت',o.status]].map(x=>'<div><small>'+x[0]+'</small><b>'+esc(x[1])+'</b></div>').join('')+'</div><p style="font-size:10px;color:#788b9b;line-height:1.9">مرحله فعلی: '+esc(stages[Math.max(0,o.stage-1)])+'<br>تأیید سفارش و تخصیص محصول در محیط عملیاتی نیازمند کنترل سامانه کیفیت، انبار و مالی است.</p><div class="sw-dialog-actions"><button class="sw-btn" data-close>بستن</button></div></div>');m.querySelector('[data-close]').onclick=()=>m.remove();}
 if(e.target.closest('#sales-export'))window.print();
 });
-host.addEventListener('input',e=>{if(e.target.id==='sales-search')render()});
+host.addEventListener('input',e=>{if(e.target.id==='sales-search'){const el=e.target,pos=el.selectionStart;render();const next=document.getElementById('sales-search');if(next){next.focus();next.setSelectionRange(pos,pos);}}});
 host.addEventListener('change',e=>{if(e.target.id==='sales-filter')render()});
 render();
 })();
