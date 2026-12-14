@@ -66,3 +66,21 @@ def test_rejects_future_created_transaction():
     transaction = create_login_transaction(now=NOW + timedelta(minutes=1))
     with pytest.raises(OIDCTransactionError, match="time window"):
         validate_login_transaction(transaction, transaction.state, now=NOW)
+
+
+def test_rejects_malformed_nonce_and_pkce_verifier():
+    from dataclasses import replace
+
+    transaction = create_login_transaction(now=NOW)
+    with pytest.raises(OIDCTransactionError, match="nonce"):
+        validate_login_transaction(
+            replace(transaction, nonce=""), transaction.state, now=NOW
+        )
+    with pytest.raises(OIDCTransactionError, match="PKCE"):
+        validate_login_transaction(
+            replace(transaction, code_verifier="!" * 50), transaction.state, now=NOW
+        )
+    with pytest.raises(OIDCTransactionError, match="PKCE"):
+        validate_login_transaction(
+            replace(transaction, code_verifier="short"), transaction.state, now=NOW
+        )
