@@ -1,28 +1,33 @@
-/* ORBITA PHARMA — unified visual system */
-:root{--orb-bg:#f3f5f7;--orb-surface:#fff;--orb-panel:#f7f9fb;--orb-line:#e2e7ec;--orb-ink:#263746;--orb-muted:#71808e;--orb-primary:#315f7d;--orb-accent:#5c91a8;--orb-good:#39866f;--orb-warn:#bd8a3d;--orb-bad:#b85b61}
+/* ORBITA PHARMA — unified soft-green visual system */
+:root{--orb-bg:#f2f7f3;--orb-surface:#ffffff;--orb-panel:#f6faf7;--orb-line:#dce9df;--orb-ink:#263d32;--orb-muted:#718579;--orb-primary:#47785b;--orb-accent:#83ad91;--orb-good:#3f8965;--orb-warn:#b48a45;--orb-bad:#b85f65}
 html,body{background:var(--orb-bg)!important;color:var(--orb-ink)!important}
+body{--bg:#f2f7f3!important;--ink:#263d32!important;--muted:#718579!important;--line:#dce9df!important;--blue:#47785b!important;--cyan:#83ad91!important;--green:#3f8965!important}
 .content,.module-content{background:transparent!important}
-.card,.module-panel,.orbita-line-map,.orbita-scada,.overview-control,.plantmap{background:var(--orb-surface)!important;border-color:var(--orb-line)!important;box-shadow:0 4px 18px rgba(31,53,70,.055)!important}
+.side{background:linear-gradient(180deg,#244b37,#183a2b)!important}
+.top,.topbar,.header,.toolbar{background:#fff!important;border-color:var(--orb-line)!important}
+.card,.module-panel,.orbita-line-map,.orbita-scada,.overview-control,.plantmap{background:var(--orb-surface)!important;border-color:var(--orb-line)!important;box-shadow:0 4px 18px rgba(37,76,51,.055)!important}
 .cardhead,.ch,.module-panel-head{background:var(--orb-surface)!important;border-color:var(--orb-line)!important}
 .factory-map,.factory-grid,.schematic-lane,.orbita-line-stage,.flow-node{background-color:var(--orb-panel)!important;border-color:var(--orb-line)!important}
-.factory-map{background-image:linear-gradient(#e8edf1 1px,transparent 1px),linear-gradient(90deg,#e8edf1 1px,transparent 1px)!important}
-.factory-grid{background:#f9fafb!important;box-shadow:inset 0 0 0 6px #f0f3f5!important}
+.factory-map{background-image:linear-gradient(#e4eee6 1px,transparent 1px),linear-gradient(90deg,#e4eee6 1px,transparent 1px)!important}
+.factory-grid{background:#f8fbf8!important;box-shadow:inset 0 0 0 6px #edf4ee!important}
 .factory-zone,.machine,.step,.process-node{background:#fff!important;border-color:var(--orb-line)!important}
-.factory-zone.central{background:#edf3f6!important;border-color:#b7cbd5!important}
-.factory-zone:before{background:#9bb2bf!important}
+.factory-zone.central{background:#eaf3ec!important;border-color:#bdd4c2!important}
+.factory-zone:before{background:#9dbda4!important}
 .factory-zone.central:before{background:var(--orb-primary)!important}
 .factory-zone.warn:before{background:var(--orb-warn)!important}
-.kpi:after{background:#edf2f5!important}
-.bar,.scada-bar{background:#e8edf1!important}
-.bar span,.scada-bar i{background:linear-gradient(90deg,#527f99,#7ca7b7)!important}
+.kpi:after{background:#eaf2eb!important}
+.bar,.scada-bar{background:#e6efe8!important}
+.bar span,.scada-bar i{background:linear-gradient(90deg,#56866a,#91b99a)!important}
 .eyebrow,.module-eyebrow{color:var(--orb-primary)!important}
-.pill.info,.demo-pill,.sample-tag,.orbita-line-tag{background:#edf3f6!important;color:#496d82!important}
-.pill.warn,.module-note{background:#fbf6ed!important;color:#87682f!important}
+.pill.info,.demo-pill,.sample-tag,.orbita-line-tag{background:#edf5ee!important;color:#47785b!important}
+.pill.warn,.module-note{background:#faf5e9!important;color:#87682f!important}
 input,select,textarea,.select,.filters select{background:#fff!important;border-color:var(--orb-line)!important;color:var(--orb-ink)!important}
-table th{background:#f3f6f8!important;color:#687987!important}
-table td{border-color:#e9edf0!important}
+table th{background:#f0f6f1!important;color:#687d70!important}
+table td{border-color:#e8f0e9!important}
+button.btn,.btn{border-color:var(--orb-line)!important;color:#416c51!important}
+button.btn:hover,.btn:hover{border-color:#8eb59a!important;background:#f4faf5!important}
 .orbita-scada{background:#fff!important}
-.orbita-scada .scada-visual{background:linear-gradient(145deg,#172e40,#203e52)!important}
-.orbita-scada .scada-side,.orbita-scada .scada-bottom{background:#f6f8fa!important;color:#344b5c!important}
-.orbita-scada .scada-reading,.orbita-scada .scada-state,.orbita-scada .scada-events{background:#fff!important;border-color:#e2e8ed!important}
+.orbita-scada .scada-visual{background:linear-gradient(145deg,#173b2b,#28543d)!important}
+.orbita-scada .scada-side,.orbita-scada .scada-bottom{background:#f1f7f2!important;color:#344b3b!important}
+.orbita-scada .scada-reading,.orbita-scada .scada-state,.orbita-scada .scada-events{background:#fff!important;border-color:#dce9df!important}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
