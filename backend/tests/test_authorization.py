@@ -12,7 +12,7 @@ def snapshot(*, grants=None, user_active=True, active_roles=None,
         subject="oidc|user-123",
         user_active=user_active,
         grants=tuple(grants or ()),
-        active_roles=frozenset(active_roles or {"site_operations"}),
+        active_roles=frozenset({"site_operations"} if active_roles is None else active_roles),
         role_permissions=role_permissions or {
             "site_operations": frozenset({"dashboard.read", "events.read"}),
             "group_viewer": frozenset({"dashboard.read"}),
