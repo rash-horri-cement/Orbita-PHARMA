@@ -36,3 +36,23 @@ def test_unknown_site_is_not_exposed():
 def test_api_is_read_only():
     response = client.post(f"/api/v1/sites/{SITE_ID}/equipment", json={"state": "running"})
     assert response.status_code == 405
+
+def test_operations_workflow_joins_events_to_equipment_context():
+    response = client.get(f"/api/v1/sites/{SITE_ID}/workflows/operations")
+    assert response.status_code == 200
+    body = response.json()
+    assert body["meta"]["isSynthetic"] is True
+    items = body["data"]
+    assert len(items) == 2
+    assert all(item["isSynthetic"] and item["readOnly"] for item in items)
+    coating = next(item for item in items if item["event"]["id"] == "evt-001")
+    assert coating["equipment"]["assetCode"] == "COT-002"
+    assert coating["line"]["code"] == "SD-L02"
+    assert coating["area"]["code"] == "solid_dose"
+    assert coating["recommendedTeam"] == "Production"
+
+
+def test_operations_workflow_rejects_unknown_site():
+    response = client.get("/api/v1/sites/unknown-site/workflows/operations")
+    assert response.status_code == 404
+
