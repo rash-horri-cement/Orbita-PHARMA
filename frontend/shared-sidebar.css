@@ -1,0 +1,39 @@
+/* ORBITA PHARMA — one shared, persistent sidebar */
+html,body{min-height:100%;margin:0}
+.shell{display:flex!important;flex-direction:row!important;direction:rtl!important;align-items:stretch!important;min-height:100vh}
+#orbita-sidebar{display:flex!important;flex:0 0 236px!important;width:236px!important;min-width:236px!important;max-width:236px!important;box-sizing:border-box!important;flex-direction:column!important;position:sticky!important;top:0!important;align-self:flex-start!important;height:100vh!important;height:100dvh!important;overflow-y:auto!important;overflow-x:hidden!important;transform:none!important;transition:none!important;background:linear-gradient(180deg,#10263f,#0b1c30)!important;color:#d8e6f2!important;padding:20px 14px!important;text-align:right!important;z-index:20!important}
+#orbita-sidebar *{box-sizing:border-box}
+#orbita-sidebar .brand{display:flex!important;flex:0 0 auto!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important;padding:0 6px 24px!important;margin:0!important;min-height:62px!important}
+#orbita-sidebar .brand-logo{display:block!important;width:40px!important;height:40px!important;min-width:40px!important;max-width:40px!important;flex:0 0 40px!important;object-fit:contain!important;border-radius:11px!important}
+#orbita-sidebar .brand-copy{display:block!important;min-width:0!important;visibility:visible!important;opacity:1!important}
+#orbita-sidebar .brand b{display:block!important;color:#fff!important;font-size:14px!important;line-height:1.4!important;letter-spacing:2px!important}
+#orbita-sidebar .brand small{display:block!important;color:#89a5bb!important;font-size:8px!important;line-height:1.5!important;letter-spacing:.25px!important;white-space:normal!important}
+#orbita-sidebar .menu-caption{display:block!important;flex:0 0 auto!important;color:#7290a8!important;font-size:10px!important;letter-spacing:.5px!important;padding:12px 10px 8px!important}
+#orbita-sidebar .nav{display:flex!important;flex-direction:column!important;gap:3px!important;margin:0!important;padding:0!important;width:100%!important}
+#orbita-sidebar .nav a{display:flex!important;flex:0 0 auto!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important;width:100%!important;min-height:40px!important;margin:0!important;padding:9px 10px!important;border-radius:8px!important;color:#b9ccdc!important;text-decoration:none!important;font-size:12px!important;line-height:1.5!important;white-space:normal!important;background:transparent!important;box-shadow:none!important}
+#orbita-sidebar .nav a:hover,#orbita-sidebar .nav a.active{background:#ffffff18!important;color:#fff!important}
+#orbita-sidebar .nav i{display:block!important;flex:0 0 18px!important;width:18px!important;font-style:normal!important;text-align:center!important;color:#7dc9d8!important}
+#orbita-sidebar .nav span{display:block!important;visibility:visible!important;opacity:1!important;min-width:0!important}
+#orbita-sidebar .sidefoot{display:block!important;flex:0 0 auto!important;margin-top:auto!important;padding:14px 10px 4px!important;color:#9eb4c6!important;font-size:10px!important;line-height:1.8!important;border:0!important}
+#orbita-sidebar .sidefoot b{color:#d6e8f4!important}
+#orbita-sidebar .nav a:focus-visible{outline:2px solid #54b7cf!important;outline-offset:2px!important}
+#orbita-sidebar .nav a[aria-current="page"]{background:#ffffff20!important;color:#fff!important}
+#orbita-sidebar .nav a[aria-current="page"] i{color:#8ce0eb!important}
+#orbita-sidebar .nav a,#orbita-sidebar .brand,#orbita-sidebar .brand-logo{transform:none!important;transition:none!important}
+#orbita-sidebar .sidebar-toggle,#orbita-sidebar .sidebar-backdrop,.sidebar-toggle,.sidebar-backdrop{display:none!important}
+body.sidebar-collapsed #orbita-sidebar{width:236px!important;min-width:236px!important;max-width:236px!important;flex-basis:236px!important;padding:20px 14px!important}
+body.sidebar-collapsed #orbita-sidebar .brand-copy,body.sidebar-collapsed #orbita-sidebar .menu-caption,body.sidebar-collapsed #orbita-sidebar .nav span,body.sidebar-collapsed #orbita-sidebar .sidefoot{display:block!important}
+@media(max-width:760px){
+ .shell{display:flex!important;flex-direction:row!important;align-items:stretch!important}
+ #orbita-sidebar{position:sticky!important;top:0!important;width:170px!important;min-width:170px!important;max-width:170px!important;flex:0 0 170px!important;height:100vh!important;height:100dvh!important;padding:14px 8px!important;transform:none!important}
+ #orbita-sidebar .brand{gap:7px!important;padding:0 2px 17px!important;min-height:54px!important}
+ #orbita-sidebar .brand-logo{width:40px!important;height:40px!important;min-width:40px!important;max-width:40px!important;flex-basis:40px!important}
+ #orbita-sidebar .brand b{font-size:12px!important;letter-spacing:1.5px!important}
+ #orbita-sidebar .brand small{font-size:7px!important;letter-spacing:0!important}
+ #orbita-sidebar .menu-caption{font-size:9px!important;padding:10px 5px 6px!important}
+ #orbita-sidebar .nav{gap:2px!important}
+ #orbita-sidebar .nav a{gap:6px!important;min-height:38px!important;padding:8px 5px!important;font-size:10px!important;line-height:1.45!important}
+ #orbita-sidebar .nav i{flex-basis:15px!important;width:15px!important}
+ #orbita-sidebar .sidefoot{font-size:8px!important;padding:12px 5px 3px!important}
+ .main{min-width:0!important;flex:1 1 0!important;width:0!important}
+}
