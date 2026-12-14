@@ -48,5 +48,41 @@ jobs:
           cache-dependency-path: backend/requirements.txt
       - name: Install dependencies
         run: python -m pip install -r requirements.txt
-      - name: Run API and PostgreSQL migration tests
+      - name: Apply schema and migrations to PostgreSQL test service
+        env:
+          PGPASSWORD: orbita_test_only
+        run: |
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f ../database/schema.sql
+          for migration in \
+            ../database/migrations/001_monitoring_extensions.sql \
+            ../database/migrations/002_holding_multisite.sql \
+            ../database/migrations/002_scoped_rbac_audit_hardening.sql \
+            ../database/migrations/003_environment_utilities.sql \
+            ../database/migrations/004_security_access_audit.sql \
+            ../database/migrations/005_seed_roles_permissions.sql
+          do
+            echo "Applying $migration"
+            psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f "$migration"
+          done
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 <<'SQL'
+          DO $$
+          BEGIN
+            IF (SELECT count(*) FROM app_roles) <> 8 THEN
+              RAISE EXCEPTION 'Expected 8 seeded roles';
+            END IF;
+            IF (SELECT count(*) FROM app_permissions) < 15 THEN
+              RAISE EXCEPTION 'Permission catalogue is incomplete';
+            END IF;
+            IF (SELECT count(*) FROM role_permissions) < 30 THEN
+              RAISE EXCEPTION 'Role permission mapping is incomplete';
+            END IF;
+            IF NOT EXISTS (
+              SELECT 1 FROM pg_trigger
+              WHERE tgname = 'audit_events_append_only' AND NOT tgisinternal
+            ) THEN
+              RAISE EXCEPTION 'Append-only audit trigger is missing';
+            END IF;
+          END $$;
+          SQL
+      - name: Run API tests
         run: pytest -q
