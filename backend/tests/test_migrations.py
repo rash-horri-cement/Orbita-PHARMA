@@ -5,6 +5,9 @@ from pathlib import Path
 import psycopg
 import pytest
 
+from app.security.authorization import is_authorized
+from app.security.authorization_repository import load_authorization_snapshot
+
 DATABASE_URL = os.getenv("DATABASE_URL")
 pytestmark = pytest.mark.skipif(not DATABASE_URL, reason="DATABASE_URL is not configured")
 
@@ -75,6 +78,19 @@ def test_full_schema_and_migrations_apply_and_audit_is_append_only():
                     "VALUES (%s, %s, %s, %s)",
                     (user_id, role_id, site_id, group_id),
                 )
+
+        conn.execute(
+            "INSERT INTO holding_group_sites(group_id, site_id) VALUES (%s, %s)",
+            (group_id, site_id),
+        )
+        other_site_id = conn.execute(
+            "INSERT INTO sites(code, name) VALUES ('migration-test-other', 'Other site') RETURNING id"
+        ).fetchone()[0]
+        auth = load_authorization_snapshot(conn, "migration-test-user")
+        assert auth is not None
+        assert is_authorized(auth, "dashboard.read", site_id=str(site_id))
+        assert not is_authorized(auth, "dashboard.read", site_id=str(other_site_id))
+        assert not is_authorized(auth, "events.read", site_id=str(site_id))
 
         conn.execute(
             "INSERT INTO audit_events(actor_identity, action, entity_type) "
