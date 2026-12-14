@@ -33,3 +33,9 @@ No OIDC adapter, database repository, FastAPI authentication dependency, per-rou
 The database-backed migration smoke test now creates a group-scoped grant, maps one site to that group and verifies that the permission reaches only that site. It also verifies that a permission absent from the role catalogue remains denied.
 
 Do not cache snapshots across requests until revocation and cache-invalidation behavior has been designed and tested. Database errors must fail the request closed; they must never fall back to demo or permissive access.
+
+## OIDC ID-token verification component
+
+`backend/app/security/oidc.py` verifies an ID token's signature against the configured JWKS, restricts accepted algorithms to RS256/ES256, validates exact issuer and audience, checks required time/subject claims, requires the server-side transaction nonce, and checks the authorized-party claim when present. Configure OIDC_ISSUER, OIDC_AUDIENCE and OIDC_JWKS_URL only from the approved identity-provider metadata; all endpoints must use HTTPS.
+
+This is a token-verification primitive, not a complete login system. Authorization-code exchange, PKCE, state and nonce generation/storage, callback handling, secure session cookies, CSRF defenses, logout, key-rotation operations and FastAPI route dependencies remain unimplemented. Never accept a raw ID token from an arbitrary browser field as an authenticated session. Never use unverified JWT claims to build the PostgreSQL authorization snapshot.
