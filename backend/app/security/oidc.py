@@ -100,7 +100,8 @@ def verify_id_token(
             "Unable to retrieve a trusted OIDC signing key"
         ) from exc
 
-    if not hmac.compare_digest(str(claims.get("nonce", "")), expected_nonce):
+    nonce_claim = claims.get("nonce")
+    if not isinstance(nonce_claim, str) or not hmac.compare_digest(nonce_claim, expected_nonce):
         raise OIDCVerificationError("OIDC nonce mismatch")
 
     audiences = claims.get("aud")
