@@ -20,6 +20,7 @@ SQL_FILES = [
     ROOT / "database" / "migrations" / "003_environment_utilities.sql",
     ROOT / "database" / "migrations" / "004_security_access_audit.sql",
     ROOT / "database" / "migrations" / "005_seed_roles_permissions.sql",
+    ROOT / "database" / "migrations" / "006_oidc_login_transactions.sql",
 ]
 
 
@@ -37,6 +38,7 @@ def test_full_schema_and_migrations_apply_and_audit_is_append_only():
             "holding_group_sites", "environmental_zones", "utility_meters",
             "app_permissions", "role_permissions", "user_role_assignments",
             "integration_endpoint_metadata", "audit_event_reviews",
+            "oidc_login_transactions",
         }
         actual = {
             row[0] for row in conn.execute(
