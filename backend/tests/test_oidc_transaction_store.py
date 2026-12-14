@@ -94,6 +94,7 @@ def test_expired_transaction_is_consumed_and_rejected():
 
 
 def test_unknown_state_and_missing_encryption_key_fail_closed(monkeypatch):
+    monkeypatch.delenv("OIDC_TRANSACTION_ENCRYPTION_KEY", raising=False)
     conn = FakeConnection()
     with pytest.raises(OIDCTransactionStoreError, match="Unknown"):
         consume_login_transaction(conn, "unknown-state", encryption_key=Fernet.generate_key(), now=NOW)
