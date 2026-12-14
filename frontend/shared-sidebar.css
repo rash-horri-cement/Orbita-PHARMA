@@ -60,3 +60,10 @@ html,body{font-family:Tahoma,"Segoe UI",Arial,sans-serif!important;direction:rtl
 #orbita-sidebar .brand small{font-family:Tahoma,"Segoe UI",Arial,sans-serif!important;font-size:9px!important;letter-spacing:0!important}
 #orbita-sidebar .sidefoot{font-family:Tahoma,"Segoe UI",Arial,sans-serif!important;line-height:1.9!important}
 @media(max-width:760px){#orbita-sidebar .nav a{font-size:10px!important;line-height:1.65!important;min-height:37px!important}#orbita-sidebar .nav-group-title{font-size:9px!important;padding:8px 5px 4px!important}}
+
+/* Shared blinking status lamps for all ORBITA modules and production views */
+.dot,.dot.warn,.dot.red,.state-dot,.status-dot,.status-indicator{animation:orbita-shared-blink 1.45s ease-in-out infinite;transform-origin:center}
+.dot.warn,.status-dot.warning,.status-indicator.warning{animation-duration:1.1s}
+.dot.red,.status-dot.critical,.status-indicator.critical{animation-duration:.78s}
+@keyframes orbita-shared-blink{0%,100%{opacity:1;filter:brightness(1);box-shadow:0 0 0 2px currentColor}50%{opacity:.42;filter:brightness(1.25);box-shadow:0 0 0 6px transparent}}
+@media(prefers-reduced-motion:reduce){.dot,.dot.warn,.dot.red,.state-dot,.status-dot,.status-indicator{animation:none!important}}
