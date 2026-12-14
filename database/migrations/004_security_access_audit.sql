@@ -42,6 +42,11 @@ ON CONFLICT(permission_code) DO UPDATE
 
 -- Extend the canonical user_role_assignments table instead of introducing a
 -- second, competing access-grant table.
+ALTER TABLE app_roles
+ ADD COLUMN IF NOT EXISTS active BOOLEAN NOT NULL DEFAULT TRUE;
+
+ALTER TABLE user_role_assignments
+ ADD COLUMN IF NOT EXISTS active BOOLEAN NOT NULL DEFAULT TRUE;
 ALTER TABLE user_role_assignments
  ADD COLUMN IF NOT EXISTS granted_by TEXT,
  ADD COLUMN IF NOT EXISTS granted_at TIMESTAMPTZ NOT NULL DEFAULT now(),
