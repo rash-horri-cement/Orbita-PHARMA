@@ -27,22 +27,25 @@
   };
   const escapeHtml=value=>String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const persist=()=>{try{localStorage.setItem(key,JSON.stringify(lines));}catch(e){}};
+  const stagesFor=area=>area==='داروهای مایع'?['آماده‌سازی مواد','مخزن ساخت','همگن‌سازی','فیلتراسیون','پرکنی','بسته‌بندی']:area==='داروهای تزریقی استریل'?['آماده‌سازی اجزا','شست‌وشو','استریلیزاسیون','ناحیه استریل','پرکنی','بازرسی و بسته‌بندی']:['توزین مواد','الک و آماده‌سازی','گرانول‌سازی','خشک‌کن','پرس قرص','روکش و بسته‌بندی'];
+  const statusLabel={running:'در حال تولید',stopped:'متوقف',warning:'نیازمند بررسی',standby:'آماده‌به‌کار'};
   const render=()=>{
    const filter=$('filter')?.value||'all';
    const shown=lines.filter(x=>filter==='all'||x.area===filter);
-   if(!shown.length){
-    host.innerHTML='<div style="padding:18px;text-align:center;color:#718397;font-size:11px">برای این بخش هنوز خطی تعریف نشده است.</div>';
-   }else{
-    host.innerHTML=shown.map(x=>{
-     const st=statuses[x.status]||statuses.warning;
-     const p=Math.max(0,Math.min(100,Number(x.performance)||0));
-     return '<div class="line" data-line-id="'+escapeHtml(x.id)+'"><div class="linename"><b>'+escapeHtml(x.name)+'</b><small>'+escapeHtml(x.area)+' · '+escapeHtml(x.id)+'</small><div class="line-actions"><button type="button" data-edit="'+escapeHtml(x.id)+'">ویرایش</button><button type="button" data-delete="'+escapeHtml(x.id)+'">حذف</button></div></div><div class="state"><span class="dot '+st.dot+'"></span>'+st.label+'</div><div class="bar" role="progressbar" aria-valuenow="'+p+'" aria-valuemin="0" aria-valuemax="100" aria-label="درصد عملکرد"><span style="width:'+p+'%"></span></div><div class="pct">'+p+'٪</div></div>';
+   host.innerHTML=shown.length?shown.map(x=>{
+    const stages=stagesFor(x.area),problem=x.status==='stopped'||x.status==='warning';
+    const focus=Math.max(0,Math.min(stages.length-1,Number(x.focusStage??(x.status==='stopped'?4:x.status==='warning'?3:1))));
+    const nodes=stages.map((name,i)=>{
+     const state=problem&&i===focus?x.status:(x.status==='standby'?'standby':'running');
+     return '<button type="button" class="process-node '+state+'" data-node-line="'+escapeHtml(x.id)+'" data-node-stage="'+i+'" aria-pressed="false"><span class="node-symbol">'+(i===focus&&problem?'⚠':'▣')+'</span><b>'+escapeHtml(name)+'</b><small>ایستگاه '+String(i+1).padStart(2,'0')+'</small><span class="node-state">'+(state==='running'?'فعال':statusLabel[state])+'</span></button>';
     }).join('');
-   }
-   const countBy=(area)=>lines.filter(x=>x.area===area).length;
-   [['solid-count','داروهای جامد'],['liquid-count','داروهای مایع'],['sterile-count','داروهای تزریقی استریل']].forEach(([id,area])=>{
-    const el=$(id);if(el)el.textContent=countBy(area)+' خط تولید';
-   });
+    return '<div class="schematic-lane" data-lane="'+escapeHtml(x.id)+'"><div class="lane-head"><div><div class="lane-name">'+escapeHtml(x.name)+'</div><div class="lane-meta">'+escapeHtml(x.area)+' · '+escapeHtml(x.id)+'</div></div><span class="lane-status '+x.status+'">'+statusLabel[x.status]+'</span></div><div class="process-track" aria-label="شماتیک '+escapeHtml(x.name)+'">'+nodes+'</div></div>';
+   }).join(''):'<div class="issue-empty">برای این فیلتر خطی تعریف نشده است.</div>';
+   const issues=lines.filter(x=>x.status==='stopped'||x.status==='warning');
+   const issueHost=$('line-issues');
+   if(issueHost)issueHost.innerHTML=issues.length?issues.map(x=>'<div class="issue-item" data-issue-line="'+escapeHtml(x.id)+'"><span class="issue-bar '+(x.status==='warning'?'warning':'')+'"></span><div><b>'+escapeHtml(x.name)+' · '+statusLabel[x.status]+'</b><small>'+(x.status==='stopped'?'توقف ثبت‌شده در داده نمایشی؛ علت و مدت باید از منبع معتبر دریافت شود.':'وضعیت نیازمند بررسی؛ جزئیات در ایستگاه مشخص شود.')+'</small></div></div>').join(''):'<div class="issue-empty">در داده نمایشی فعلی توقف یا هشدار ثبت نشده است.</div>';
+   if($('issue-count'))$('issue-count').textContent=issues.length+' مورد';
+   [['solid-count','داروهای جامد'],['liquid-count','داروهای مایع'],['sterile-count','داروهای تزریقی استریل']].forEach(([id,area])=>{const el=$(id);if(el)el.textContent=lines.filter(x=>x.area===area).length+' خط تولید';});
   };
   const manager=$('line-manager'),form=$('line-form'),message=$('form-message');
   const reset=()=>{
@@ -57,6 +60,16 @@
   $('cancel-edit')?.addEventListener('click',reset);
   $('filter')?.addEventListener('change',render);
   host.addEventListener('click',event=>{
+   const node=event.target.closest('[data-node-line]');
+   if(node){
+    const item=lines.find(x=>x.id===node.dataset.nodeLine);if(!item)return;
+    const stage=stagesFor(item.area)[Number(node.dataset.nodeStage)];
+    host.querySelectorAll('.process-node').forEach(n=>n.setAttribute('aria-pressed',n===node?'true':'false'));
+    const detail=$('selected-equipment');if(detail)detail.innerHTML='<b>'+escapeHtml(item.name)+' · '+escapeHtml(stage)+'</b><p>شناسه خط: '+escapeHtml(item.id)+' · وضعیت خط: '+statusLabel[item.status]+' · عملکرد ثبت‌شده نمایشی: '+Number(item.performance||0)+'٪</p>';
+    return;
+   }
+   const issue=event.target.closest('[data-issue-line]');
+   if(issue){const lane=host.querySelector('[data-lane="'+CSS.escape(issue.dataset.issueLine)+'"]');lane?.scrollIntoView({behavior:'smooth',block:'center'});return;}
    const edit=event.target.closest('[data-edit]');
    const del=event.target.closest('[data-delete]');
    if(edit){
