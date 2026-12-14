@@ -1,0 +1,27 @@
+# Server-side authorization evaluator
+
+backend/app/security/authorization.py is a pure, fail-closed authorization evaluator. It does not authenticate users, read the database, issue sessions, or provide an HTTP dependency. It is an isolated policy layer that can be unit-tested before the production identity/database adapters exist.
+
+## Trusted inputs only
+
+A future request dependency must:
+1. Validate the OIDC token signature, issuer, audience, expiry and nonce using the approved identity provider configuration.
+2. Resolve the immutable subject to an active app_users row.
+3. Load active roles, unexpired user_role_assignments, role_permissions, active sites/groups and the explicit holding_group_sites relationship from PostgreSQL.
+4. Build an AuthorizationSnapshot from those server-side records only.
+5. Call is_authorized for the required permission and exact requested site/group before reading application data.
+
+Never construct a snapshot from browser-supplied identity, role, permission, site or group values. Never treat a hidden navigation item as access control.
+
+## Policy behavior
+
+- Missing identity, inactive user, inactive role, inactive grant, expired grant and unknown site/group all deny.
+- Site grants match only the exact site.
+- Group grants reach only a site explicitly mapped to that group in the server-loaded relationship.
+- Global access requires an explicit global grant with no scope ID.
+- Missing permissions deny. Malformed or ambiguous scope requests deny.
+- A group scope and site scope cannot be requested together.
+
+## Remaining production work
+
+No OIDC adapter, database repository, FastAPI authentication dependency, per-route enforcement, session revocation, runtime DB grants or immutable external audit sink is implemented here. The existing API remains demo-only and refuses DEMO_MODE=false. Do not deploy this policy module as proof of production authentication or GxP compliance.
