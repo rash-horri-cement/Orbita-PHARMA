@@ -89,3 +89,18 @@ def test_bad_scope_and_naive_time_fail_closed():
                              now=datetime(2026, 12, 14, 10, 0))
     assert not is_authorized(snapshot(grants=[grant]), "dashboard.read",
                              site_id="site-a", group_id="group-1", now=NOW)
+
+
+def test_blank_subject_and_permission_are_denied():
+    grant = RoleGrant("site_operations", "site", "site-a")
+    blank_subject = AuthorizationSnapshot(
+        subject="   ",
+        user_active=True,
+        grants=(grant,),
+        active_roles=frozenset({"site_operations"}),
+        role_permissions={"site_operations": frozenset({"dashboard.read"})},
+        active_sites=frozenset({"site-a"}),
+    )
+    auth = snapshot(grants=[grant])
+    assert not is_authorized(blank_subject, "dashboard.read", site_id="site-a", now=NOW)
+    assert not is_authorized(auth, "   ", site_id="site-a", now=NOW)
