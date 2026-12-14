@@ -133,6 +133,43 @@ def list_events(site_id: str, severity: str | None = Query(default=None, pattern
     items = [item for item in EVENTS if severity is None or item["severity"] == severity]
     return envelope(items)
 
+@app.get("/api/v1/sites/{site_id}/workflows/operations")
+def operations_workflow(site_id: str):
+    """Join synthetic events to equipment, line and area context for a read-only work queue."""
+    _require_demo_site(site_id)
+    equipment_by_id = {item["id"]: item for item in EQUIPMENT}
+    lines_by_id = {item["id"]: item for item in LINES}
+    areas_by_code = {item["code"]: item for item in AREAS}
+    owner_by_area = {
+        "solid_dose": "Production",
+        "liquids": "Production",
+        "sterile_injectables": "Quality and Engineering",
+        "utilities": "Engineering",
+    }
+    next_step_by_severity = {
+        "critical": "Escalate to the site-approved response procedure",
+        "warning": "Review the source record and assign an accountable owner",
+        "info": "Review during the next scheduled coordination",
+    }
+    items = []
+    for event in EVENTS:
+        equipment = equipment_by_id.get(event.get("equipmentId"))
+        line = lines_by_id.get(equipment.get("lineId")) if equipment else None
+        area = areas_by_code.get(line.get("areaCode")) if line else None
+        severity = event.get("severity", "info")
+        items.append({
+            "event": event,
+            "equipment": equipment,
+            "line": line,
+            "area": area,
+            "recommendedTeam": owner_by_area.get(area.get("code"), "Site operations") if area else "Site operations",
+            "suggestedNextStep": next_step_by_severity.get(severity, "Review event context"),
+            "isSynthetic": True,
+            "readOnly": True,
+        })
+    return envelope(items)
+
+
 @app.get("/api/v1/sites/{site_id}/telemetry")
 def list_telemetry(site_id: str, tag_code: str | None = None):
     _require_demo_site(site_id)
