@@ -1,54 +1,60 @@
 -- ORBITA PHARMA — Migration 004
--- Authorization grants, permission catalog, audit hardening and integration metadata.
--- Draft for engineering/security review. Apply only through controlled migration tooling.
--- Assumes schema.sql and migrations 001–003 have been reviewed and applied.
+-- Security metadata aligned with the canonical RBAC structures introduced in
+-- 002_scoped_rbac_audit_hardening.sql. Draft: review and test before production.
+-- Required order: schema.sql, 001, both 002 migrations, 003, then this file.
 
-CREATE TABLE app_permissions (
- permission_code TEXT PRIMARY KEY,
+BEGIN;
+
+-- Keep one permission catalogue shape: UUID primary key + unique permission code.
+CREATE TABLE IF NOT EXISTS app_permissions (
+ id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+ permission_code TEXT NOT NULL UNIQUE,
  description TEXT NOT NULL
+);
+
+-- Use the canonical role_permissions relation from migration 002.
+CREATE TABLE IF NOT EXISTS role_permissions (
+ role_id UUID NOT NULL REFERENCES app_roles(id) ON DELETE RESTRICT,
+ permission_id UUID NOT NULL REFERENCES app_permissions(id) ON DELETE RESTRICT,
+ PRIMARY KEY(role_id, permission_id)
 );
 
 INSERT INTO app_permissions(permission_code, description) VALUES
  ('dashboard.read','Read operational dashboards'),
  ('reports.read','Read operational reports'),
  ('equipment.read','Read equipment and asset information'),
- ('events.read','Read events and alarms'),
- ('events.acknowledge','Acknowledge application-level event references'),
- ('configuration.read','Read site configuration'),
+ ('events.read','Read application event references'),
+ ('events.acknowledge','Acknowledge application-level event references only'),
+ ('quality.read','Read quality reference information; no batch disposition'),
+ ('maintenance.read','Read maintenance records and work references'),
+ ('sales.read','Read sales information'),
+ ('shipping.read','Read shipment and distribution references'),
+ ('warehouse.read','Read warehouse and material references'),
+ ('utilities.read','Read utility and energy information'),
+ ('environment.read','Read environmental and HVAC references'),
+ ('configuration.read','Read approved application configuration'),
  ('configuration.manage','Manage approved application configuration'),
- ('users.manage','Manage application users and access'),
+ ('users.manage','Manage application identities and access grants'),
  ('integration.read','Read integration status and mapping metadata'),
- ('audit.read','Read audit events')
-ON CONFLICT(permission_code) DO NOTHING;
+ ('audit.read','Read protected audit records')
+ON CONFLICT(permission_code) DO UPDATE
+ SET description = EXCLUDED.description;
 
-CREATE TABLE role_permission_grants (
- role_id UUID NOT NULL REFERENCES app_roles(id) ON DELETE CASCADE,
- permission_code TEXT NOT NULL REFERENCES app_permissions(permission_code),
- PRIMARY KEY(role_id, permission_code)
-);
+-- Extend the canonical user_role_assignments table instead of introducing a
+-- second, competing access-grant table.
+ALTER TABLE user_role_assignments
+ ADD COLUMN IF NOT EXISTS granted_by TEXT,
+ ADD COLUMN IF NOT EXISTS granted_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+ ADD COLUMN IF NOT EXISTS expires_at TIMESTAMPTZ;
 
--- Explicit scope grants avoid relying on nullable site IDs in the legacy
--- user_role_assignments primary key. A grant is either site-scoped or group-scoped.
-CREATE TABLE access_scope_grants (
- id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
- user_id UUID NOT NULL REFERENCES app_users(id),
- role_id UUID NOT NULL REFERENCES app_roles(id),
- site_id UUID REFERENCES sites(id),
- group_id UUID REFERENCES holding_groups(id),
- granted_by TEXT NOT NULL,
- granted_at TIMESTAMPTZ NOT NULL DEFAULT now(),
- expires_at TIMESTAMPTZ,
- CHECK ((site_id IS NOT NULL)::int + (group_id IS NOT NULL)::int = 1),
- CHECK (expires_at IS NULL OR expires_at > granted_at)
-);
-CREATE INDEX access_scope_user_idx ON access_scope_grants(user_id, site_id, group_id);
-CREATE INDEX access_scope_expiry_idx ON access_scope_grants(expires_at)
- WHERE expires_at IS NOT NULL;
+CREATE INDEX IF NOT EXISTS user_role_assignments_expiry_idx
+ ON user_role_assignments(expires_at) WHERE expires_at IS NOT NULL;
 
-CREATE TABLE integration_endpoint_metadata (
+CREATE TABLE IF NOT EXISTS integration_endpoint_metadata (
  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
  source_id UUID NOT NULL REFERENCES integration_sources(id) ON DELETE CASCADE,
- protocol_family TEXT NOT NULL CHECK(protocol_family IN ('https_api','opc_ua_gateway','historian_api','sftp_drop','manual_import','other')),
+ protocol_family TEXT NOT NULL CHECK(protocol_family IN
+  ('https_api','opc_ua_gateway','historian_api','sftp_drop','manual_import','other')),
  endpoint_reference TEXT NOT NULL,
  credential_reference TEXT,
  certificate_reference TEXT,
@@ -58,22 +64,22 @@ CREATE TABLE integration_endpoint_metadata (
  metadata JSONB NOT NULL DEFAULT '{}'::jsonb,
  UNIQUE(source_id, endpoint_reference)
 );
--- Store secret-manager references only; never store passwords, tokens or private keys here.
+-- Store secret-manager references only; never store passwords, tokens or keys.
 
-CREATE TABLE audit_event_reviews (
+CREATE TABLE IF NOT EXISTS audit_event_reviews (
  id BIGSERIAL PRIMARY KEY,
  reviewed_from TIMESTAMPTZ NOT NULL,
  reviewed_to TIMESTAMPTZ NOT NULL,
  reviewer_identity TEXT NOT NULL,
  reviewed_at TIMESTAMPTZ NOT NULL DEFAULT now(),
- review_outcome TEXT NOT NULL CHECK(review_outcome IN ('no_issue','issue_found','follow_up_required')),
+ review_outcome TEXT NOT NULL CHECK(review_outcome IN
+  ('no_issue','issue_found','follow_up_required')),
  review_reference TEXT NOT NULL,
  CHECK(reviewed_to > reviewed_from)
 );
 
--- Audit records are append-only for the application role. Database owners can
--- still alter objects; production deployment must separate owner/migration roles
--- from runtime roles and ship protected logs to a separately administered sink.
+-- Normalize to one append-only trigger. This protects against ordinary
+-- application writes; database owners/superusers can still bypass it.
 CREATE OR REPLACE FUNCTION prevent_audit_event_mutation()
 RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
@@ -81,15 +87,19 @@ BEGIN
 END;
 $$;
 
-CREATE TRIGGER audit_events_no_update
- BEFORE UPDATE ON audit_events
+DROP TRIGGER IF EXISTS audit_events_append_only ON audit_events;
+DROP TRIGGER IF EXISTS audit_events_no_update ON audit_events;
+DROP TRIGGER IF EXISTS audit_events_no_delete ON audit_events;
+CREATE TRIGGER audit_events_append_only
+ BEFORE UPDATE OR DELETE ON audit_events
  FOR EACH ROW EXECUTE FUNCTION prevent_audit_event_mutation();
 
-CREATE TRIGGER audit_events_no_delete
- BEFORE DELETE ON audit_events
- FOR EACH ROW EXECUTE FUNCTION prevent_audit_event_mutation();
+COMMIT;
 
--- Runtime application role must receive INSERT and narrowly scoped SELECT only.
--- Do not grant UPDATE, DELETE, TRUNCATE, ownership or DDL rights to runtime roles.
--- Add site/group row-level security only after authorization functions and
--- connection-pool identity propagation are reviewed and tested for the target deployment.
+-- Deployment gate:
+-- 1) Runtime role: SELECT/INSERT only as required; never UPDATE/DELETE/TRUNCATE,
+--    ownership or DDL rights on audit_events.
+-- 2) Implement OIDC validation and server-side site/group permission checks.
+-- 3) Test default-deny, expiry, revocation and cross-site/group isolation.
+-- 4) Export audit events to a separately administered immutable log sink.
+-- This migration does not provide authentication or production authorization.
