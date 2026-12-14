@@ -30,7 +30,7 @@ if(e.target.closest('#ship-new')){const m=modal('<div class="ds-dialog"><h3>ای
 const detail=e.target.closest('[data-detail]');if(detail){const s=shipments.find(x=>x.id===detail.dataset.detail);if(!s)return;const next=s.step>=6?'تحویل‌شده':steps[s.step-1];const m=modal('<div class="ds-dialog"><h3>محموله '+esc(s.id)+'</h3><div class="ds-detail">'+[['سفارش',s.order],['مشتری',s.customer],['مقصد',s.destination],['محصول',s.product],['مقدار',s.qty],['حمل‌کننده',s.carrier],['تاریخ ارسال',s.date],['وضعیت اسناد',s.doc]].map(x=>'<div><small>'+x[0]+'</small><b>'+esc(x[1])+'</b></div>').join('')+'</div><p style="font-size:10px;color:#788b9b;line-height:1.9">وضعیت فعلی: '+esc(s.status)+'<br>مرحله بعدی پیشنهادی: '+esc(next)+'</p><div class="ds-modal-actions"><button class="ds-btn" data-close>بستن</button><button class="ds-btn primary" data-advance="'+esc(s.id)+'" '+(s.step>=6?'disabled':'')+'>ثبت پیشرفت نمایشی</button></div></div>');m.querySelector('[data-close]').onclick=()=>m.remove();m.querySelector('[data-advance]')?.addEventListener('click',()=>{s.step=Math.min(6,s.step+1);s.status=s.step===6?'تحویل‌شده':steps[s.step-1];m.remove();render();});}
 if(e.target.closest('#ship-print'))window.print();
 });
-host.addEventListener('input',e=>{if(e.target.id==='ship-search')render()});
+host.addEventListener('input',e=>{if(e.target.id==='ship-search'){const el=e.target,pos=el.selectionStart;render();const next=document.getElementById('ship-search');if(next){next.focus();next.setSelectionRange(pos,pos);}}});
 host.addEventListener('change',e=>{if(e.target.id==='ship-filter')render()});
 render();
 })();
