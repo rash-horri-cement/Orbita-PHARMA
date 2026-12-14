@@ -90,7 +90,7 @@ def test_full_schema_and_migrations_apply_and_audit_is_append_only():
         assert auth is not None
         assert is_authorized(auth, "dashboard.read", site_id=str(site_id))
         assert not is_authorized(auth, "dashboard.read", site_id=str(other_site_id))
-        assert not is_authorized(auth, "events.read", site_id=str(site_id))
+        assert not is_authorized(auth, "events.acknowledge", site_id=str(site_id))
 
         conn.execute(
             "INSERT INTO audit_events(actor_identity, action, entity_type) "
