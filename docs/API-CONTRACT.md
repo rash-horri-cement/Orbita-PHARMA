@@ -36,13 +36,17 @@ For errors, return a stable error code, safe message and request ID. Never retur
 | GET | /api/v1/sites/{siteId}/areas | Production area register | dashboard.read |
 | GET | /api/v1/sites/{siteId}/lines | Line status and source freshness | dashboard.read |
 | GET | /api/v1/sites/{siteId}/equipment | Equipment register | equipment.read |
-| GET | /api/v1/sites/{siteId}/events | Operational event references | events.read |
+| GET | /api/v1/sites/{siteId}/events | Operational event references | events.read |\n| GET | /api/v1/sites/{siteId}/workflows/operations | Read-only event-to-equipment-to-area work queue | events.read + equipment.read |
 | GET | /api/v1/sites/{siteId}/telemetry | Approved read-only observations | equipment.read |
 | GET | /api/v1/sites/{siteId}/environment/zones | Environmental zone register | dashboard.read |
 | GET | /api/v1/sites/{siteId}/utilities/meters | Utility meter register | dashboard.read |
 | GET | /api/v1/sites/{siteId}/integrations/health | Connector and source health | integration.read |
 | GET | /api/v1/sites/{siteId}/reports | Available report definitions | reports.read |
 | GET | /api/v1/audit-events | Authorized audit search | audit.read |
+
+### Operations workflow aggregation
+
+`GET /api/v1/sites/{siteId}/workflows/operations` joins each event reference to its equipment, production line and area when those relationships are available. It returns a suggested responsible team and a suggested review step to support cross-functional triage. These are routing hints only: they do not assign a real employee, create a CMMS work order, acknowledge an alarm, close an event or authorize a production decision. The demo implementation returns synthetic, read-only records.
 
 No general-purpose write endpoint is defined for telemetry, source alarms, environmental measurements or equipment states. Any future application configuration endpoint requires a separate threat model, role design, validation and change-control review.
 
