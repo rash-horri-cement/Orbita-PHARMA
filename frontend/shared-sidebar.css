@@ -50,3 +50,13 @@ body.sidebar-collapsed #orbita-sidebar .brand-copy,body.sidebar-collapsed #orbit
 #orbita-sidebar .nav i{flex:0 0 18px!important;width:18px!important}
 #orbita-sidebar .sidefoot{font-size:10px!important;padding:14px 10px 4px!important}
 @media(max-width:760px){#orbita-sidebar{width:236px!important;min-width:236px!important;max-width:236px!important;flex:0 0 236px!important;padding:20px 14px!important}#orbita-sidebar .brand{gap:10px!important;padding:0 6px 24px!important;min-height:62px!important}#orbita-sidebar .brand-logo{width:40px!important;height:40px!important;min-width:40px!important;max-width:40px!important;flex:0 0 40px!important}#orbita-sidebar .brand b{font-size:14px!important;letter-spacing:2px!important}#orbita-sidebar .brand small{font-size:8px!important;letter-spacing:.25px!important}#orbita-sidebar .menu-caption{font-size:10px!important;padding:12px 10px 8px!important}#orbita-sidebar .nav{gap:3px!important}#orbita-sidebar .nav a{min-height:40px!important;padding:9px 10px!important;font-size:12px!important;line-height:1.5!important;gap:10px!important}#orbita-sidebar .nav i{flex:0 0 18px!important;width:18px!important}#orbita-sidebar .sidefoot{font-size:10px!important;padding:14px 10px 4px!important}}
+
+/* Persian-first typography and grouped menu headings */
+html,body{font-family:Tahoma,"Segoe UI",Arial,sans-serif!important;direction:rtl!important}
+#orbita-sidebar{font-family:Tahoma,"Segoe UI",Arial,sans-serif!important}
+#orbita-sidebar .nav-group{display:flex!important;flex-direction:column!important;gap:2px!important;margin:0 0 8px!important}
+#orbita-sidebar .nav-group-title{display:block!important;color:#7894aa!important;font-size:10px!important;font-weight:700!important;padding:10px 10px 5px!important;line-height:1.6!important}
+#orbita-sidebar .nav a{font-family:Tahoma,"Segoe UI",Arial,sans-serif!important;font-size:12px!important;line-height:1.7!important;min-height:39px!important}
+#orbita-sidebar .brand small{font-family:Tahoma,"Segoe UI",Arial,sans-serif!important;font-size:9px!important;letter-spacing:0!important}
+#orbita-sidebar .sidefoot{font-family:Tahoma,"Segoe UI",Arial,sans-serif!important;line-height:1.9!important}
+@media(max-width:760px){#orbita-sidebar .nav a{font-size:10px!important;line-height:1.65!important;min-height:37px!important}#orbita-sidebar .nav-group-title{font-size:9px!important;padding:8px 5px 4px!important}}
