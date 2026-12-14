@@ -39,3 +39,11 @@ Do not cache snapshots across requests until revocation and cache-invalidation b
 `backend/app/security/oidc.py` verifies an ID token's signature against the configured JWKS, restricts accepted algorithms to RS256/ES256, validates exact issuer and audience, checks required time/subject claims, requires the server-side transaction nonce, and checks the authorized-party claim when present. Configure OIDC_ISSUER, OIDC_AUDIENCE and OIDC_JWKS_URL only from the approved identity-provider metadata; all endpoints must use HTTPS.
 
 This is a token-verification primitive, not a complete login system. Authorization-code exchange, PKCE, state and nonce generation/storage, callback handling, secure session cookies, CSRF defenses, logout, key-rotation operations and FastAPI route dependencies remain unimplemented. Never accept a raw ID token from an arbitrary browser field as an authenticated session. Never use unverified JWT claims to build the PostgreSQL authorization snapshot.
+
+## FastAPI permission dependency
+
+`backend/app/security/dependencies.py` provides `require_permission(permission)` for protected routes. A route receives access only when trusted authentication middleware has attached a `VerifiedIdentity` to `request.state.verified_identity`, and the request-scoped database lifecycle has attached a trusted connection to `request.state.db_connection`. The dependency loads a fresh authorization snapshot and checks the requested permission at the resolved site or group scope.
+
+Failure behavior is explicit: missing identity returns 401; missing authorization storage or database errors return 503; missing user or insufficient permission returns 403. There is no browser header, query, or body fallback. Scope identifiers must be resolved by the server; do not treat a user-supplied query parameter as proof of membership.
+
+The dependency is currently a reusable building block and is covered by isolated FastAPI tests. It is intentionally not wired to the synthetic demo routes: those routes remain openly accessible demo data and the backend refuses production mode. Before applying it to operational routes, implement and review the trusted OIDC login/session middleware and request-scoped database connection lifecycle, then attach this dependency to every protected endpoint and test the complete route matrix.
