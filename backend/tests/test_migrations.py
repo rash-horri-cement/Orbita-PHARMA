@@ -13,8 +13,10 @@ SQL_FILES = [
     ROOT / "database" / "schema.sql",
     ROOT / "database" / "migrations" / "001_monitoring_extensions.sql",
     ROOT / "database" / "migrations" / "002_holding_multisite.sql",
+    ROOT / "database" / "migrations" / "002_scoped_rbac_audit_hardening.sql",
     ROOT / "database" / "migrations" / "003_environment_utilities.sql",
     ROOT / "database" / "migrations" / "004_security_access_audit.sql",
+    ROOT / "database" / "migrations" / "005_seed_roles_permissions.sql",
 ]
 
 
@@ -29,9 +31,9 @@ def test_full_schema_and_migrations_apply_and_audit_is_append_only():
         expected = {
             "sites", "production_areas", "production_lines", "equipment",
             "telemetry_observations", "integration_sources", "holding_groups",
-            "environmental_zones", "utility_meters", "app_permissions",
-            "access_scope_grants", "integration_endpoint_metadata",
-            "audit_event_reviews",
+            "holding_group_sites", "environmental_zones", "utility_meters",
+            "app_permissions", "role_permissions", "user_role_assignments",
+            "integration_endpoint_metadata", "audit_event_reviews",
         }
         actual = {
             row[0] for row in conn.execute(
@@ -41,10 +43,38 @@ def test_full_schema_and_migrations_apply_and_audit_is_append_only():
         }
         assert expected <= actual
 
-        permission_count = conn.execute(
-            "SELECT count(*) FROM app_permissions"
+        assert conn.execute("SELECT count(*) FROM app_roles").fetchone()[0] == 8
+        assert conn.execute("SELECT count(*) FROM app_permissions").fetchone()[0] >= 15
+        assert conn.execute("SELECT count(*) FROM role_permissions").fetchone()[0] >= 30
+
+        # A group-scoped role grant must be representable without a site_id.
+        user_id = conn.execute(
+            "INSERT INTO app_users(external_identity, display_name) "
+            "VALUES ('migration-test-user', 'Migration test') RETURNING id"
         ).fetchone()[0]
-        assert permission_count >= 10
+        role_id = conn.execute(
+            "SELECT id FROM app_roles WHERE role_code='group_viewer'"
+        ).fetchone()[0]
+        group_id = conn.execute(
+            "INSERT INTO holding_groups(group_code, group_name) "
+            "VALUES ('migration-test-group', 'Migration test group') RETURNING id"
+        ).fetchone()[0]
+        conn.execute(
+            "INSERT INTO user_role_assignments(user_id, role_id, group_id) "
+            "VALUES (%s, %s, %s)", (user_id, role_id, group_id)
+        )
+
+        site_id = conn.execute(
+            "INSERT INTO sites(code, name) VALUES ('migration-test-site', 'Migration test site') "
+            "RETURNING id"
+        ).fetchone()[0]
+        with pytest.raises(psycopg.errors.CheckViolation):
+            with conn.transaction():
+                conn.execute(
+                    "INSERT INTO user_role_assignments(user_id, role_id, site_id, group_id) "
+                    "VALUES (%s, %s, %s, %s)",
+                    (user_id, role_id, site_id, group_id),
+                )
 
         conn.execute(
             "INSERT INTO audit_events(actor_identity, action, entity_type) "
