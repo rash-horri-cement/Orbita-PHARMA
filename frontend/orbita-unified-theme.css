@@ -1,0 +1,28 @@
+/* ORBITA PHARMA — unified visual system */
+:root{--orb-bg:#f3f5f7;--orb-surface:#fff;--orb-panel:#f7f9fb;--orb-line:#e2e7ec;--orb-ink:#263746;--orb-muted:#71808e;--orb-primary:#315f7d;--orb-accent:#5c91a8;--orb-good:#39866f;--orb-warn:#bd8a3d;--orb-bad:#b85b61}
+html,body{background:var(--orb-bg)!important;color:var(--orb-ink)!important}
+.content,.module-content{background:transparent!important}
+.card,.module-panel,.orbita-line-map,.orbita-scada,.overview-control,.plantmap{background:var(--orb-surface)!important;border-color:var(--orb-line)!important;box-shadow:0 4px 18px rgba(31,53,70,.055)!important}
+.cardhead,.ch,.module-panel-head{background:var(--orb-surface)!important;border-color:var(--orb-line)!important}
+.factory-map,.factory-grid,.schematic-lane,.orbita-line-stage,.flow-node{background-color:var(--orb-panel)!important;border-color:var(--orb-line)!important}
+.factory-map{background-image:linear-gradient(#e8edf1 1px,transparent 1px),linear-gradient(90deg,#e8edf1 1px,transparent 1px)!important}
+.factory-grid{background:#f9fafb!important;box-shadow:inset 0 0 0 6px #f0f3f5!important}
+.factory-zone,.machine,.step,.process-node{background:#fff!important;border-color:var(--orb-line)!important}
+.factory-zone.central{background:#edf3f6!important;border-color:#b7cbd5!important}
+.factory-zone:before{background:#9bb2bf!important}
+.factory-zone.central:before{background:var(--orb-primary)!important}
+.factory-zone.warn:before{background:var(--orb-warn)!important}
+.kpi:after{background:#edf2f5!important}
+.bar,.scada-bar{background:#e8edf1!important}
+.bar span,.scada-bar i{background:linear-gradient(90deg,#527f99,#7ca7b7)!important}
+.eyebrow,.module-eyebrow{color:var(--orb-primary)!important}
+.pill.info,.demo-pill,.sample-tag,.orbita-line-tag{background:#edf3f6!important;color:#496d82!important}
+.pill.warn,.module-note{background:#fbf6ed!important;color:#87682f!important}
+input,select,textarea,.select,.filters select{background:#fff!important;border-color:var(--orb-line)!important;color:var(--orb-ink)!important}
+table th{background:#f3f6f8!important;color:#687987!important}
+table td{border-color:#e9edf0!important}
+.orbita-scada{background:#fff!important}
+.orbita-scada .scada-visual{background:linear-gradient(145deg,#172e40,#203e52)!important}
+.orbita-scada .scada-side,.orbita-scada .scada-bottom{background:#f6f8fa!important;color:#344b5c!important}
+.orbita-scada .scada-reading,.orbita-scada .scada-state,.orbita-scada .scada-events{background:#fff!important;border-color:#e2e8ed!important}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
