@@ -10,6 +10,7 @@ import base64
 import hashlib
 import hmac
 import secrets
+import re
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 
@@ -76,8 +77,14 @@ def validate_login_transaction(
         raise OIDCTransactionError("Invalid transaction time window")
     if current >= transaction.expires_at:
         raise OIDCTransactionError("Login transaction expired")
-    if not hmac.compare_digest(transaction.state, returned_state):
+    if not isinstance(transaction.state, str) or not hmac.compare_digest(transaction.state, returned_state):
         raise OIDCTransactionError("OIDC state mismatch")
-    if not (43 <= len(transaction.code_verifier) <= 128):
+    if not isinstance(transaction.nonce, str) or not transaction.nonce:
+        raise OIDCTransactionError("Invalid OIDC nonce")
+    if (
+        not isinstance(transaction.code_verifier, str)
+        or not 43 <= len(transaction.code_verifier) <= 128
+        or re.fullmatch(r"[A-Za-z0-9._~-]+", transaction.code_verifier) is None
+    ):
         raise OIDCTransactionError("Invalid PKCE verifier")
     return transaction
