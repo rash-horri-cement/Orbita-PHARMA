@@ -36,7 +36,8 @@ For errors, return a stable error code, safe message and request ID. Never retur
 | GET | /api/v1/sites/{siteId}/areas | Production area register | dashboard.read |
 | GET | /api/v1/sites/{siteId}/lines | Line status and source freshness | dashboard.read |
 | GET | /api/v1/sites/{siteId}/equipment | Equipment register | equipment.read |
-| GET | /api/v1/sites/{siteId}/events | Operational event references | events.read |\n| GET | /api/v1/sites/{siteId}/workflows/operations | Read-only event-to-equipment-to-area work queue | events.read + equipment.read |
+| GET | /api/v1/sites/{siteId}/events | Operational event references | events.read |
+| GET | /api/v1/sites/{siteId}/workflows/operations | Read-only event-to-equipment-to-area work queue | events.read + equipment.read |
 | GET | /api/v1/sites/{siteId}/telemetry | Approved read-only observations | equipment.read |
 | GET | /api/v1/sites/{siteId}/environment/zones | Environmental zone register | dashboard.read |
 | GET | /api/v1/sites/{siteId}/utilities/meters | Utility meter register | dashboard.read |
