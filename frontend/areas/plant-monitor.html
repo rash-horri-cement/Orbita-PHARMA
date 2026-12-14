@@ -23,6 +23,27 @@ body.sidebar-collapsed .side .nav a{justify-content:center;padding-left:7px;padd
  .sidebar-toggle{width:40px;padding:0}
  .sidebar-toggle .toggle-label{display:none}
 }
+
+/* Persistent navigation: selecting a section must never hide or collapse the menu */
+@media(max-width:760px){
+ .shell{align-items:stretch}
+ .side{position:sticky!important;top:0;align-self:flex-start;height:100vh;width:clamp(150px,42vw,178px)!important;max-width:none!important;min-width:0;flex:0 0 clamp(150px,42vw,178px)!important;overflow-y:auto;overflow-x:hidden;transform:none!important;box-shadow:none!important;padding:14px 7px!important}
+ .side .brand{gap:7px;padding:0 3px 16px!important;justify-content:flex-start!important}
+ .side .brand>div:last-child,.side .brand>img+div,.side .label,.side .nav span,.side .sidefoot{display:block!important}
+ .side .brand b{font-size:11px;letter-spacing:1px}
+ .side .brand small{font-size:7px;letter-spacing:.3px}
+ .side .label{font-size:9px;padding:10px 5px 5px}
+ .side .nav a{justify-content:flex-start!important;gap:7px;padding:9px 6px!important;margin:2px 0;font-size:10px;line-height:1.35;white-space:normal}
+ .side .nav i{flex:0 0 14px;width:14px}
+ .side .sidefoot{font-size:9px;padding:8px 6px;margin-top:18px}
+ body.sidebar-collapsed .side{width:clamp(150px,42vw,178px)!important;flex-basis:clamp(150px,42vw,178px)!important;padding:14px 7px!important}
+ body.sidebar-collapsed .side .brand>div:last-child,body.sidebar-collapsed .side .label,body.sidebar-collapsed .side .nav span,body.sidebar-collapsed .side .sidefoot{display:block!important}
+ body.sidebar-collapsed .side .nav a{justify-content:flex-start!important;padding:9px 6px!important}
+ .main{min-width:0;flex:1}
+ .sidebar-backdrop{display:none!important}
+ .sidebar-toggle{display:none!important}
+}
+
 </style></head><body><div class="shell"><aside class="side"><div class="brand"><div class="mark">O</div><div><b>ORBITA</b><small>PHARMA INTELLIGENCE</small></div></div><div class="label">محیط کاری</div><nav class="nav"><a href="../index.html"><i>▦</i><span>نمای کلی مدیریتی</span></a><a class="active" href="#"><i>⌁</i><span>پایش کارخانه</span></a><div class="label">PRODUCTION AREAS</div><a href="solid-dose.html"><i>◈</i><span>داروهای جامد</span></a><a href="liquids.html"><i>◉</i><span>داروهای مایع</span></a><a href="sterile-injectables.html"><i>◇</i><span>داروهای تزریقی استریل</span></a><div class="label">MANAGEMENT</div><a href="#events"><i>⚑</i><span>رویدادها و هشدارها</span></a><a href="#equipment"><i>▤</i><span>فهرست تجهیزات</span></a></nav></aside><div class="sidebar-backdrop" aria-hidden="true"></div><main class="main"><header class="top"><button class="sidebar-toggle" type="button" aria-label="باز و بسته کردن منوی کناری" aria-expanded="true"><span class="toggle-glyph" aria-hidden="true">☰</span><span class="toggle-label">منو</span></button><div class="muted" style="font-size:12px">Orbita Pharma / پایش کارخانه</div><span class="demo">● نسخه نمایشی شبیه‌سازی‌شده</span></header><div class="content"><div class="head"><div><div class="eyebrow">LIVE عملیات VIEW · CONCEPT</div><h1>Plant مرکز پایش</h1><div class="sub">A consolidated equipment and process overview across three pharmaceutical manufacturing domains.</div></div><div class="legend"><span class="key"><i class="dot"></i>در حال کار</span><span class="key"><i class="dot warn"></i>نیازمند بررسی</span><span class="key"><i class="dot red"></i>Alarm</span></div></div>
 <section class="grid stats"><div class="card stat"><small>دارایی‌های ثبت‌شده آزمایشی</small><div class="val">18</div><small>Across 3 manufacturing domains</small></div><div class="card stat"><small>تجهیزات در حال کار</small><div class="val" style="color:var(--green)">14</div><small>Simulated current state</small></div><div class="card stat"><small>موارد نیازمند بررسی</small><div class="val" style="color:var(--amber)">03</div><small>Operational review flags</small></div><div class="card stat"><small>رویدادهای بحرانی</small><div class="val" style="color:var(--red)">01</div><small>Demo event only</small></div></section>
 <section class="card"><div class="cardhead"><div><b>بخش‌های تولید و تجهیزات</b><br><small>برای مشاهده جزئیات، یکی از کارت‌های تجهیزات را انتخاب کنید.</small></div><small>18 آزمایشی ASSETS</small></div><div class="pad"><div class="plant">
@@ -36,6 +57,6 @@ body.sidebar-collapsed .side .nav a{justify-content:center;padding-left:7px;padd
 const units=[...document.querySelectorAll('.unit')];const tbody=document.getElementById('assetRows');units.forEach((u,i)=>{const tr=document.createElement('tr');tr.innerHTML='<td>'+u.querySelector('small').textContent.split(' · ')[0]+'</td><td>'+u.dataset.name+'</td><td>'+u.dataset.area+'</td><td><span class="badge '+(u.dataset.state==='نیازمند بررسی'?'warn':'')+'">'+u.dataset.state+'</span></td>';tbody.appendChild(tr);u.addEventListener('click',()=>{document.getElementById('dtitle').textContent=u.dataset.name;document.getElementById('darea').textContent=u.dataset.area;document.getElementById('dstate').textContent=u.dataset.state;document.getElementById('dtag').textContent=u.dataset.tag;document.getElementById('modal').classList.add('show')})});document.getElementById('close').onclick=()=>document.getElementById('modal').classList.remove('show');document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')e.currentTarget.classList.remove('show')});
 </script>
 <script>
-(()=>{const btn=document.querySelector('.sidebar-toggle');if(!btn)return;const close=()=>{document.body.classList.remove('sidebar-open');btn.setAttribute('aria-expanded','false')};const mobile=()=>window.matchMedia('(max-width:760px)').matches;btn.addEventListener('click',()=>{if(mobile()){const open=document.body.classList.toggle('sidebar-open');btn.setAttribute('aria-expanded',String(open))}else{document.body.classList.toggle('sidebar-collapsed');btn.setAttribute('aria-expanded',String(!document.body.classList.contains('sidebar-collapsed')))}});const shade=document.querySelector('.sidebar-backdrop');shade?.addEventListener('click',close);document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});document.querySelectorAll('.side .nav a').forEach(a=>a.addEventListener('click',()=>{if(mobile())close()}));window.addEventListener('resize',()=>{if(!mobile())close()})})();
+(()=>{const btn=document.querySelector('.sidebar-toggle');if(!btn)return;const mobile=()=>window.matchMedia('(max-width:760px)').matches;btn.addEventListener('click',()=>{if(mobile())return;const collapsed=document.body.classList.toggle('sidebar-collapsed');btn.setAttribute('aria-expanded',String(!collapsed))});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!mobile()){document.body.classList.remove('sidebar-collapsed');btn.setAttribute('aria-expanded','true')}});})();
 </script>
 </body></html>
