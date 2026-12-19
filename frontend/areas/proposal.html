@@ -46,6 +46,26 @@ table{width:100%;border-collapse:collapse;margin:12px 0;font-size:10.5px;line-he
 @media(max-width:850px){.mstat{grid-column:span 6}.mpanel,.mpanel.sidepanel{grid-column:span 12}.manager-body{padding:9px}.line-status{grid-template-columns:1fr 1fr}}
 @media print{.diagram-wrap,.manager-screen{break-inside:avoid}.manager-screen{print-color-adjust:exact;-webkit-print-color-adjust:exact}.manager-body{display:block}.mstat,.mpanel,.mpanel.sidepanel{display:inline-block;vertical-align:top;width:31%;margin:4px}.mpanel{width:58%}.mpanel.sidepanel{width:38%}.diagram-svg{max-height:360px}}
 
+
+.pharma-dashboard-page{min-height:255mm;padding:13mm 10mm;background:#102b38;color:#eef8f5;page-break-after:always;break-after:page;overflow:hidden;border-radius:12px}
+.pharma-dashboard-page h2{color:#fff;border:0;margin:0;font-size:19px}.pharma-dashboard-page .sub{color:#b9d8d1;font-size:10px;margin:4px 0 12px}
+.pd-head{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;background:#163b49;border:1px solid #285765;border-radius:8px;margin-bottom:10px}
+.pd-brand{font-size:13px;font-weight:bold;color:#fff}.pd-brand small{display:block;color:#9bc6bf;font-size:8px;font-weight:normal}.pd-online{font-size:9px;color:#7ce6a1}
+.pd-nav{display:flex;gap:14px;flex-wrap:wrap;font-size:9px;color:#c5dcda;margin-top:8px}
+.pd-kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:8px 0}
+.pd-kpi{background:#173c49;border:1px solid #287183;border-radius:8px;padding:9px;text-align:center}.pd-kpi small{display:block;color:#b9d4d0;font-size:8px}.pd-kpi b{display:block;color:#fff;font-size:16px;margin:6px 0}.pd-kpi em{font-size:8px;color:#7de69e;font-style:normal}
+.pd-main{display:grid;grid-template-columns:1fr 180px;gap:8px;margin:8px 0}
+.pd-factory{background:linear-gradient(180deg,#1d5362,#153642);border:1px solid #287183;border-radius:9px;padding:10px;min-height:280px}
+.pd-factory h3,.pd-side h3,.pd-widget h3{font-size:10px;color:#d9efeb;margin:0 0 9px}
+.pd-svg{width:100%;height:auto;display:block}
+.pd-side{background:#173c49;border:1px solid #287183;border-radius:9px;padding:10px}
+.pd-state{padding:9px;border-bottom:1px solid #315765;font-size:9px;color:#e5f1ee}.pd-state strong{display:block;font-size:11px;margin-top:4px}.pd-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#32e47a;margin-left:5px}.pd-dot.warn{background:#efc24d}
+.pd-bottom{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:7px;margin-top:8px}
+.pd-widget{background:#173c49;border:1px solid #287183;border-radius:8px;padding:9px;min-height:115px}
+.pd-bars{height:70px;display:flex;align-items:end;gap:6px;padding:4px 7px;border-bottom:1px solid #6d8b8b}.pd-bars i{display:block;flex:1;background:linear-gradient(0deg,#078a9b,#31dfd0);border-radius:3px 3px 0 0}
+.pd-alert{font-size:8px;line-height:2.1;border-bottom:1px solid #315765;color:#d8e8e4}.pd-note{font-size:8px;color:#9dbbb7;line-height:1.9;margin-top:8px}
+@media print{.pharma-dashboard-page{border-radius:0;min-height:255mm;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
 </style>
 </head>
 <body>
@@ -58,6 +78,50 @@ table{width:100%;border-collapse:collapse;margin:12px 0;font-size:10.5px;line-he
 <div class="brandline">ORBITA / PHARMA</div>
 <div><div class="cover-kicker">INDUSTRIAL INTELLIGENCE · OPERATIONS · INTEGRATION</div><h1>پروپوزال جامع طراحی و استقرار سامانه هوشمندی، مدیریت و پایش عملیات داروسازی</h1><div class="cover-rule"></div><p>چارچوبی یکپارچه برای مشاهده‌پذیری عملیاتی، مدیریت اجرایی، تحلیل داده‌های فنی، یکپارچه‌سازی صنعتی امن و توسعه‌پذیری در محیط‌های تولید دارویی.</p></div>
 <div class="cover-meta"><span>نسخه: ۱.۰ · پیش‌نویس قابل سفارشی‌سازی</span><span>تهیه‌شده توسط: ORBITA</span><span>تاریخ: آذر ۱۴۰۵</span></div>
+</section>
+
+<section class="pharma-dashboard-page">
+<h2>نمای مفهومی صفحه اصلی سامانه ORBITA Pharma</h2>
+<p class="sub">نمونه شماتیک پنل مانیتورینگ مدیریتی خطوط تولید دارویی · داده‌ها و اعداد صرفاً نمایشی هستند.</p>
+<div class="pd-head"><div class="pd-brand">ORBITA Pharma <small>مرکز پایش و مانیتورینگ کارخانه داروسازی</small><div class="pd-nav"><span>داشبورد اصلی</span><span>خطوط تولید</span><span>تجهیزات</span><span>انرژی</span><span>گزارش‌ها</span><span>هشدارها</span></div></div><div class="pd-online">● آنلاین<br><span style="color:#d8e8e4">سه‌شنبه ۱۴ آذر ۱۴۰۵ · ۱۴:۳۲</span></div></div>
+<div class="pd-kpis">
+<div class="pd-kpi"><small>تولید کل امروز</small><b>۱۲٬۴۵۰</b><em>▲ ۳٫۲٪ نسبت به برنامه</em></div>
+<div class="pd-kpi"><small>تولید قرص</small><b>۷٬۸۵۰</b><em>● خط فعال</em></div>
+<div class="pd-kpi"><small>تولید شربت</small><b>۲٬۸۶۰</b><em>● خط فعال</em></div>
+<div class="pd-kpi"><small>تولید تزریقی</small><b>۱٬۷۵۰</b><em>● خط فعال</em></div>
+<div class="pd-kpi"><small>آمادگی تجهیزات</small><b>۹۶٫۵٪</b><em>▲ ۰٫۵٪</em></div>
+</div>
+<div class="pd-main">
+<div class="pd-factory"><h3>شماتیک خطوط تولید و جریان فرایند</h3>
+<svg class="pd-svg" viewBox="0 0 820 330" role="img" aria-label="شماتیک سه خط تولید قرص، شربت و تزریقی">
+<defs><linearGradient id="pdMetal" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#b9d4d8"/><stop offset=".5" stop-color="#5c8995"/><stop offset="1" stop-color="#244b5a"/></linearGradient><marker id="pdArrow" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#42d4c7"/></marker></defs>
+<path d="M70 90 H750 M70 185 H750 M70 280 H750" stroke="#38c9bd" stroke-width="4" opacity=".8" marker-end="url(#pdArrow)"/>
+<g fill="#173541" stroke="#66c8c9" stroke-width="2">
+<rect x="95" y="52" width="115" height="76" rx="8"/><rect x="300" y="52" width="115" height="76" rx="8"/><rect x="505" y="52" width="115" height="76" rx="8"/>
+<rect x="95" y="147" width="115" height="76" rx="8"/><rect x="300" y="147" width="115" height="76" rx="8"/><rect x="505" y="147" width="115" height="76" rx="8"/>
+<rect x="95" y="242" width="115" height="76" rx="8"/><rect x="300" y="242" width="115" height="76" rx="8"/><rect x="505" y="242" width="115" height="76" rx="8"/>
+</g>
+<g fill="url(#pdMetal)" stroke="#d3eef0" stroke-width="1.5"><path d="M125 66 h55 v39 h-55z M330 66 h55 v39 h-55z M535 66 h55 v39 h-55z"/><path d="M125 161 h55 v39 h-55z M330 161 h55 v39 h-55z M535 161 h55 v39 h-55z"/><path d="M125 256 h55 v39 h-55z M330 256 h55 v39 h-55z M535 256 h55 v39 h-55z"/></g>
+<g fill="#fff" font-size="13" text-anchor="middle" font-weight="bold"><text x="152" y="44">آماده‌سازی</text><text x="357" y="44">فرایند اصلی</text><text x="562" y="44">بسته‌بندی</text><text x="152" y="140">آماده‌سازی</text><text x="357" y="140">اختلاط</text><text x="562" y="140">پرکنی</text><text x="152" y="235">آماده‌سازی</text><text x="357" y="235">تولید استریل</text><text x="562" y="235">پرکنی و بسته‌بندی</text></g>
+<g fill="#9be6b2" font-size="12" text-anchor="middle"><text x="700" y="94">خط قرص</text><text x="700" y="189">خط شربت</text><text x="700" y="284">خط تزریقی</text></g>
+<g fill="#35ed83"><circle cx="82" cy="90" r="7"/><circle cx="82" cy="185" r="7"/><circle cx="82" cy="280" r="7"/></g>
+</svg>
+<div class="pd-note">نمای شماتیک مفهومی است؛ چیدمان تجهیزات و توالی مراحل با فرایند واقعی هر کارخانه تطبیق داده می‌شود.</div>
+</div>
+<div class="pd-side"><h3>وضعیت خطوط تولید</h3>
+<div class="pd-state"><span class="pd-dot"></span> خط تولید قرص<strong>فعال · ۹۸٪ آمادگی</strong></div>
+<div class="pd-state"><span class="pd-dot"></span> خط تولید شربت<strong>فعال · ۹۵٪ آمادگی</strong></div>
+<div class="pd-state"><span class="pd-dot warn"></span> خط تولید تزریقی<strong>در حال آماده‌سازی</strong></div>
+<div class="pd-state">مواد اولیه<strong>موجودی میانگین: ۷۲٪</strong></div>
+<div class="pd-state">هشدارهای مهم<strong>۳ مورد نیازمند بررسی</strong></div>
+</div>
+</div>
+<div class="pd-bottom">
+<div class="pd-widget"><h3>روند تولید هفت روز گذشته</h3><div class="pd-bars"><i style="height:45%"></i><i style="height:60%"></i><i style="height:55%"></i><i style="height:72%"></i><i style="height:78%"></i><i style="height:70%"></i><i style="height:88%"></i></div><div class="pd-note">شنبه　یکشنبه　دوشنبه　سه‌شنبه　چهارشنبه　پنجشنبه　جمعه</div></div>
+<div class="pd-widget"><h3>شاخص عملکرد کلی تجهیزات</h3><div style="font-size:31px;color:#65ed9b;text-align:center;padding:12px">۹۱٫۸٪</div><div class="pd-note">دسترس‌پذیری ۹۵٪ · کارایی ۹۰٪ · کیفیت ۹۳٪</div></div>
+<div class="pd-widget"><h3>هشدارهای مهم</h3><div class="pd-alert">● ۱۵:۲۰ · بررسی دمای مخزن مواد اولیه</div><div class="pd-alert">● ۱۴:۵۰ · افت فشار هوای فشرده</div><div class="pd-alert">● ۱۴:۳۰ · برنامه سرویس فیلتر</div></div>
+</div>
+<div class="pd-note">ORBITA Pharma · تصویر مفهومی اختصاصی · اعداد نمونه و غیرعملیاتی · نسخه نهایی بر اساس داده‌ها، خطوط و شاخص‌های مصوب سایت تنظیم خواهد شد.</div>
 </section>
 <div class="doc-body">
 <section class="section"><div class="tagline">EXECUTIVE PROPOSAL</div><h2>۱. خلاصه مدیریتی</h2>
