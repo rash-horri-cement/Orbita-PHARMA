@@ -27,7 +27,8 @@
     {label:'هشدارها و رویدادها',icon:'⚑',url:'areas/alerts-events.html',key:'alerts-events.html'},
     {label:'گزارش‌ها و تحلیل‌ها',icon:'▥',url:'areas/reports-analytics.html',key:'reports-analytics.html'}
    ]},
-   {title:'مدیریت سامانه',items:[
+   {title:'مستندات و مدیریت',items:[
+    {label:'پروپوزال جامع',icon:'▤',url:'areas/proposal.html',key:'proposal.html'},
     {label:'نمای کلی هلدینگ',icon:'▦',url:'areas/holding-overview.html',key:'holding-overview.html'},
     {label:'مرکز ارائه اوربیتا',icon:'◇',url:'areas/presentation.html',key:'presentation.html'}
    ]}
