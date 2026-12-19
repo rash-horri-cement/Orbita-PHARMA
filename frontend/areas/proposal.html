@@ -66,6 +66,9 @@ table{width:100%;border-collapse:collapse;margin:12px 0;font-size:10.5px;line-he
 .pd-alert{font-size:8px;line-height:2.1;border-bottom:1px solid #315765;color:#d8e8e4}.pd-note{font-size:8px;color:#9dbbb7;line-height:1.9;margin-top:8px}
 @media print{.pharma-dashboard-page{border-radius:0;min-height:255mm;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 
+
+.pharma-image-page{min-height:255mm;display:flex;align-items:center;justify-content:center;padding:8mm 4mm;page-break-after:always;break-after:page;background:#fff;overflow:hidden}.pharma-original-dashboard{display:block;width:100%;height:auto;max-height:240mm;object-fit:contain;margin:0 auto}
+@media print{.pharma-image-page{min-height:255mm;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style>
 </head>
 <body>
@@ -80,48 +83,8 @@ table{width:100%;border-collapse:collapse;margin:12px 0;font-size:10.5px;line-he
 <div class="cover-meta"><span>نسخه: ۱.۰ · پیش‌نویس قابل سفارشی‌سازی</span><span>تهیه‌شده توسط: ORBITA</span><span>تاریخ: آذر ۱۴۰۵</span></div>
 </section>
 
-<section class="pharma-dashboard-page">
-<h2>نمای مفهومی صفحه اصلی سامانه ORBITA Pharma</h2>
-<p class="sub">نمونه شماتیک پنل مانیتورینگ مدیریتی خطوط تولید دارویی · داده‌ها و اعداد صرفاً نمایشی هستند.</p>
-<div class="pd-head"><div class="pd-brand">ORBITA Pharma <small>مرکز پایش و مانیتورینگ کارخانه داروسازی</small><div class="pd-nav"><span>داشبورد اصلی</span><span>خطوط تولید</span><span>تجهیزات</span><span>انرژی</span><span>گزارش‌ها</span><span>هشدارها</span></div></div><div class="pd-online">● آنلاین<br><span style="color:#d8e8e4">سه‌شنبه ۱۴ آذر ۱۴۰۵ · ۱۴:۳۲</span></div></div>
-<div class="pd-kpis">
-<div class="pd-kpi"><small>تولید کل امروز</small><b>۱۲٬۴۵۰</b><em>▲ ۳٫۲٪ نسبت به برنامه</em></div>
-<div class="pd-kpi"><small>تولید قرص</small><b>۷٬۸۵۰</b><em>● خط فعال</em></div>
-<div class="pd-kpi"><small>تولید شربت</small><b>۲٬۸۶۰</b><em>● خط فعال</em></div>
-<div class="pd-kpi"><small>تولید تزریقی</small><b>۱٬۷۵۰</b><em>● خط فعال</em></div>
-<div class="pd-kpi"><small>آمادگی تجهیزات</small><b>۹۶٫۵٪</b><em>▲ ۰٫۵٪</em></div>
-</div>
-<div class="pd-main">
-<div class="pd-factory"><h3>شماتیک خطوط تولید و جریان فرایند</h3>
-<svg class="pd-svg" viewBox="0 0 820 330" role="img" aria-label="شماتیک سه خط تولید قرص، شربت و تزریقی">
-<defs><linearGradient id="pdMetal" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#b9d4d8"/><stop offset=".5" stop-color="#5c8995"/><stop offset="1" stop-color="#244b5a"/></linearGradient><marker id="pdArrow" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#42d4c7"/></marker></defs>
-<path d="M70 90 H750 M70 185 H750 M70 280 H750" stroke="#38c9bd" stroke-width="4" opacity=".8" marker-end="url(#pdArrow)"/>
-<g fill="#173541" stroke="#66c8c9" stroke-width="2">
-<rect x="95" y="52" width="115" height="76" rx="8"/><rect x="300" y="52" width="115" height="76" rx="8"/><rect x="505" y="52" width="115" height="76" rx="8"/>
-<rect x="95" y="147" width="115" height="76" rx="8"/><rect x="300" y="147" width="115" height="76" rx="8"/><rect x="505" y="147" width="115" height="76" rx="8"/>
-<rect x="95" y="242" width="115" height="76" rx="8"/><rect x="300" y="242" width="115" height="76" rx="8"/><rect x="505" y="242" width="115" height="76" rx="8"/>
-</g>
-<g fill="url(#pdMetal)" stroke="#d3eef0" stroke-width="1.5"><path d="M125 66 h55 v39 h-55z M330 66 h55 v39 h-55z M535 66 h55 v39 h-55z"/><path d="M125 161 h55 v39 h-55z M330 161 h55 v39 h-55z M535 161 h55 v39 h-55z"/><path d="M125 256 h55 v39 h-55z M330 256 h55 v39 h-55z M535 256 h55 v39 h-55z"/></g>
-<g fill="#fff" font-size="13" text-anchor="middle" font-weight="bold"><text x="152" y="44">آماده‌سازی</text><text x="357" y="44">فرایند اصلی</text><text x="562" y="44">بسته‌بندی</text><text x="152" y="140">آماده‌سازی</text><text x="357" y="140">اختلاط</text><text x="562" y="140">پرکنی</text><text x="152" y="235">آماده‌سازی</text><text x="357" y="235">تولید استریل</text><text x="562" y="235">پرکنی و بسته‌بندی</text></g>
-<g fill="#9be6b2" font-size="12" text-anchor="middle"><text x="700" y="94">خط قرص</text><text x="700" y="189">خط شربت</text><text x="700" y="284">خط تزریقی</text></g>
-<g fill="#35ed83"><circle cx="82" cy="90" r="7"/><circle cx="82" cy="185" r="7"/><circle cx="82" cy="280" r="7"/></g>
-</svg>
-<div class="pd-note">نمای شماتیک مفهومی است؛ چیدمان تجهیزات و توالی مراحل با فرایند واقعی هر کارخانه تطبیق داده می‌شود.</div>
-</div>
-<div class="pd-side"><h3>وضعیت خطوط تولید</h3>
-<div class="pd-state"><span class="pd-dot"></span> خط تولید قرص<strong>فعال · ۹۸٪ آمادگی</strong></div>
-<div class="pd-state"><span class="pd-dot"></span> خط تولید شربت<strong>فعال · ۹۵٪ آمادگی</strong></div>
-<div class="pd-state"><span class="pd-dot warn"></span> خط تولید تزریقی<strong>در حال آماده‌سازی</strong></div>
-<div class="pd-state">مواد اولیه<strong>موجودی میانگین: ۷۲٪</strong></div>
-<div class="pd-state">هشدارهای مهم<strong>۳ مورد نیازمند بررسی</strong></div>
-</div>
-</div>
-<div class="pd-bottom">
-<div class="pd-widget"><h3>روند تولید هفت روز گذشته</h3><div class="pd-bars"><i style="height:45%"></i><i style="height:60%"></i><i style="height:55%"></i><i style="height:72%"></i><i style="height:78%"></i><i style="height:70%"></i><i style="height:88%"></i></div><div class="pd-note">شنبه　یکشنبه　دوشنبه　سه‌شنبه　چهارشنبه　پنجشنبه　جمعه</div></div>
-<div class="pd-widget"><h3>شاخص عملکرد کلی تجهیزات</h3><div style="font-size:31px;color:#65ed9b;text-align:center;padding:12px">۹۱٫۸٪</div><div class="pd-note">دسترس‌پذیری ۹۵٪ · کارایی ۹۰٪ · کیفیت ۹۳٪</div></div>
-<div class="pd-widget"><h3>هشدارهای مهم</h3><div class="pd-alert">● ۱۵:۲۰ · بررسی دمای مخزن مواد اولیه</div><div class="pd-alert">● ۱۴:۵۰ · افت فشار هوای فشرده</div><div class="pd-alert">● ۱۴:۳۰ · برنامه سرویس فیلتر</div></div>
-</div>
-<div class="pd-note">ORBITA Pharma · تصویر مفهومی اختصاصی · اعداد نمونه و غیرعملیاتی · نسخه نهایی بر اساس داده‌ها، خطوط و شاخص‌های مصوب سایت تنظیم خواهد شد.</div>
+<section class="pharma-image-page">
+<img class="pharma-original-dashboard" src="https://raw.githubusercontent.com/rash-horri-cement/Orbita-PHARMA/main/frontend/areas/Persian%20Pharma%20Factory%20Dashboard.png" alt="تصویر اصلی داشبورد مانیتورینگ ORBITA Pharma">
 </section>
 <div class="doc-body">
 <section class="section"><div class="tagline">EXECUTIVE PROPOSAL</div><h2>۱. خلاصه مدیریتی</h2>
@@ -362,7 +325,8 @@ table{width:100%;border-collapse:collapse;margin:12px 0;font-size:10.5px;line-he
 document.getElementById('wordBtn').addEventListener('click',function(){
  const source=document.getElementById('proposal-document').cloneNode(true);
  let styles='@page{size:A4;margin:18mm 16mm}body{direction:rtl;text-align:right;font-family:Tahoma,Arial,sans-serif;color:#243b46;font-size:11pt;line-height:1.9}*{box-sizing:border-box}.cover{height:250mm;background:#153b4a;color:#fff;padding:22mm 18mm;page-break-after:always}.cover h1{font-size:25pt;line-height:1.8}.cover p{font-size:12pt;line-height:2}.brandline{font-size:13pt;font-weight:bold}.cover-kicker{margin-top:35mm;color:#b9d8d1}.cover-rule{height:4px;width:80px;background:#d7ad54;margin:15px 0}.cover-meta{border-top:1px solid #aaa;padding-top:15px;font-size:9pt}.doc-body{padding:0}.section{margin:0 0 24px;page-break-inside:avoid}.section h2{font-size:15pt;color:#173c4a;border-bottom:2px solid #47785b;padding-bottom:8px;page-break-after:avoid}.section h3{font-size:12pt;color:#173c4a}.section p{font-size:10.5pt;line-height:2}.lead{font-size:12pt!important}.cards,.numbered{display:block}.mini{border:1px solid #dce8e7;padding:10px;margin:8px 0;page-break-inside:avoid}.mini b{font-weight:bold}.mini p{margin:4px 0}.roadmap{display:block}.phase{display:inline-block;vertical-align:top;width:30%;min-height:105px;border:1px solid #d9e7e4;border-top:4px solid #47785b;padding:8px;margin:4px}.phase strong,.phase b,.phase span{display:block}.phase span{font-size:9pt}table{width:100%;border-collapse:collapse;margin:10px 0;font-size:9pt}th{background:#eaf2f1;font-weight:bold}td,th{border:1px solid #cbd9d7;padding:6px;vertical-align:top}.callout{border-right:4px solid #47785b;background:#f5f8f7;padding:10px;margin:12px 0}.warning{border-right-color:#c18c35}.list{padding-right:20px}.list li{font-size:10pt;line-height:1.9;margin:4px 0}.kpi-grid{display:block}.kpi{display:inline-block;vertical-align:top;width:31%;border:1px solid #dce8e7;padding:8px;margin:3px}.kpi b,.kpi span{display:block}.footer-doc{border-top:1px solid #ddd;padding-top:10px;font-size:8pt}';
- styles += '.diagram-wrap{border:1px solid #d8e6e3;padding:10px;margin:14px 0;page-break-inside:avoid}.diagram-title{font-size:10pt;font-weight:bold;color:#173c4a;margin-bottom:8px}.diagram-svg{display:block;width:100%;height:auto}.diagram-note{font-size:8pt;color:#627780}.manager-screen{border:1px solid #b9cbc8;border-radius:8px;overflow:hidden;background:#102b38;color:#eaf3f2;page-break-inside:avoid}.manager-head{padding:10px;background:#163b49;color:#fff}.manager-head b,.manager-head span{display:block}.manager-head span{font-size:8pt;color:#b8d2cf}.manager-body{padding:8px;background:#102b38}.mstat{display:inline-block;vertical-align:top;width:23%;background:#183c49;border:1px solid #315765;padding:8px;margin:3px;color:#fff}.mstat small,.mstat strong,.mstat em{display:block}.mstat small,.mstat em{font-size:8pt}.mstat strong{font-size:15pt}.mpanel{display:inline-block;vertical-align:top;width:58%;background:#173744;border:1px solid #315765;padding:8px;margin:3px;color:#eaf3f2}.mpanel.sidepanel{width:37%}.mpanel h4{font-size:9pt;margin:0 0 6px}.line-status{display:block}.line-unit{display:inline-block;vertical-align:top;width:30%;border:1px solid #3c6069;padding:6px;margin:2px}.line-unit b,.line-unit span{display:block;font-size:8pt}.light{display:inline-block;width:7px;height:7px;border-radius:50%;background:#65c69a;margin-left:4px}.light.warn{background:#e2b65d}.light.off{background:#dc7777}.alert-row{font-size:8pt;line-height:1.8;border-bottom:1px solid #31515c}.manager-chart{width:100%;height:80px}.manager-foot{padding:7px;background:#163b49;color:#b8d2cf;font-size:7pt}';\n const html='<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><title>پروپوزال جامع ORBITA Pharma</title><style>'+styles+'</style></head><body>'+source.innerHTML+'</body></html>';
+ styles += '.diagram-wrap{border:1px solid #d8e6e3;padding:10px;margin:14px 0;page-break-inside:avoid}.diagram-title{font-size:10pt;font-weight:bold;color:#173c4a;margin-bottom:8px}.diagram-svg{display:block;width:100%;height:auto}.diagram-note{font-size:8pt;color:#627780}.manager-screen{border:1px solid #b9cbc8;border-radius:8px;overflow:hidden;background:#102b38;color:#eaf3f2;page-break-inside:avoid}.manager-head{padding:10px;background:#163b49;color:#fff}.manager-head b,.manager-head span{display:block}.manager-head span{font-size:8pt;color:#b8d2cf}.manager-body{padding:8px;background:#102b38}.mstat{display:inline-block;vertical-align:top;width:23%;background:#183c49;border:1px solid #315765;padding:8px;margin:3px;color:#fff}.mstat small,.mstat strong,.mstat em{display:block}.mstat small,.mstat em{font-size:8pt}.mstat strong{font-size:15pt}.mpanel{display:inline-block;vertical-align:top;width:58%;background:#173744;border:1px solid #315765;padding:8px;margin:3px;color:#eaf3f2}.mpanel.sidepanel{width:37%}.mpanel h4{font-size:9pt;margin:0 0 6px}.line-status{display:block}.line-unit{display:inline-block;vertical-align:top;width:30%;border:1px solid #3c6069;padding:6px;margin:2px}.line-unit b,.line-unit span{display:block;font-size:8pt}.light{display:inline-block;width:7px;height:7px;border-radius:50%;background:#65c69a;margin-left:4px}.light.warn{background:#e2b65d}.light.off{background:#dc7777}.alert-row{font-size:8pt;line-height:1.8;border-bottom:1px solid #31515c}.manager-chart{width:100%;height:80px}.manager-foot{padding:7px;background:#163b49;color:#b8d2cf;font-size:7pt}';\n styles += '.pharma-image-page{min-height:255mm;padding:8mm 4mm;page-break-after:always;text-align:center}.pharma-original-dashboard{width:100%;height:auto;max-height:240mm;object-fit:contain}';
+ const html='<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><title>پروپوزال جامع ORBITA Pharma</title><style>'+styles+'</style></head><body>'+source.innerHTML+'</body></html>';
  const blob=new Blob(['\ufeff',html],{type:'application/msword;charset=utf-8'});
  const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='ORBITA-Pharma-Proposal-Editable.doc';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
 });
