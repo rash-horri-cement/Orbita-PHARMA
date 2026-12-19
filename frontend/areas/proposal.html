@@ -21,6 +21,31 @@ table{width:100%;border-collapse:collapse;margin:12px 0;font-size:10.5px;line-he
 .contents-list{columns:2;column-gap:35px;padding-right:18px}.contents-list li{font-size:11px;line-height:2.1;break-inside:avoid}
 @media(max-width:850px){.content{padding:12px}.cover{padding:42px 28px;min-height:480px}.cover h1{font-size:27px}.doc-body{padding:28px 22px}.roadmap{grid-template-columns:repeat(2,1fr)}.cards,.numbered{grid-template-columns:1fr}.kpi-grid{grid-template-columns:1fr 1fr}.top{padding:10px 12px}}
 @media print{ @page{size:A4;margin:16mm 15mm 17mm}html,body{background:white!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}#orbita-sidebar,.top,.no-print{display:none!important}.shell{display:block!important}.main{width:100%!important}.content{max-width:none!important;margin:0!important;padding:0!important}.doc{border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important}.cover{min-height:255mm;page-break-after:always;break-after:page;padding:22mm 18mm 17mm}.doc-body{padding:0!important}.section{margin-bottom:20px}.section h2{break-after:avoid}.mini,.phase,.callout,tr{break-inside:avoid}.roadmap{grid-template-columns:repeat(3,1fr)}.footer-doc{break-inside:avoid}a{color:inherit;text-decoration:none}}
+
+/* اختصاصی‌سازی شماتیک‌ها و نمای مدیریتی */
+.diagram-wrap{margin:18px 0 22px;padding:14px;border:1px solid #d8e6e3;border-radius:12px;background:linear-gradient(180deg,#fbfdfc,#f3f8f6);break-inside:avoid}
+.diagram-title{font-size:12px;font-weight:bold;color:#173c4a;margin:0 0 10px}
+.diagram-note{font-size:9.5px;color:#627780;line-height:1.9;margin:8px 0 0}
+.diagram-svg{display:block;width:100%;height:auto;max-height:430px}
+.manager-screen{margin:18px 0;border:1px solid #b9cbc8;border-radius:13px;overflow:hidden;background:#102b38;color:#eaf3f2;box-shadow:0 10px 24px #102b3820;break-inside:avoid}
+.manager-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 17px;background:#163b49;border-bottom:1px solid #365866}
+.manager-head b{font-size:13px;color:#fff}.manager-head span{font-size:9px;color:#b8d2cf}
+.manager-body{padding:14px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:10px}
+.mstat{grid-column:span 3;background:#183c49;border:1px solid #315765;border-radius:8px;padding:10px}
+.mstat small{display:block;color:#a9c5c3;font-size:9px}.mstat strong{display:block;color:#fff;font-size:19px;margin:6px 0}.mstat em{font-size:8px;color:#9bd2b7;font-style:normal}
+.mpanel{grid-column:span 7;background:#173744;border:1px solid #315765;border-radius:8px;padding:11px;min-height:145px}
+.mpanel.sidepanel{grid-column:span 5}.mpanel h4{font-size:10px;color:#d9e9e6;margin:0 0 10px}
+.line-status{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.line-unit{border:1px solid #3c6069;border-radius:7px;padding:9px;background:#1a414e}
+.line-unit b{font-size:9px;display:block;color:#eaf3f2}.line-unit span{font-size:8px;color:#9fc6be;display:block;margin-top:7px}
+.light{display:inline-block;width:7px;height:7px;border-radius:50%;background:#65c69a;margin-left:5px;box-shadow:0 0 8px #65c69a}
+.light.warn{background:#e2b65d;box-shadow:0 0 8px #e2b65d}.light.off{background:#dc7777;box-shadow:0 0 8px #dc7777}
+.alert-row{font-size:9px;line-height:2.2;border-bottom:1px solid #31515c;padding:3px 0;color:#d6e5e2}
+.manager-chart{width:100%;height:95px;display:block}
+.manager-foot{padding:8px 14px;border-top:1px solid #315765;color:#9cb7b5;font-size:8px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+@media(max-width:850px){.mstat{grid-column:span 6}.mpanel,.mpanel.sidepanel{grid-column:span 12}.manager-body{padding:9px}.line-status{grid-template-columns:1fr 1fr}}
+@media print{.diagram-wrap,.manager-screen{break-inside:avoid}.manager-screen{print-color-adjust:exact;-webkit-print-color-adjust:exact}.manager-body{display:block}.mstat,.mpanel,.mpanel.sidepanel{display:inline-block;vertical-align:top;width:31%;margin:4px}.mpanel{width:58%}.mpanel.sidepanel{width:38%}.diagram-svg{max-height:360px}}
+
 </style>
 </head>
 <body>
@@ -146,6 +171,17 @@ table{width:100%;border-collapse:collapse;margin:12px 0;font-size:10.5px;line-he
 <div class="phase"><strong>مرحله ۴</strong><b>گسترش عملیاتی</b><span>خطوط و واحدهای بیشتر، گزارش و تحلیل تکمیلی</span></div>
 <div class="phase"><strong>مرحله ۵</strong><b>توسعه و بهینه‌سازی</b><span>تحلیل پیشرفته و در صورت نیاز توسعه چندسایتی</span></div>
 </div>
+
+<div class="diagram-wrap">
+<div class="diagram-title">نمای شماتیک نقشه راه استقرار ORBITA Pharma</div>
+<svg class="diagram-svg" viewBox="0 0 1000 220" role="img" aria-label="نقشه راه شش مرحله‌ای استقرار">
+<defs><marker id="roadArrow" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#47785b"/></marker></defs>
+<path d="M900 108 H95" stroke="#47785b" stroke-width="4" stroke-linecap="round" marker-end="url(#roadArrow)"/>
+<g><rect x="835" y="48" width="130" height="118" rx="12" fill="#ffffff" stroke="#9bb9ae" stroke-width="1.5"/><circle cx="900" cy="48" r="17" fill="#173f4c"/><text x="900" y="53" fill="#fff" font-size="13" text-anchor="middle" font-weight="bold">۰</text><text x="900" y="91" fill="#173f4c" font-size="15" text-anchor="middle" font-weight="bold">شناخت</text><text x="900" y="119" fill="#536b73" font-size="10" text-anchor="middle">اهداف و وضع موجود</text></g><g><rect x="675" y="48" width="130" height="118" rx="12" fill="#ffffff" stroke="#9bb9ae" stroke-width="1.5"/><circle cx="740" cy="48" r="17" fill="#173f4c"/><text x="740" y="53" fill="#fff" font-size="13" text-anchor="middle" font-weight="bold">۱</text><text x="740" y="91" fill="#173f4c" font-size="15" text-anchor="middle" font-weight="bold">طراحی</text><text x="740" y="119" fill="#536b73" font-size="10" text-anchor="middle">معماری و امنیت</text></g><g><rect x="515" y="48" width="130" height="118" rx="12" fill="#e9f2ee" stroke="#9bb9ae" stroke-width="1.5"/><circle cx="580" cy="48" r="17" fill="#173f4c"/><text x="580" y="53" fill="#fff" font-size="13" text-anchor="middle" font-weight="bold">۲</text><text x="580" y="91" fill="#173f4c" font-size="15" text-anchor="middle" font-weight="bold">پایلوت</text><text x="580" y="119" fill="#536b73" font-size="10" text-anchor="middle">اجرای محدود</text></g><g><rect x="355" y="48" width="130" height="118" rx="12" fill="#ffffff" stroke="#9bb9ae" stroke-width="1.5"/><circle cx="420" cy="48" r="17" fill="#173f4c"/><text x="420" y="53" fill="#fff" font-size="13" text-anchor="middle" font-weight="bold">۳</text><text x="420" y="91" fill="#173f4c" font-size="15" text-anchor="middle" font-weight="bold">پذیرش</text><text x="420" y="119" fill="#536b73" font-size="10" text-anchor="middle">آزمون و تطبیق</text></g><g><rect x="195" y="48" width="130" height="118" rx="12" fill="#ffffff" stroke="#9bb9ae" stroke-width="1.5"/><circle cx="260" cy="48" r="17" fill="#173f4c"/><text x="260" y="53" fill="#fff" font-size="13" text-anchor="middle" font-weight="bold">۴</text><text x="260" y="91" fill="#173f4c" font-size="15" text-anchor="middle" font-weight="bold">گسترش</text><text x="260" y="119" fill="#536b73" font-size="10" text-anchor="middle">افزودن خطوط</text></g><g><rect x="35" y="48" width="130" height="118" rx="12" fill="#ffffff" stroke="#9bb9ae" stroke-width="1.5"/><circle cx="100" cy="48" r="17" fill="#173f4c"/><text x="100" y="53" fill="#fff" font-size="13" text-anchor="middle" font-weight="bold">۵</text><text x="100" y="91" fill="#173f4c" font-size="15" text-anchor="middle" font-weight="bold">بهینه‌سازی</text><text x="100" y="119" fill="#536b73" font-size="10" text-anchor="middle">تحلیل و توسعه</text></g>
+<text x="500" y="202" fill="#607780" font-size="11" text-anchor="middle">عبور به هر مرحله پس از تأیید خروجی‌ها و معیارهای پذیرش مرحله قبل</text>
+</svg>
+<p class="diagram-note">این نقشه راه مفهومی است؛ زمان‌بندی و مدت هر مرحله پس از شناخت سایت و تعیین دامنه پایلوت نهایی می‌شود.</p>
+</div>
 <h3>۹-۱. اهمیت نقشه راه</h3>
 <ul class="list"><li><b>کاهش ریسک:</b> اتصال صنعتی و تغییرات سازمانی پیش از شناخت و تأیید، هزینه و ریسک غیرضروری ایجاد می‌کند.</li><li><b>اثبات ارزش در مقیاس محدود:</b> پایلوت امکان سنجش کیفیت داده، پذیرش کاربران و ارزش عملیاتی را پیش از توسعه گسترده فراهم می‌کند.</li><li><b>شفافیت سرمایه‌گذاری:</b> هزینه‌ها و منابع بر اساس خروجی هر مرحله و دامنه واقعی قابل برآورد می‌شوند.</li><li><b>حفظ امنیت و انطباق:</b> هر مرحله دارای دروازه تأیید فنی، امنیتی و در صورت لزوم کیفیت است.</li><li><b>قابلیت توقف یا اصلاح:</b> تصمیم ادامه، اصلاح یا توقف بر اساس شواهد و معیارهای پذیرش انجام می‌شود.</li><li><b>توسعه‌پذیری:</b> معماری و فرهنگ داده از ابتدا به‌گونه‌ای طراحی می‌شود که افزودن خطوط و حوزه‌های بعدی با نظم بیشتری انجام شود.</li></ul>
 </section>
@@ -227,6 +263,32 @@ table{width:100%;border-collapse:collapse;margin:12px 0;font-size:10.5px;line-he
 <tr><td>GxP / CSV</td><td>الزامات و رویه‌های کیفیت متناسب با کاربرد / اعتبارسنجی سامانه‌های رایانه‌ای</td></tr>
 <tr><td>KPI / OEE</td><td>شاخص کلیدی عملکرد / اثربخشی کلی تجهیزات</td></tr>
 </tbody></table>
+</section>
+
+<section class="section"><div class="tagline">TARGET EXPERIENCE · CONCEPTUAL DESIGN</div><h2>۱۸. تصویر مفهومی خروجی نهایی؛ پنل مانیتورینگ مدیریتی</h2>
+<p class="lead">در پایان استقرار، مدیر هلدینگ یا مدیر کارخانه می‌تواند از طریق یک صفحه یکپارچه، وضعیت خطوط، شاخص‌های اصلی، روند تولید و هشدارهای مهم را مشاهده کند. تصویر زیر یک نمونه طراحی اختصاصی از تجربه نهایی ORBITA Pharma است؛ داده‌ها و اعداد صرفاً نمایشی‌اند و پس از اتصال به منابع واقعی با داده معتبر جایگزین می‌شوند.</p>
+<div class="manager-screen">
+<div class="manager-head"><b>اوربیتا فارما | مرکز پایش مدیریتی</b><span>نمای نمونه · داده شبیه‌سازی‌شده · آخرین به‌روزرسانی: ۱۴:۳۲</span></div>
+<div class="manager-body">
+<div class="mstat"><small>تحقق برنامه تولید</small><strong>۹۲٫۴٪</strong><em>▲ ۳٫۱٪ نسبت به دوره قبل</em></div>
+<div class="mstat"><small>خطوط در حال فعالیت</small><strong>۸ از ۱۰</strong><em>۲ خط در توقف / آماده‌سازی</em></div>
+<div class="mstat"><small>آمادگی تجهیزات</small><strong>۹۶٫۸٪</strong><em>وضعیت نمونه عملیاتی</em></div>
+<div class="mstat"><small>هشدارهای فعال مهم</small><strong>۰۳</strong><em>نیازمند بررسی مسئول مربوطه</em></div>
+<div class="mpanel"><h4>وضعیت خطوط تولید</h4><div class="line-status">
+<div class="line-unit"><b><i class="light"></i>خط تولید ۰۱</b><span>در حال تولید · پایدار</span></div>
+<div class="line-unit"><b><i class="light"></i>خط تولید ۰۲</b><span>در حال تولید · پایدار</span></div>
+<div class="line-unit"><b><i class="light warn"></i>خط تولید ۰۳</b><span>آماده‌سازی · تحت پایش</span></div>
+<div class="line-unit"><b><i class="light"></i>خط بسته‌بندی ۰۱</b><span>در حال تولید · پایدار</span></div>
+<div class="line-unit"><b><i class="light off"></i>خط تولید ۰۴</b><span>توقف برنامه‌ریزی‌شده</span></div>
+<div class="line-unit"><b><i class="light"></i>خط بسته‌بندی ۰۲</b><span>در حال تولید · پایدار</span></div>
+</div></div>
+<div class="mpanel sidepanel"><h4>هشدارها و رویدادهای مهم</h4><div class="alert-row">● بررسی وضعیت تجهیز منتخب · واحد فنی</div><div class="alert-row">● نزدیک‌شدن شاخص محیطی به حد هشدار · تأسیسات</div><div class="alert-row">● تأخیر در به‌روزرسانی یک منبع داده · IT/OT</div><div class="alert-row">نمایش جزئیات بر اساس سطح دسترسی کاربر</div></div>
+<div class="mpanel"><h4>روند تحقق تولید در شیفت جاری</h4><svg class="manager-chart" viewBox="0 0 600 120" preserveAspectRatio="none" role="img" aria-label="نمودار نمونه روند تولید"><path d="M20 95 H580 M20 65 H580 M20 35 H580" stroke="#42616b" stroke-width="1" stroke-dasharray="3 4"/><path d="M20 88 L100 78 L180 82 L260 55 L340 60 L420 37 L500 43 L580 22" fill="none" stroke="#72c4a0" stroke-width="3"/><path d="M20 88 L100 78 L180 82 L260 55 L340 60 L420 37 L500 43 L580 22 L580 110 L20 110 Z" fill="#72c4a0" opacity=".12"/><g fill="#dcebe5" font-size="10"><text x="20" y="118">۰۸</text><text x="180" y="118">۱۰</text><text x="340" y="118">۱۲</text><text x="500" y="118">۱۴</text></g></svg></div>
+<div class="mpanel sidepanel"><h4>نمای شاخص‌های منتخب</h4><div class="alert-row">مصرف انرژی ویژه: ۱٫۱۸ کیلووات‌ساعت / واحد</div><div class="alert-row">توقف ثبت‌شده شیفت: ۴۲ دقیقه</div><div class="alert-row">وضعیت داده‌ها: ۹۸٪ به‌روز</div><div class="alert-row">گزارش مدیریتی: آماده مشاهده</div></div>
+</div>
+<div class="manager-foot"><span>ORBITA Pharma · طراحی مفهومی اختصاصی</span><span>تمام مقادیر نمونه‌اند و معیار عملیاتی یا تضمین عملکرد نیستند.</span></div>
+</div>
+<p class="diagram-note">در نسخه اجرایی، نام خطوط، رنگ وضعیت‌ها، شاخص‌ها، آستانه هشدار و سطح جزئیات بر اساس ساختار واقعی سایت، فرهنگ داده و مجوزهای کاربران تنظیم خواهد شد.</p>
 </section>
 <div class="footer-doc"><span>ORBITA PHARMA · پروپوزال جامع</span><span>سند پیشنهادی قابل سفارشی‌سازی · نسخه ۱.۰</span></div>
 </div></article></div>
