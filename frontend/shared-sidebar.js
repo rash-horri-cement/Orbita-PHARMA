@@ -29,7 +29,8 @@
    ]},
    {title:'مدیریت سامانه',items:[
     {label:'نمای کلی هلدینگ',icon:'▦',url:'areas/holding-overview.html',key:'holding-overview.html'},
-    {label:'مرکز ارائه اوربیتا',icon:'◇',url:'areas/presentation.html',key:'presentation.html'}
+    {label:'مرکز ارائه اوربیتا',icon:'◇',url:'areas/presentation.html',key:'presentation.html'},
+    {label:'پروپوزال جامع',icon:'▣',url:'areas/proposal.html',key:'proposal.html'}
    ]}
   ];
   const inAreas=/\/areas\//.test(location.pathname),prefix=inAreas?'../':'';
