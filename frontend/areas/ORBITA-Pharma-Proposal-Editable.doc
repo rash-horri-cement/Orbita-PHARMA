@@ -1,0 +1,283 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><title>پروپوزال جامع ORBITA Pharma</title><style>
+*{box-sizing:border-box}html,body{margin:0;direction:rtl;text-align:right;font-family:Tahoma,"Segoe UI",Arial,sans-serif;background:var(--orb-primary-soft);color:var(--orb-dark)}
+.main{min-width:0;flex:1}.top{min-height:66px;background:var(--orb-surface);border-bottom:1px solid var(--orb-primary-soft);display:flex;align-items:center;justify-content:space-between;padding:12px 25px;gap:12px}.top .crumb{font-size:12px;color:var(--orb-primary)}.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--orb-primary);background:var(--orb-surface);color:var(--orb-dark);border-radius:8px;padding:9px 13px;font:inherit;font-size:11px;cursor:pointer}.btn.primary{background:var(--orb-dark);color:white;border-color:var(--orb-dark)}.btn:hover{filter:brightness(.96)}
+.content{max-width:1180px;margin:auto;padding:25px}.doc{background:white;border:1px solid var(--orb-primary-soft);border-radius:14px;box-shadow:0 10px 32px #102b4510;overflow:hidden}
+.cover{min-height:560px;padding:64px 60px 48px;background:linear-gradient(145deg,var(--orb-dark),#183d50);color:white;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}.cover:before{content:"";position:absolute;width:420px;height:420px;border:1px solid #ffffff24;border-radius:50%;left:-100px;top:-145px;box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff06}.cover>*{position:relative}.brandline{font-size:13px;letter-spacing:3px;color:#b9d8d1;font-weight:bold}.cover-kicker{font-size:11px;letter-spacing:2px;color:#b9d8d1;margin-top:65px}.cover h1{font-size:36px;line-height:1.7;margin:12px 0 8px;max-width:760px}.cover p{font-size:15px;line-height:2.1;color:#e0eceb;max-width:720px}.cover-rule{width:90px;height:4px;background:#d7ad54;margin:22px 0}.cover-meta{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid #ffffff35;padding-top:20px;color:#d4e4e2;font-size:11px}
+.doc-body{padding:42px 54px 55px}.section{margin:0 0 34px;break-inside:avoid}.section h2{font-size:19px;color:var(--orb-dark);padding:0 0 11px;border-bottom:2px solid var(--orb-primary);margin:0 0 15px}.section h3{font-size:14px;color:var(--orb-dark);margin:20px 0 8px}.section p{font-size:12px;line-height:2.15;color:#344b58;margin:8px 0}.lead{font-size:14px!important;line-height:2.2!important;color:#294654!important}.muted{color:#667b85!important}.tagline{font-size:10px;color:var(--orb-primary);font-weight:bold;letter-spacing:1px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:15px 0}.mini{border:1px solid #dce8e7;background:#fbfdfc;border-radius:10px;padding:14px;break-inside:avoid}.mini b{display:block;color:var(--orb-dark);font-size:12px;margin-bottom:6px}.mini p{margin:0;font-size:11px}.numbered{counter-reset:item;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.numbered .mini{position:relative;padding-right:48px}.numbered .mini:before{counter-increment:item;content:counter(item,decimal-leading-zero);position:absolute;right:13px;top:14px;color:var(--orb-primary);font-weight:bold;font-size:15px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:10.5px;line-height:1.8}th{background:#eaf2f1;color:#173c4a;font-weight:bold}td,th{border:1px solid #d7e3e1;padding:8px 9px;vertical-align:top}tr{break-inside:avoid}
+.roadmap{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin:18px 0}.phase{background:#f2f7f6;border:1px solid #d9e7e4;border-top:4px solid var(--orb-primary);border-radius:8px;padding:11px 9px;min-height:130px}.phase strong{display:block;color:var(--orb-primary);font-size:10px}.phase b{display:block;font-size:11px;margin:8px 0}.phase span{font-size:9.5px;line-height:1.8;color:#526a73}
+.callout{background:#f5f8f7;border-right:4px solid var(--orb-primary);padding:14px 16px;margin:14px 0;border-radius:6px}.warning{border-right-color:#c18c35;background:#fffaf0}.callout b{font-size:11px}.callout p{margin:5px 0 0;font-size:11px}
+.list{padding-right:18px;margin:8px 0}.list li{font-size:11.5px;line-height:2;margin:4px 0;color:#344b58}
+.kpi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.kpi{padding:12px;border:1px solid #dce8e7;border-radius:8px}.kpi b{font-size:11px;display:block}.kpi span{font-size:10px;color:#60757e;line-height:1.8}
+.footer-doc{border-top:1px solid #dce8e7;padding:15px 0 0;margin-top:30px;color:#71838a;font-size:9px;display:flex;justify-content:space-between;gap:10px}
+.contents-list{columns:2;column-gap:35px;padding-right:18px}.contents-list li{font-size:11px;line-height:2.1;break-inside:avoid}
+@media(max-width:850px){.content{padding:12px}.cover{padding:42px 28px;min-height:480px}.cover h1{font-size:27px}.doc-body{padding:28px 22px}.roadmap{grid-template-columns:repeat(2,1fr)}.cards,.numbered{grid-template-columns:1fr}.kpi-grid{grid-template-columns:1fr 1fr}.top{padding:10px 12px}}
+@media print{ @page{size:A4;margin:16mm 15mm 17mm}html,body{background:white!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}#orbita-sidebar,.top,.no-print{display:none!important}.shell{display:block!important}.main{width:100%!important}.content{max-width:none!important;margin:0!important;padding:0!important}.doc{border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important}.cover{min-height:255mm;page-break-after:always;break-after:page;padding:22mm 18mm 17mm}.doc-body{padding:0!important}.section{margin-bottom:20px}.section h2{break-after:avoid}.mini,.phase,.callout,tr{break-inside:avoid}.roadmap{grid-template-columns:repeat(3,1fr)}.footer-doc{break-inside:avoid}a{color:inherit;text-decoration:none}}
+
+/* اختصاصی‌سازی شماتیک‌ها و نمای مدیریتی */
+.diagram-wrap{margin:18px 0 22px;padding:14px;border:1px solid #d8e6e3;border-radius:12px;background:linear-gradient(180deg,#fbfdfc,#f3f8f6);break-inside:avoid}
+.diagram-title{font-size:12px;font-weight:bold;color:#173c4a;margin:0 0 10px}
+.diagram-note{font-size:9.5px;color:#627780;line-height:1.9;margin:8px 0 0}
+.diagram-svg{display:block;width:100%;height:auto;max-height:430px}
+.manager-screen{margin:18px 0;border:1px solid #b9cbc8;border-radius:13px;overflow:hidden;background:#102b38;color:#eaf3f2;box-shadow:0 10px 24px #102b3820;break-inside:avoid}
+.manager-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 17px;background:#163b49;border-bottom:1px solid #365866}
+.manager-head b{font-size:13px;color:#fff}.manager-head span{font-size:9px;color:#b8d2cf}
+.manager-body{padding:14px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:10px}
+.mstat{grid-column:span 3;background:#183c49;border:1px solid #315765;border-radius:8px;padding:10px}
+.mstat small{display:block;color:#a9c5c3;font-size:9px}.mstat strong{display:block;color:#fff;font-size:19px;margin:6px 0}.mstat em{font-size:8px;color:#9bd2b7;font-style:normal}
+.mpanel{grid-column:span 7;background:#173744;border:1px solid #315765;border-radius:8px;padding:11px;min-height:145px}
+.mpanel.sidepanel{grid-column:span 5}.mpanel h4{font-size:10px;color:#d9e9e6;margin:0 0 10px}
+.line-status{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.line-unit{border:1px solid #3c6069;border-radius:7px;padding:9px;background:#1a414e}
+.line-unit b{font-size:9px;display:block;color:#eaf3f2}.line-unit span{font-size:8px;color:#9fc6be;display:block;margin-top:7px}
+.light{display:inline-block;width:7px;height:7px;border-radius:50%;background:#65c69a;margin-left:5px;box-shadow:0 0 8px #65c69a}
+.light.warn{background:#e2b65d;box-shadow:0 0 8px #e2b65d}.light.off{background:#dc7777;box-shadow:0 0 8px #dc7777}
+.alert-row{font-size:9px;line-height:2.2;border-bottom:1px solid #31515c;padding:3px 0;color:#d6e5e2}
+.manager-chart{width:100%;height:95px;display:block}
+.manager-foot{padding:8px 14px;border-top:1px solid #315765;color:#9cb7b5;font-size:8px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+@media(max-width:850px){.mstat{grid-column:span 6}.mpanel,.mpanel.sidepanel{grid-column:span 12}.manager-body{padding:9px}.line-status{grid-template-columns:1fr 1fr}}
+@media print{.diagram-wrap,.manager-screen{break-inside:avoid}.manager-screen{print-color-adjust:exact;-webkit-print-color-adjust:exact}.manager-body{display:block}.mstat,.mpanel,.mpanel.sidepanel{display:inline-block;vertical-align:top;width:31%;margin:4px}.mpanel{width:58%}.mpanel.sidepanel{width:38%}.diagram-svg{max-height:360px}}
+
+
+.pharma-dashboard-page{min-height:255mm;padding:13mm 10mm;background:#102b38;color:#eef8f5;page-break-after:always;break-after:page;overflow:hidden;border-radius:12px}
+.pharma-dashboard-page h2{color:#fff;border:0;margin:0;font-size:19px}.pharma-dashboard-page .sub{color:#b9d8d1;font-size:10px;margin:4px 0 12px}
+.pd-head{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;background:#163b49;border:1px solid #285765;border-radius:8px;margin-bottom:10px}
+.pd-brand{font-size:13px;font-weight:bold;color:#fff}.pd-brand small{display:block;color:#9bc6bf;font-size:8px;font-weight:normal}.pd-online{font-size:9px;color:#7ce6a1}
+.pd-nav{display:flex;gap:14px;flex-wrap:wrap;font-size:9px;color:#c5dcda;margin-top:8px}
+.pd-kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:8px 0}
+.pd-kpi{background:#173c49;border:1px solid #287183;border-radius:8px;padding:9px;text-align:center}.pd-kpi small{display:block;color:#b9d4d0;font-size:8px}.pd-kpi b{display:block;color:#fff;font-size:16px;margin:6px 0}.pd-kpi em{font-size:8px;color:#7de69e;font-style:normal}
+.pd-main{display:grid;grid-template-columns:1fr 180px;gap:8px;margin:8px 0}
+.pd-factory{background:linear-gradient(180deg,#1d5362,#153642);border:1px solid #287183;border-radius:9px;padding:10px;min-height:280px}
+.pd-factory h3,.pd-side h3,.pd-widget h3{font-size:10px;color:#d9efeb;margin:0 0 9px}
+.pd-svg{width:100%;height:auto;display:block}
+.pd-side{background:#173c49;border:1px solid #287183;border-radius:9px;padding:10px}
+.pd-state{padding:9px;border-bottom:1px solid #315765;font-size:9px;color:#e5f1ee}.pd-state strong{display:block;font-size:11px;margin-top:4px}.pd-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#32e47a;margin-left:5px}.pd-dot.warn{background:#efc24d}
+.pd-bottom{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:7px;margin-top:8px}
+.pd-widget{background:#173c49;border:1px solid #287183;border-radius:8px;padding:9px;min-height:115px}
+.pd-bars{height:70px;display:flex;align-items:end;gap:6px;padding:4px 7px;border-bottom:1px solid #6d8b8b}.pd-bars i{display:block;flex:1;background:linear-gradient(0deg,#078a9b,#31dfd0);border-radius:3px 3px 0 0}
+.pd-alert{font-size:8px;line-height:2.1;border-bottom:1px solid #315765;color:#d8e8e4}.pd-note{font-size:8px;color:#9dbbb7;line-height:1.9;margin-top:8px}
+@media print{.pharma-dashboard-page{border-radius:0;min-height:255mm;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
+
+.pharma-image-page{min-height:255mm;display:flex;align-items:center;justify-content:center;padding:8mm 4mm;page-break-after:always;break-after:page;background:#fff;overflow:hidden}.pharma-original-dashboard{display:block;width:100%;height:auto;max-height:240mm;object-fit:contain;margin:0 auto}
+@media print{.pharma-image-page{min-height:255mm;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
+body{background:#fff!important}.doc{box-shadow:none!important;border:0!important}.content{max-width:none!important;padding:0!important}</style></head><body><article class="doc" id="proposal-document">
+<section class="cover">
+<div class="brandline">ORBITA / PHARMA</div>
+<div><div class="cover-kicker">INDUSTRIAL INTELLIGENCE · OPERATIONS · INTEGRATION</div><h1>پروپوزال جامع طراحی و استقرار سامانه هوشمندی، مدیریت و پایش عملیات داروسازی</h1><div class="cover-rule"></div><p>چارچوبی یکپارچه برای مشاهده‌پذیری عملیاتی، مدیریت اجرایی، تحلیل داده‌های فنی، یکپارچه‌سازی صنعتی امن و توسعه‌پذیری در محیط‌های تولید دارویی.</p></div>
+<div class="cover-meta"><span>نسخه: ۱.۰ · پیش‌نویس قابل سفارشی‌سازی</span><span>تهیه‌شده توسط: ORBITA</span><span>تاریخ: آذر ۱۴۰۵</span></div>
+</section>
+
+<section class="pharma-image-page">
+<img class="pharma-original-dashboard" src="https://raw.githubusercontent.com/rash-horri-cement/Orbita-PHARMA/main/frontend/areas/Persian%20Pharma%20Factory%20Dashboard.png" alt="تصویر اصلی داشبورد مانیتورینگ ORBITA Pharma">
+</section>
+<div class="doc-body">
+<section class="section"><div class="tagline">EXECUTIVE PROPOSAL</div><h2>۱. خلاصه مدیریتی</h2>
+<p class="lead">ORBITA Pharma یک بستر نرم‌افزاری برای یکپارچه‌سازی اطلاعات عملیاتی، فنی و مدیریتی در محیط‌های تولید دارویی است. هدف، ایجاد تصویری روشن، به‌روز و قابل اتکا از وضعیت تولید، تجهیزات، تأسیسات، محیط‌های کنترل‌شده، رویدادها و شاخص‌های عملکردی است؛ به‌گونه‌ای که مدیران ارشد بتوانند وضعیت عملیات را در سطح کلان مشاهده کنند و مدیران اجرایی و کارشناسان نیز به داده‌ها و جزئیات فنی موردنیاز خود دسترسی داشته باشند.</p>
+<p>این راهکار به‌عنوان لایه‌ای مکمل بر سامانه‌های موجود طراحی می‌شود؛ نه جایگزین سامانه‌های تخصصی و معتبر کارخانه. داده‌ها از مسیرهای مورد تأیید واحدهای اتوماسیون، فناوری اطلاعات، امنیت و کیفیت دریافت می‌شوند و در داشبوردهای متناسب با نقش کاربران ارائه خواهند شد.</p>
+<div class="callout"><b>پیشنهاد محوری:</b><p>آغاز کار با شناخت فرایندها و منابع داده، طراحی معماری و امنیت، اجرای پایلوت کنترل‌شده و سپس توسعه مرحله‌ای بر اساس نتایج قابل اندازه‌گیری؛ با حفظ استقلال و ایمنی سامانه‌های کنترلی کارخانه.</p></div>
+</section>
+<section class="section"><h2>۲. معرفی ORBITA Pharma و دامنه قابلیت‌ها</h2>
+<p>ORBITA Pharma یک پلتفرم مشاهده‌پذیری و هوشمندی عملیات است که اطلاعات منتخب از سامانه‌های تولید، نگهداری، کیفیت، انبار، تأسیسات و زیرساخت را در یک محیط یکپارچه گردآوری و متناسب با مسئولیت هر کاربر نمایش می‌دهد.</p>
+<div class="cards">
+<div class="mini"><b>داشبورد مدیریت ارشد</b><p>نمای کلی وضعیت تولید، ظرفیت و عملکرد خطوط، توقف‌ها، هشدارهای مهم، وضعیت تأسیسات و شاخص‌های کلیدی در سطح کارخانه یا مجموعه.</p></div>
+<div class="mini"><b>مدیریت اجرایی و عملیات</b><p>نمای شیفت، برنامه و تحقق تولید، وضعیت خطوط، رویدادها، توقف‌ها، گلوگاه‌ها، پیگیری اقدامات و مقایسه عملکرد واحدها.</p></div>
+<div class="mini"><b>مانیتورینگ فنی و صنعتی</b><p>مشاهده وضعیت تجهیزات، پارامترهای منتخب فرایندی، روندها، وضعیت ارتباط داده، کیفیت داده، زمان آخرین به‌روزرسانی و جزئیات تگ‌ها.</p></div>
+<div class="mini"><b>نگهداری و تعمیرات</b><p>نمای آمادگی تجهیزات، ساعات کارکرد، توقف‌های فنی، سوابق و ارجاع‌های CMMS، برنامه‌های سرویس و تحلیل قابلیت اطمینان در صورت دسترسی به داده معتبر.</p></div>
+<div class="mini"><b>محیط، HVAC و اتاق‌های تمیز</b><p>نمای داده‌های منتخب دما، رطوبت، فشار تفاضلی، وضعیت هواسازها و نقاط پایش محیطی؛ با رعایت حدود مصوب و مرجع معتبر کیفیت.</p></div>
+<div class="mini"><b>تأسیسات و انرژی</b><p>پایش مصرف و روند انرژی، برق، آب، هوای فشرده، بخار، آب سرد و سایر یوتیلیتی‌ها بر اساس کنتورها و منابع داده تأییدشده.</p></div>
+<div class="mini"><b>مواد اولیه و انبار</b><p>نمای موجودی، گردش مواد، وضعیت تأمین و ارتباط اطلاعاتی با ERP/WMS؛ بدون جایگزینی سوابق رسمی انبار.</p></div>
+<div class="mini"><b>کیفیت، آزمایشگاه و گزارش‌ها</b><p>نمای ارجاعات و وضعیت اطلاعات منتخب LIMS/QMS، روندهای قابل مشاهده، گزارش‌های مدیریتی و مستندات تحلیلی؛ با حفظ مرجعیت سامانه تخصصی.</p></div>
+</div>
+<h3>۲-۱. حوزه‌های تولید قابل پوشش</h3>
+<ul class="list"><li>تولید داروهای جامد: توزین، اختلاط، گرانول‌سازی، خشک‌کردن، فشرده‌سازی، روکش و بسته‌بندی.</li><li>تولید داروهای مایع: آماده‌سازی، اختلاط، فیلتراسیون در صورت کاربرد، پرکنی، درب‌بندی، برچسب‌زنی و بسته‌بندی.</li><li>تولید محصولات تزریقی و استریل: آماده‌سازی، شست‌وشو، استریلیزاسیون، نواحی آسپتیک، پرکنی و بازرسی؛ متناسب با ساختار واقعی سایت.</li><li>انبارها، آزمایشگاه‌ها، تأسیسات، سیستم‌های تهویه و سایر واحدهای پشتیبان.</li></ul>
+</section>
+<section class="section"><h2>۳. مسئله سازمانی و ارزش پیشنهادی</h2>
+<p>اطلاعات عملیاتی کارخانه معمولاً در چندین سامانه و واحد سازمانی نگهداری می‌شود. پراکندگی داده‌ها، تفاوت تعاریف شاخص‌ها و تهیه دستی گزارش‌ها می‌تواند دید یکپارچه مدیران را محدود کند. ORBITA با ایجاد یک لایه مشاهده‌پذیری و تحلیل، امکان استفاده منسجم‌تر از داده‌های موجود را فراهم می‌کند.</p>
+<table><thead><tr><th>چالش متداول</th><th>پاسخ پیشنهادی ORBITA</th><th>ارزش قابل سنجش</th></tr></thead><tbody>
+<tr><td>پراکندگی اطلاعات بین سامانه‌ها</td><td>نمای یکپارچه با ارجاع به منبع اصلی</td><td>کاهش زمان گردآوری و تطبیق گزارش‌ها</td></tr>
+<tr><td>تأخیر در اطلاع از توقف‌ها</td><td>نمای رویداد و توقف با زمان و منبع مشخص</td><td>کاهش زمان تشخیص و پیگیری</td></tr>
+<tr><td>نبود تعریف واحد KPI</td><td>فرهنگ شاخص و فرمول محاسبه مصوب</td><td>قابلیت مقایسه معتبر بین خطوط و دوره‌ها</td></tr>
+<tr><td>دید محدود نسبت به وضعیت تجهیزات</td><td>نمای آمادگی، روند و سوابق منتخب</td><td>پشتیبانی از اولویت‌بندی نگهداری</td></tr>
+<tr><td>گزارش‌گیری دستی و تکراری</td><td>گزارش‌های زمان‌بندی‌شده و قابل ردیابی</td><td>کاهش فعالیت دستی و افزایش انسجام</td></tr>
+<tr><td>عدم شفافیت کیفیت داده</td><td>نمای تازگی، کیفیت و وضعیت ارتباط داده</td><td>جلوگیری از برداشت اشتباه از داده قدیمی یا ناقص</td></tr>
+</tbody></table>
+<p class="muted">میزان بهبود و صرفه‌جویی باید در مرحله شناخت، با خط مبنای واقعی و شاخص‌های مورد توافق اندازه‌گیری شود؛ این پروپوزال متضمن تضمین مالی یا عددی از پیش تعیین‌شده نیست.</p>
+</section>
+<section class="section"><h2>۴. مدل‌های کاربری و مدیریت اجرایی</h2>
+<p>سامانه بر مبنای نقش و سطح مسئولیت طراحی می‌شود تا هر کاربر به اطلاعات متناسب با تصمیم‌ها و وظایف خود دسترسی داشته باشد. سطوح نهایی دسترسی در مرحله طراحی تفصیلی و با تأیید مالکین فرایند تعیین خواهد شد.</p>
+<table><thead><tr><th>نقش سازمانی</th><th>اطلاعات و قابلیت‌های موردنیاز</th><th>نوع تصمیم / اقدام</th></tr></thead><tbody>
+<tr><td>مدیر ارشد / مدیر کارخانه</td><td>شاخص‌های کلان، وضعیت خطوط، توقف‌های مهم، روند تولید و گزارش عملکرد</td><td>تصمیم‌گیری، اولویت‌گذاری و تخصیص منابع</td></tr>
+<tr><td>مدیر تولید</td><td>برنامه و تحقق، عملکرد شیفت، وضعیت خطوط، توقف و گلوگاه‌ها</td><td>هماهنگی تولید و پیگیری انحرافات</td></tr>
+<tr><td>مدیر فنی و مهندسی</td><td>وضعیت تجهیزات، آلارم‌ها، روند پارامترها و داده‌های نگهداری</td><td>تحلیل فنی و برنامه‌ریزی تعمیرات</td></tr>
+<tr><td>مدیر تأسیسات</td><td>انرژی، یوتیلیتی، HVAC و وضعیت زیرساخت</td><td>پایش مصرف و پیگیری ناهنجاری‌ها</td></tr>
+<tr><td>کیفیت و تضمین کیفیت</td><td>ارجاعات کیفیت، وضعیت داده، سوابق و گزارش‌های مجاز</td><td>بازبینی در حدود مسئولیت و سامانه مرجع</td></tr>
+<tr><td>IT / OT و امنیت</td><td>سلامت ارتباطات، دسترسی‌ها، ثبت رخداد و وضعیت یکپارچه‌سازی</td><td>مدیریت فنی، امنیت و پشتیبانی</td></tr>
+<tr><td>کارشناس / سرپرست شیفت</td><td>وضعیت جاری خط، رویدادهای مرتبط و اطلاعات مجاز شیفت</td><td>هماهنگی و ارجاع به مسئول مربوطه</td></tr>
+</tbody></table>
+<h3>۴-۱. چرخه مدیریت اجرایی</h3>
+<div class="numbered">
+<div class="mini"><b>مشاهده</b><p>دریافت تصویر به‌روز از وضعیت تولید، تجهیزات، تأسیسات و رویدادهای مهم.</p></div>
+<div class="mini"><b>تشخیص انحراف</b><p>مقایسه داده‌ها با برنامه، حدود و قواعدی که مالک فرایند تأیید کرده است.</p></div>
+<div class="mini"><b>ارجاع و مسئولیت</b><p>تخصیص موضوع به واحد مسئول و ثبت وضعیت پیگیری در چارچوب گردش کار مصوب.</p></div>
+<div class="mini"><b>پیگیری و گزارش</b><p>نمایش روند اقدام، زمان پاسخ، نتیجه و گزارش مدیریتی برای بازبینی.</p></div>
+</div>
+<p class="muted">هرگونه فرمان عملیاتی، تغییر نقطه تنظیم، تأیید کیفیت، آزادسازی بچ یا اقدام کنترلی در سامانه مرجع و توسط افراد مجاز انجام می‌شود؛ ORBITA در دامنه پایه صرفاً نقش مشاهده و تحلیل دارد.</p>
+</section>
+<section class="section"><h2>۵. معماری فنی و یکپارچه‌سازی صنعتی</h2>
+<p>معماری پیشنهادی به‌صورت لایه‌ای و تفکیک‌شده طراحی می‌شود. مسیر دقیق اتصال، پروتکل‌ها، تجهیزات واسط و سیاست‌های شبکه باید توسط تیم اتوماسیون و امنیت OT/IT سایت بررسی و تصویب شود.</p>
+<table><thead><tr><th>لایه</th><th>اجزا و نقش</th><th>ملاحظات طراحی</th></tr></thead><tbody>
+<tr><td>منابع OT</td><td>PLC، DCS، SCADA/HMI، BMS، EMS، Historian و کنتورها</td><td>سامانه‌های مرجع کنترل و ثبت داده؛ بدون تغییر در منطق کنترلی</td></tr>
+<tr><td>مرز صنعتی / DMZ</td><td>Gateway، واسط تأییدشده، فایروال و سرویس واسط</td><td>جداسازی ناحیه‌ها و محدودسازی ارتباطات به جریان‌های مصوب</td></tr>
+<tr><td>دریافت و آماده‌سازی داده</td><td>سرویس خواندن داده، صف/بافر، اعتبارسنجی، نرمال‌سازی و ثبت کیفیت</td><td>حفظ زمان منبع، واحد، شناسه و وضعیت کیفیت</td></tr>
+<tr><td>لایه داده</td><td>Historian یا پایگاه داده سری زمانی برای تله‌متری؛ PostgreSQL برای داده‌های کاربردی</td><td>انتخاب فناوری نهایی بر اساس حجم، نرخ نمونه‌برداری و سیاست نگهداری</td></tr>
+<tr><td>لایه کاربرد</td><td>API، مدیریت هویت و دسترسی، منطق شاخص‌ها و گزارش</td><td>کنترل دسترسی سمت سرور و ثبت رخدادهای مهم</td></tr>
+<tr><td>لایه ارائه</td><td>داشبورد وب، نمایشگر اتاق مدیریت، گزارش و تحلیل</td><td>نمایش متناسب با نقش و سطح دسترسی کاربر</td></tr>
+</tbody></table>
+<h3>۵-۱. مسیر مرجع تبادل داده</h3>
+<div class="callout"><b>PLC / DCS / SCADA / BMS / EMS / Historian</b><p>↓ منبع داده و رابط مورد تأیید سایت</p><p><b>Industrial DMZ / Read-only Gateway</b></p><p>↓ جریان محدود و کنترل‌شده</p><p><b>Data Integration Service → Historian / Data Store → ORBITA API</b></p><p>↓</p><p><b>داشبوردهای مدیریتی و فنی با دسترسی نقش‌محور</b></p></div>
+<h3>۵-۲. اصول اتصال به PLC و SCADA</h3>
+<ul class="list"><li>اولویت با API یا رابط گزارش‌گیری Historian و سپس Gateway مورد تأیید کارخانه است.</li><li>در صورت پشتیبانی و تصویب سایت، OPC UA می‌تواند یکی از گزینه‌های تبادل داده باشد؛ انتخاب پروتکل پس از بررسی سازگاری و امنیت انجام می‌شود.</li><li>فهرست تگ‌ها، نوع داده، واحد مهندسی، نرخ به‌روزرسانی، زمان منبع، شناسه تجهیز و مالک داده باید مستند شود.</li><li>حساب کاربری اختصاصی با حداقل سطح دسترسی و فقط برای نقاط مصوب تعریف می‌شود.</li><li>هیچ مسیر نوشتن، فرمان، تغییر Recipe، Setpoint یا تأیید آلارم به PLC/SCADA در دامنه پایه ORBITA ایجاد نمی‌شود.</li><li>ارتباط مستقیم مرورگر کاربر با PLC ممنوع است؛ دسترسی‌ها از لایه‌های واسط و کنترل‌شده عبور می‌کنند.</li></ul>
+<h3>۵-۳. داده‌های فنی قابل نمایش</h3>
+<p>بسته به فرایند و ابزار دقیق موجود، می‌توان داده‌هایی مانند وضعیت Run/Stop، سرعت و شمارنده تولید، دما، فشار، رطوبت، اختلاف فشار، جریان، توان، مصرف انرژی، ساعات کارکرد، وضعیت ارتباط، آلارم‌های منتخب و کیفیت داده را نمایش داد. حدود مجاز و معنای هر پارامتر باید از مدارک مصوب مهندسی و کیفیت دریافت شود.</p>
+</section>
+<div class="diagram-wrap"><div class="diagram-title">شماتیک مسیر داده از تجهیزات تا داشبورد مدیریتی</div><svg class="diagram-svg" viewBox="0 0 1000 260" role="img" aria-label="مسیر داده از تجهیزات کارخانه به داشبورد مدیریتی"><defs><marker id="orbDataArrow" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#47785b"/></marker></defs><g><rect x="820" y="70" width="160" height="105" rx="12" fill="#eaf2ef" stroke="#9bb9ae" stroke-width="1.5"/><text x="900" y="111" text-anchor="middle" fill="#173c4a" font-size="15" font-weight="bold">منابع صنعتی</text><text x="900" y="140" text-anchor="middle" fill="#536b73" font-size="11">PLC · SCADA · BMS</text></g><g><rect x="620" y="70" width="160" height="105" rx="12" fill="#eaf2ef" stroke="#9bb9ae" stroke-width="1.5"/><text x="700" y="111" text-anchor="middle" fill="#173c4a" font-size="15" font-weight="bold">درگاه داده</text><text x="700" y="140" text-anchor="middle" fill="#536b73" font-size="11">فقط‌خواندنی</text></g><g><rect x="420" y="70" width="160" height="105" rx="12" fill="#fff4df" stroke="#9bb9ae" stroke-width="1.5"/><text x="500" y="111" text-anchor="middle" fill="#173c4a" font-size="15" font-weight="bold">ناحیه DMZ</text><text x="500" y="140" text-anchor="middle" fill="#536b73" font-size="11">تبادل کنترل‌شده</text></g><g><rect x="220" y="70" width="160" height="105" rx="12" fill="#eaf2ef" stroke="#9bb9ae" stroke-width="1.5"/><text x="300" y="111" text-anchor="middle" fill="#173c4a" font-size="15" font-weight="bold">لایه داده</text><text x="300" y="140" text-anchor="middle" fill="#536b73" font-size="11">تاریخچه و تحلیل</text></g><g><rect x="20" y="70" width="160" height="105" rx="12" fill="#dcebe5" stroke="#9bb9ae" stroke-width="1.5"/><text x="100" y="111" text-anchor="middle" fill="#173c4a" font-size="15" font-weight="bold">پنل ORBITA</text><text x="100" y="140" text-anchor="middle" fill="#536b73" font-size="11">نمای مدیریتی</text></g><path d="M820 122 H785 M620 122 H585 M420 122 H385 M220 122 H185" stroke="#47785b" stroke-width="4" marker-end="url(#orbDataArrow)"/><text x="500" y="35" text-anchor="middle" fill="#173c4a" font-size="13" font-weight="bold">دریافت و تحلیل داده بدون ارسال فرمان کنترلی به تجهیزات</text><text x="500" y="220" text-anchor="middle" fill="#607780" font-size="11">جزئیات پروتکل و جریان‌های مجاز در طراحی تفصیلی و با تأیید OT/IT تعیین می‌شود.</text></svg><p class="diagram-note">نمای مفهومی مسیر داده؛ نقشه اجرایی شبکه و ماتریس جریان‌ها در مرحله طراحی تهیه و تصویب خواهد شد.</p></div><section class="section"><h2>۶. امنیت سایبری، تفکیک OT/IT و کنترل دسترسی</h2><div class="diagram-wrap"><div class="diagram-title">شماتیک تفکیک ناحیه‌های صنعتی و سازمانی</div><svg class="diagram-svg" viewBox="0 0 1000 230" role="img" aria-label="تفکیک شبکه OT، DMZ و IT"><rect x="720" y="35" width="220" height="135" rx="12" fill="#eaf2ef" stroke="#8fb1a5" stroke-width="2"/><text x="830" y="72" text-anchor="middle" fill="#173c4a" font-size="17" font-weight="bold">ناحیه OT</text><text x="830" y="104" text-anchor="middle" fill="#536b73" font-size="12">PLC · SCADA · HMI</text><text x="830" y="132" text-anchor="middle" fill="#536b73" font-size="11">کنترل فرایند</text><rect x="390" y="35" width="220" height="135" rx="12" fill="#fff4df" stroke="#d4b16a" stroke-width="2"/><text x="500" y="72" text-anchor="middle" fill="#805d22" font-size="17" font-weight="bold">ناحیه DMZ</text><text x="500" y="104" text-anchor="middle" fill="#806b46" font-size="12">واسط تبادل کنترل‌شده</text><text x="500" y="132" text-anchor="middle" fill="#806b46" font-size="11">ثبت و محدودسازی</text><rect x="60" y="35" width="220" height="135" rx="12" fill="#e9f0f5" stroke="#91a9b8" stroke-width="2"/><text x="170" y="72" text-anchor="middle" fill="#173c4a" font-size="17" font-weight="bold">ناحیه IT</text><text x="170" y="104" text-anchor="middle" fill="#536b73" font-size="12">ORBITA · گزارش‌ها</text><text x="170" y="132" text-anchor="middle" fill="#536b73" font-size="11">کاربران سازمانی</text><path d="M720 102 H610 M390 102 H280" stroke="#47785b" stroke-width="4"/><g fill="#173c4a"><rect x="638" y="83" width="54" height="38" rx="6"/><rect x="308" y="83" width="54" height="38" rx="6"/></g><g fill="#fff" font-size="9" text-anchor="middle"><text x="665" y="106">فایروال</text><text x="335" y="106">فایروال</text></g><text x="500" y="205" text-anchor="middle" fill="#607780" font-size="11">ارتباطات حداقلی، مجاز و مستند؛ بدون اتصال مستقیم و کنترل‌نشده بین ناحیه‌ها</text></svg></div>
+<p>امنیت باید از مرحله طراحی در معماری لحاظ شود و به تنظیمات نهایی شبکه، زیرساخت، هویت، نرم‌افزار و عملیات پشتیبانی گسترش یابد. هیچ ابزار یا محصولی به‌تنهایی تضمین‌کننده امنیت نیست؛ کنترل‌ها باید متناسب با ریسک و سیاست سایت پیاده‌سازی و آزمون شوند.</p>
+<div class="cards">
+<div class="mini"><b>تفکیک شبکه و DMZ</b><p>جداسازی ناحیه کنترل صنعتی از شبکه سازمانی و تعریف جریان‌های ارتباطی محدود، مستند و مورد تأیید.</p></div>
+<div class="mini"><b>حداقل سطح دسترسی</b><p>حساب‌های اختصاصی، نقش‌های مجزا، احراز هویت مناسب، مدیریت نشست و بازبینی دوره‌ای مجوزها.</p></div>
+<div class="mini"><b>فایروال و Allowlist</b><p>محدودسازی مبدأ، مقصد، سرویس و پورت‌های موردنیاز؛ حذف دسترسی‌های غیرضروری و ثبت تغییرات.</p></div>
+<div class="mini"><b>ثبت رخداد و ممیزی</b><p>ثبت ورود، خروج، تغییر تنظیمات کاربردی، عملیات مدیریتی و رخدادهای امنیتی با زمان معتبر.</p></div>
+<div class="mini"><b>رمزنگاری و مدیریت اسرار</b><p>استفاده از TLS در مسیرهای مناسب، حفاظت از کلیدها و گواهی‌ها و عدم قراردادن رمزها در کد.</p></div>
+<div class="mini"><b>پشتیبان‌گیری و بازیابی</b><p>سیاست پشتیبان‌گیری، آزمون بازیابی، نگهداری نسخه‌ها و تعیین مسئولیت بازیابی سرویس.</p></div>
+<div class="mini"><b>پایش و پاسخ به رخداد</b><p>پایش سلامت سرویس‌ها، ثبت خطا، مدیریت آسیب‌پذیری و فرایند پاسخ به رخداد امنیتی.</p></div>
+<div class="mini"><b>توسعه و تغییر کنترل‌شده</b><p>بازبینی کد، مدیریت وابستگی‌ها، آزمون پیش از انتشار، تفکیک محیط توسعه و بهره‌برداری.</p></div>
+</div>
+<h3>۶-۱. کنترل‌های پیشنهادی در مسیر اجرا</h3>
+<ul class="list"><li>تهیه نقشه شبکه و فهرست جریان‌های مجاز پیش از هر اتصال.</li><li>ارزیابی ریسک تهدید، سطح دسترسی، دارایی‌ها و وابستگی به تأمین‌کنندگان.</li><li>تعیین سیاست وصله امنیتی، گواهی‌ها، کلیدها، ثبت رخداد و نگهداری لاگ.</li><li>آزمون نفوذ و ارزیابی امنیتی متناسب با دامنه و سیاست سازمان، پیش از بهره‌برداری.</li><li>تعیین RPO/RTO، سناریوی قطعی ارتباط و مسئولیت بازیابی.</li><li>عدم استفاده از داده واقعی، رمز عبور یا دسترسی تولید در نسخه عمومی نمایشی.</li></ul>
+</section>
+<section class="section"><h2>۷. الزامات کیفیت دارویی، GxP و یکپارچگی داده</h2>
+<p>کاربرد ORBITA باید پیش از اجرا به‌روشنی تعریف شود. اگر سامانه صرفاً برای مشاهده مدیریتی و تحلیل غیرمرتبط با تصمیم‌های GxP استفاده شود، این مرز باید مستند و رعایت شود. هرگونه استفاده مؤثر بر سوابق یا تصمیم‌های تحت GxP نیازمند ارزیابی رسمی توسط واحد کیفیت و CSV، تعیین الزامات، تحلیل ریسک و برنامه معتبرسازی متناسب با کاربرد است.</p>
+<ul class="list"><li>ORBITA جایگزین MES، LIMS، QMS، EMS، BMS، ERP یا سامانه معتبر SCADA نیست.</li><li>ORBITA در دامنه پایه ابزار آزادسازی بچ، تأیید نتایج آزمایشگاهی یا تعیین وضعیت قابل عرضه محصول نیست.</li><li>منبع اصلی هر داده، مالک داده، زمان ثبت، واحد، کیفیت و سابقه تغییرات باید قابل شناسایی باشد.</li><li>در صورت تعریف کاربرد GxP، الزامات مستندسازی، ردیابی، کنترل تغییر، آزمون، بازبینی Audit Trail و اعتبارسنجی باید پیش از آن کاربرد تعیین شوند.</li><li>نمایش یک آلارم یا چراغ سبز در داشبورد به‌معنای آلارم معتبر GMP یا تأیید شرایط محیطی نیست.</li></ul>
+<div class="callout warning"><b>دروازه تصمیم کیفیت:</b><p>هیچ قابلیت یا داده‌ای نباید پیش از تعیین Intended Use و تأیید واحد کیفیت برای تصمیم رسمی محصول یا فرایند معتبر تلقی شود.</p></div>
+</section>
+<section class="section"><h2>۸. روش اجرا و بسته‌های کاری پروژه</h2>
+<table><thead><tr><th>بسته کاری</th><th>فعالیت‌های اصلی</th><th>خروجی قابل تحویل</th></tr></thead><tbody>
+<tr><td>۱. شناخت و نیازسنجی</td><td>مصاحبه، بازدید، نقشه فرایند، فهرست سامانه‌ها و تعیین اهداف</td><td>سند نیازمندی و محدوده پروژه</td></tr>
+<tr><td>۲. طراحی راهکار و معماری</td><td>طراحی کاربرد، نقش‌ها، معماری داده، زیرساخت و شبکه</td><td>سند معماری و طراحی تفصیلی</td></tr>
+<tr><td>۳. امنیت و مجوزها</td><td>ارزیابی OT/IT، DMZ، جریان‌های شبکه و کنترل دسترسی</td><td>طرح امنیت و تأییدیه‌های اتصال</td></tr>
+<tr><td>۴. آماده‌سازی داده</td><td>فهرست تگ‌ها، فرهنگ داده، واحدها، زمان و کیفیت</td><td>ماتریس تگ و فرهنگ شاخص‌ها</td></tr>
+<tr><td>۵. توسعه و یکپارچه‌سازی</td><td>پیاده‌سازی رابط خواندن، API، پایگاه داده و داشبوردها</td><td>نسخه پیکربندی‌شده و مستند اتصال</td></tr>
+<tr><td>۶. آزمون و تطبیق</td><td>آزمون عملکرد، تطبیق با منبع، امنیت و پذیرش کاربر</td><td>گزارش آزمون و فهرست نواقص</td></tr>
+<tr><td>۷. آموزش و تحویل</td><td>آموزش نقش‌ها، مستندات، پشتیبان‌گیری و پشتیبانی</td><td>بسته تحویل و دستورالعمل بهره‌برداری</td></tr>
+<tr><td>۸. توسعه مرحله‌ای</td><td>افزودن خطوط، سامانه‌ها، شاخص‌ها و سایت‌های بعدی</td><td>برنامه توسعه و برآورد مرحله بعد</td></tr>
+</tbody></table>
+</section>
+<section class="section"><h2>۹. نقشه راه پیشنهادی استقرار</h2>
+<p>نقشه راه زیر چارچوبی مرحله‌ای است. مدت هر مرحله پس از شناخت وضعیت زیرساخت، دسترسی به منابع داده، تأییدهای امنیتی و الزامات کیفیت تعیین می‌شود؛ بنابراین زمان‌ها در این نسخه به‌صورت قطعی اعلام نشده‌اند.</p>
+<div class="roadmap">
+<div class="phase"><strong>مرحله ۰</strong><b>شناخت و هم‌راستاسازی</b><span>اهداف، ذی‌نفعان، فرایندها، سامانه‌ها و محدوده اولیه</span></div>
+<div class="phase"><strong>مرحله ۱</strong><b>طراحی و تصویب</b><span>معماری، امنیت، کاربرد موردنظر، KPI و طرح داده</span></div>
+<div class="phase"><strong>مرحله ۲</strong><b>پایلوت محدود</b><span>یک حوزه منتخب، نقاط داده مصوب و داشبوردهای اولیه</span></div>
+<div class="phase"><strong>مرحله ۳</strong><b>تثبیت و پذیرش</b><span>تطبیق داده، آزمون، آموزش و رفع نواقص</span></div>
+<div class="phase"><strong>مرحله ۴</strong><b>گسترش عملیاتی</b><span>خطوط و واحدهای بیشتر، گزارش و تحلیل تکمیلی</span></div>
+<div class="phase"><strong>مرحله ۵</strong><b>توسعه و بهینه‌سازی</b><span>تحلیل پیشرفته و در صورت نیاز توسعه چندسایتی</span></div>
+</div>
+
+<div class="diagram-wrap">
+<div class="diagram-title">نمای شماتیک نقشه راه استقرار ORBITA Pharma</div>
+<svg class="diagram-svg" viewBox="0 0 1000 220" role="img" aria-label="نقشه راه شش مرحله‌ای استقرار">
+<defs><marker id="roadArrow" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#47785b"/></marker></defs>
+<path d="M900 108 H95" stroke="#47785b" stroke-width="4" stroke-linecap="round" marker-end="url(#roadArrow)"/>
+<g><rect x="835" y="48" width="130" height="118" rx="12" fill="#ffffff" stroke="#9bb9ae" stroke-width="1.5"/><circle cx="900" cy="48" r="17" fill="#173f4c"/><text x="900" y="53" fill="#fff" font-size="13" text-anchor="middle" font-weight="bold">۰</text><text x="900" y="91" fill="#173f4c" font-size="15" text-anchor="middle" font-weight="bold">شناخت</text><text x="900" y="119" fill="#536b73" font-size="10" text-anchor="middle">اهداف و وضع موجود</text></g><g><rect x="675" y="48" width="130" height="118" rx="12" fill="#ffffff" stroke="#9bb9ae" stroke-width="1.5"/><circle cx="740" cy="48" r="17" fill="#173f4c"/><text x="740" y="53" fill="#fff" font-size="13" text-anchor="middle" font-weight="bold">۱</text><text x="740" y="91" fill="#173f4c" font-size="15" text-anchor="middle" font-weight="bold">طراحی</text><text x="740" y="119" fill="#536b73" font-size="10" text-anchor="middle">معماری و امنیت</text></g><g><rect x="515" y="48" width="130" height="118" rx="12" fill="#e9f2ee" stroke="#9bb9ae" stroke-width="1.5"/><circle cx="580" cy="48" r="17" fill="#173f4c"/><text x="580" y="53" fill="#fff" font-size="13" text-anchor="middle" font-weight="bold">۲</text><text x="580" y="91" fill="#173f4c" font-size="15" text-anchor="middle" font-weight="bold">پایلوت</text><text x="580" y="119" fill="#536b73" font-size="10" text-anchor="middle">اجرای محدود</text></g><g><rect x="355" y="48" width="130" height="118" rx="12" fill="#ffffff" stroke="#9bb9ae" stroke-width="1.5"/><circle cx="420" cy="48" r="17" fill="#173f4c"/><text x="420" y="53" fill="#fff" font-size="13" text-anchor="middle" font-weight="bold">۳</text><text x="420" y="91" fill="#173f4c" font-size="15" text-anchor="middle" font-weight="bold">پذیرش</text><text x="420" y="119" fill="#536b73" font-size="10" text-anchor="middle">آزمون و تطبیق</text></g><g><rect x="195" y="48" width="130" height="118" rx="12" fill="#ffffff" stroke="#9bb9ae" stroke-width="1.5"/><circle cx="260" cy="48" r="17" fill="#173f4c"/><text x="260" y="53" fill="#fff" font-size="13" text-anchor="middle" font-weight="bold">۴</text><text x="260" y="91" fill="#173f4c" font-size="15" text-anchor="middle" font-weight="bold">گسترش</text><text x="260" y="119" fill="#536b73" font-size="10" text-anchor="middle">افزودن خطوط</text></g><g><rect x="35" y="48" width="130" height="118" rx="12" fill="#ffffff" stroke="#9bb9ae" stroke-width="1.5"/><circle cx="100" cy="48" r="17" fill="#173f4c"/><text x="100" y="53" fill="#fff" font-size="13" text-anchor="middle" font-weight="bold">۵</text><text x="100" y="91" fill="#173f4c" font-size="15" text-anchor="middle" font-weight="bold">بهینه‌سازی</text><text x="100" y="119" fill="#536b73" font-size="10" text-anchor="middle">تحلیل و توسعه</text></g>
+<text x="500" y="202" fill="#607780" font-size="11" text-anchor="middle">عبور به هر مرحله پس از تأیید خروجی‌ها و معیارهای پذیرش مرحله قبل</text>
+</svg>
+<p class="diagram-note">این نقشه راه مفهومی است؛ زمان‌بندی و مدت هر مرحله پس از شناخت سایت و تعیین دامنه پایلوت نهایی می‌شود.</p>
+</div>
+<h3>۹-۱. اهمیت نقشه راه</h3>
+<ul class="list"><li><b>کاهش ریسک:</b> اتصال صنعتی و تغییرات سازمانی پیش از شناخت و تأیید، هزینه و ریسک غیرضروری ایجاد می‌کند.</li><li><b>اثبات ارزش در مقیاس محدود:</b> پایلوت امکان سنجش کیفیت داده، پذیرش کاربران و ارزش عملیاتی را پیش از توسعه گسترده فراهم می‌کند.</li><li><b>شفافیت سرمایه‌گذاری:</b> هزینه‌ها و منابع بر اساس خروجی هر مرحله و دامنه واقعی قابل برآورد می‌شوند.</li><li><b>حفظ امنیت و انطباق:</b> هر مرحله دارای دروازه تأیید فنی، امنیتی و در صورت لزوم کیفیت است.</li><li><b>قابلیت توقف یا اصلاح:</b> تصمیم ادامه، اصلاح یا توقف بر اساس شواهد و معیارهای پذیرش انجام می‌شود.</li><li><b>توسعه‌پذیری:</b> معماری و فرهنگ داده از ابتدا به‌گونه‌ای طراحی می‌شود که افزودن خطوط و حوزه‌های بعدی با نظم بیشتری انجام شود.</li></ul>
+</section>
+<section class="section"><h2>۱۰. پایلوت پیشنهادی و معیارهای پذیرش</h2>
+<p>پایلوت باید محدود، قابل اندازه‌گیری و دارای مالک مشخص باشد. انتخاب حوزه پایلوت با مشارکت تولید، مهندسی، اتوماسیون، IT/OT و کیفیت انجام می‌شود. نمونه مناسب می‌تواند یک خط تولید یا بسته‌بندی به همراه تعدادی تجهیز و نقاط منتخب تأسیسات باشد.</p>
+<h3>۱۰-۱. معیارهای پذیرش پیشنهادی</h3>
+<ul class="list"><li>برای هر نقطه داده، منبع، مالک، شناسه، واحد و نرخ به‌روزرسانی مستند شده باشد.</li><li>دریافت داده از مسیر فقط‌خواندنی مصوب انجام شود و هیچ قابلیت نوشتن به OT وجود نداشته باشد.</li><li>مقادیر نمونه با منبع مرجع در تلورانس توافق‌شده تطبیق داشته باشند.</li><li>زمان منبع، زمان دریافت و وضعیت کیفیت/تازگی داده در رابط کاربری قابل مشاهده باشد.</li><li>قطع ارتباط، داده قدیمی و داده نامعتبر به‌صورت شفاف نمایش داده شوند.</li><li>دسترسی کاربران مطابق نقش و محدوده مصوب کنترل شود.</li><li>تعریف شاخص‌ها، رویدادها و فرمول‌ها مستند و قابل ردیابی باشد.</li><li>آزمون عملکرد، امنیت و بازیابی انجام یا مستند شده باشد و نواقص بحرانی تعیین تکلیف شوند.</li><li>نتیجه پایلوت توسط نمایندگان واحدهای مرتبط بازبینی و صورت‌جلسه شود.</li></ul>
+</section>
+<section class="section"><h2>۱۱. شاخص‌های کلیدی عملکرد پیشنهادی</h2>
+<p>فهرست نهایی شاخص‌ها باید با تعاریف رسمی سازمان و کیفیت داده منابع هماهنگ شود. نمونه شاخص‌ها:</p>
+<div class="kpi-grid">
+<div class="kpi"><b>تحقق برنامه تولید</b><span>مقایسه خروجی واقعی منبع معتبر با برنامه مصوب</span></div>
+<div class="kpi"><b>OEE و دسترس‌پذیری</b><span>در صورت وجود داده معتبر و تعریف مورد توافق</span></div>
+<div class="kpi"><b>مدت توقف و علل آن</b><span>زمان، دسته‌بندی و مرجع ثبت توقف</span></div>
+<div class="kpi"><b>مصرف ویژه انرژی</b><span>مصرف انرژی نسبت به واحد خروجی تعریف‌شده</span></div>
+<div class="kpi"><b>آمادگی تجهیزات</b><span>وضعیت عملیاتی بر اساس داده و تعریف مالک تجهیز</span></div>
+<div class="kpi"><b>سلامت و تازگی داده</b><span>درصد نقاط سالم، قدیمی، نامعتبر یا فاقد داده</span></div>
+<div class="kpi"><b>شاخص‌های محیطی</b><span>روند پارامترهای منتخب بر اساس نقاط و حدود مصوب</span></div>
+<div class="kpi"><b>زمان رسیدگی به رویداد</b><span>زمان تشخیص، ارجاع و بسته‌شدن در سامانه مرجع</span></div>
+<div class="kpi"><b>عملکرد نگهداری</b><span>شاخص‌های منتخب MTTR/MTBF در صورت کفایت داده</span></div>
+</div>
+</section>
+<section class="section"><h2>۱۲. اقلام قابل تحویل پروژه</h2>
+<ul class="list"><li>سند شناخت وضع موجود، نیازمندی‌ها و محدوده پروژه.</li><li>سند معماری فنی، شبکه، داده و امنیت.</li><li>ماتریس منابع داده، فهرست تگ‌ها و فرهنگ شاخص‌ها.</li><li>داشبوردهای مدیریتی، اجرایی و فنی متناسب با دامنه مصوب.</li><li>رابط‌ها و سرویس‌های یکپارچه‌سازی مورد توافق و مستندات آن‌ها.</li><li>ماتریس نقش‌ها و دسترسی‌ها و تنظیمات مرتبط.</li><li>گزارش آزمون، تطبیق داده، نواقص و معیارهای پذیرش.</li><li>راهنمای کاربری، راهنمای پشتیبانی و مستندات پشتیبان‌گیری/بازیابی.</li><li>برنامه آموزش و صورت‌جلسه تحویل.</li><li>گزارش نتایج پایلوت و پیشنهاد توسعه مرحله بعد.</li></ul>
+</section>
+<section class="section"><h2>۱۳. ساختار حاکمیت و مسئولیت‌ها</h2>
+<table><thead><tr><th>ذی‌نفع</th><th>مسئولیت کلیدی</th></tr></thead><tbody>
+<tr><td>حامی ارشد / مدیریت</td><td>تعیین هدف، حمایت سازمانی، رفع موانع و تصویب دروازه‌های اصلی</td></tr>
+<tr><td>مالک فرایند تولید</td><td>تعیین نیاز عملیاتی، تعاریف شاخص و پذیرش کاربردی</td></tr>
+<tr><td>مهندسی و اتوماسیون</td><td>مالکیت منابع OT، تأیید رابط، تگ‌ها و ایمنی فرایند</td></tr>
+<tr><td>IT و امنیت سایبری</td><td>زیرساخت، هویت، شبکه، امنیت، پشتیبان‌گیری و عملیات فناوری</td></tr>
+<tr><td>کیفیت و CSV</td><td>تعیین Intended Use، ارزیابی GxP و الزامات معتبرسازی در صورت نیاز</td></tr>
+<tr><td>تیم ORBITA</td><td>تحلیل، طراحی، توسعه، یکپارچه‌سازی، آزمون، مستندسازی و آموزش در محدوده قرارداد</td></tr>
+<tr><td>نگهداری و تأسیسات</td><td>تعریف اطلاعات تجهیزات، رویدادها، نقاط پایش و قواعد عملیاتی مرتبط</td></tr>
+</tbody></table>
+</section>
+<section class="section"><h2>۱۴. ریسک‌ها و اقدامات کنترلی</h2>
+<table><thead><tr><th>ریسک</th><th>پیامد محتمل</th><th>اقدام کنترلی پیشنهادی</th></tr></thead><tbody>
+<tr><td>داده ناقص یا ناسازگار</td><td>گزارش نادرست و کاهش اعتماد کاربران</td><td>فرهنگ داده، تطبیق با منبع و نمایش کیفیت/تازگی</td></tr>
+<tr><td>تأخیر در مجوزهای شبکه</td><td>تغییر برنامه و تأخیر پایلوت</td><td>درگیرکردن زودهنگام IT/OT و تصویب معماری</td></tr>
+<tr><td>ابهام در مالکیت داده</td><td>اختلاف در تعریف شاخص و مرجعیت</td><td>تعیین Data Owner و System of Record</td></tr>
+<tr><td>گسترش کنترل‌نشده دامنه</td><td>افزایش هزینه و زمان</td><td>محدوده مصوب، کنترل تغییر و تحویل مرحله‌ای</td></tr>
+<tr><td>کاربرد ناخواسته در تصمیم GxP</td><td>ریسک کیفیت و انطباق</td><td>تعریف Intended Use، محدودیت کاربرد و تأیید QA/CSV</td></tr>
+<tr><td>وابستگی به منابع بیرونی</td><td>اختلال در پشتیبانی یا اتصال</td><td>مستندسازی رابط، مالکیت فنی و برنامه تداوم</td></tr>
+</tbody></table>
+</section>
+<section class="section"><h2>۱۵. پیش‌نیازهای شروع و اطلاعات موردنیاز</h2>
+<ul class="list"><li>تعیین حامی پروژه و نمایندگان رسمی واحدهای تولید، مهندسی، IT/OT، امنیت و کیفیت.</li><li>معرفی سایت و حوزه پیشنهادی برای پایلوت و تعیین مالک فرایند.</li><li>فهرست سامانه‌های موجود: PLC/DCS/SCADA، Historian، MES، ERP، CMMS، LIMS، QMS، BMS و EMS حسب مورد.</li><li>نقشه شبکه و مستندات رابط‌های مجاز، بدون تبادل رمزهای عبور از مسیرهای ناامن.</li><li>نمونه فهرست تگ‌ها و داده‌های غیرحساس یا خروجی پاک‌سازی‌شده برای تحلیل اولیه.</li><li>تعاریف شاخص‌ها، حدود مصوب، ساختار تجهیزات و الزامات گزارش‌گیری.</li><li>سیاست‌های امنیتی، نگهداری داده، پشتیبان‌گیری، دسترسی و معتبرسازی.</li></ul>
+</section>
+<section class="section"><h2>۱۶. چارچوب برآورد مالی و تجاری</h2>
+<p>برآورد نهایی پس از مرحله شناخت و تثبیت دامنه تهیه می‌شود. پیشنهاد می‌شود هزینه‌ها به تفکیک بسته کاری و مفروضات فنی ارائه شوند تا امکان تصمیم‌گیری مرحله‌ای وجود داشته باشد.</p>
+<table><thead><tr><th>سرفصل</th><th>مبنای برآورد</th></tr></thead><tbody>
+<tr><td>شناخت و طراحی</td><td>تعداد جلسات، سایت‌ها، فرایندها و سطح مستندسازی</td></tr>
+<tr><td>یکپارچه‌سازی منابع داده</td><td>تعداد و نوع سامانه‌ها، رابط‌ها، تگ‌ها و پیچیدگی دسترسی</td></tr>
+<tr><td>پیکربندی نرم‌افزار</td><td>تعداد داشبوردها، نقش‌ها، گزارش‌ها و ماژول‌ها</td></tr>
+<tr><td>زیرساخت و میزبانی</td><td>محل استقرار، ظرفیت، پایگاه داده، پشتیبان‌گیری و دسترس‌پذیری</td></tr>
+<tr><td>امنیت و آزمون</td><td>ارزیابی امنیتی، آزمون نفوذ، سخت‌سازی و مستندسازی</td></tr>
+<tr><td>کیفیت و معتبرسازی</td><td>دامنه Intended Use و الزامات QA/CSV در صورت کاربرد</td></tr>
+<tr><td>آموزش و پشتیبانی</td><td>تعداد کاربران، شیفت‌ها، سطح خدمات و دوره پشتیبانی</td></tr>
+</tbody></table>
+<p class="muted">هزینه تجهیزات شبکه، مجوز نرم‌افزارهای ثالث، خدمات سازندگان تجهیزات، تغییرات زیرساخت کارخانه و فعالیت‌های مستقل معتبرسازی باید جداگانه شناسایی و توافق شوند.</p>
+</section>
+<section class="section"><h2>۱۷. جمع‌بندی و درخواست تصمیم</h2>
+<p class="lead">ORBITA Pharma می‌تواند به‌عنوان لایه‌ای یکپارچه برای مشاهده‌پذیری و تحلیل عملیات، ارتباط میان اطلاعات فنی و مدیریتی را منسجم‌تر کند؛ مشروط بر آنکه استقرار بر اساس نیاز واقعی، کیفیت داده، امنیت صنعتی و حاکمیت اطلاعات طراحی شود.</p>
+<p>پیشنهاد این سند، آغاز با یک مرحله شناخت و امکان‌سنجی رسمی است. در این مرحله محدوده پایلوت، منابع داده، معماری، الزامات امنیت و کیفیت، معیارهای پذیرش، برنامه زمانی و برآورد مالی تدوین و برای تصویب ارائه می‌شود.</p>
+<div class="callout"><b>تصمیم‌های مورد درخواست</b><p>۱) معرفی حامی و نمایندگان واحدهای کلیدی؛ ۲) موافقت با برگزاری جلسات شناخت؛ ۳) انتخاب حوزه پایلوت؛ ۴) اجازه بررسی مستندات و رابط‌های فقط‌خواندنی؛ ۵) تعیین نمایندگان IT/OT، امنیت و کیفیت برای بررسی معماری و کاربرد موردنظر.</p></div>
+</section>
+<section class="section"><h2>پیوست الف. واژه‌نامه کوتاه</h2>
+<table><thead><tr><th>اصطلاح</th><th>شرح</th></tr></thead><tbody>
+<tr><td>PLC</td><td>کنترل‌کننده منطقی برنامه‌پذیر برای کنترل ماشین یا فرایند صنعتی</td></tr>
+<tr><td>SCADA</td><td>سامانه نظارت، گردآوری داده و کنترل سرپرستی</td></tr>
+<tr><td>HMI</td><td>رابط اپراتور برای مشاهده و تعامل با سامانه صنعتی</td></tr>
+<tr><td>Historian</td><td>سامانه ثبت و نگهداری داده‌های زمانی فرایند</td></tr>
+<tr><td>OT / IT</td><td>فناوری عملیاتی صنعتی / فناوری اطلاعات سازمانی</td></tr>
+<tr><td>DMZ</td><td>ناحیه واسط شبکه برای کنترل و محدودسازی تبادل بین ناحیه‌ها</td></tr>
+<tr><td>OPC UA</td><td>استاندارد ارتباط صنعتی؛ استفاده از آن منوط به سازگاری و تأیید سایت است</td></tr>
+<tr><td>MES / ERP / CMMS</td><td>سامانه‌های مدیریت اجرا و عملیات تولید / منابع سازمانی / نگهداری و تعمیرات</td></tr>
+<tr><td>LIMS / QMS</td><td>سامانه مدیریت اطلاعات آزمایشگاه / مدیریت کیفیت</td></tr>
+<tr><td>GxP / CSV</td><td>الزامات و رویه‌های کیفیت متناسب با کاربرد / اعتبارسنجی سامانه‌های رایانه‌ای</td></tr>
+<tr><td>KPI / OEE</td><td>شاخص کلیدی عملکرد / اثربخشی کلی تجهیزات</td></tr>
+</tbody></table>
+</section>
+
+<div class="footer-doc"><span>ORBITA PHARMA · پروپوزال جامع</span><span>سند پیشنهادی قابل سفارشی‌سازی · نسخه ۱.۰</span></div>
+</div></article></body></html>
