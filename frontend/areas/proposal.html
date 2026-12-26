@@ -75,7 +75,7 @@ table{width:100%;border-collapse:collapse;margin:12px 0;font-size:10.5px;line-he
 <div class="shell">
 <aside class="side" id="orbita-sidebar" aria-label="منوی اصلی"><div class="brand"><img class="brand-logo" src="../orbita-logo.svg" alt="ORBITA"><div class="brand-copy"><b>ORBITA</b><small>یک بستر، دیدی یکپارچه</small></div></div><div class="menu-caption">منوی اصلی</div><nav class="nav"></nav><div class="sidefoot">محیط آزمایشی<br><b>داده‌های نمونه</b></div></aside>
 <main class="main">
-<header class="top no-print"><div class="crumb">ORBITA Pharma / <b>پروپوزال جامع</b></div><div class="actions"><button class="btn" onclick="window.print()">چاپ / ذخیره PDF</button><a class="btn primary" href="ORBITA-Pharma-Proposal-Editable.doc" download="ORBITA-Pharma-Proposal-Editable.doc" style="text-decoration:none;display:inline-block">دریافت فایل Word قابل ویرایش</a></div></header>
+<header class="top no-print"><div class="crumb">ORBITA Pharma / <b>پروپوزال جامع</b></div><div class="actions"><button class="btn" onclick="window.print()">چاپ / ذخیره PDF</button><button class="btn primary" id="downloadWordBtn" type="button">دریافت فایل Word واقعی (.docx)</button></div></header>
 <div class="content"><article class="doc" id="proposal-document">
 <section class="cover">
 <div class="brandline">ORBITA / PHARMA</div>
@@ -297,4 +297,140 @@ table{width:100%;border-collapse:collapse;margin:12px 0;font-size:10.5px;line-he
 </main></div>
 <script src="../shared-sidebar.js?v=proposal-1" defer></script>
 
+
+<script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
+<script>
+(function(){
+ const button=document.getElementById('downloadWordBtn');
+ if(!button) return;
+ const font='Tahoma';
+ const color='173C4A';
+ const rtlPara=(text,opts={})=>new docx.Paragraph({
+   bidirectional:true, alignment:docx.AlignmentType.RIGHT,
+   spacing:{after:opts.after??130,line: opts.line??330},
+   heading:opts.heading,
+   children:[new docx.TextRun({text:String(text||'').trim(),font,size:opts.size??21,bold:!!opts.bold,color:opts.color||'344B58',rightToLeft:true})]
+ });
+ const makeCell=(text,head=false)=>new docx.TableCell({
+   width:{size:100,type:docx.WidthType.AUTO},
+   shading:head?{fill:color,type:docx.ShadingType.CLEAR}:undefined,
+   margins:{top:90,bottom:90,left:100,right:100},
+   children:[new docx.Paragraph({bidirectional:true,alignment:docx.AlignmentType.RIGHT,children:[
+     new docx.TextRun({text:String(text||'').trim(),font,size:18,bold:head,color:head?'FFFFFF':'344B58',rightToLeft:true})
+   ]})]
+ });
+ const makeTable=(el)=>{
+   const trs=[...el.querySelectorAll('tr')];
+   if(!trs.length) return null;
+   const rows=trs.map((tr,i)=>{
+     const cells=[...tr.children].map(c=>makeCell(c.innerText||c.textContent,i===0));
+     return new docx.TableRow({children:cells.reverse()});
+   });
+   return new docx.Table({rows,width:{size:100,type:docx.WidthType.PERCENTAGE},
+     borders:{top:{style:docx.BorderStyle.SINGLE,size:4,color:'D7E3E1'},bottom:{style:docx.BorderStyle.SINGLE,size:4,color:'D7E3E1'},left:{style:docx.BorderStyle.SINGLE,size:4,color:'D7E3E1'},right:{style:docx.BorderStyle.SINGLE,size:4,color:'D7E3E1'},insideHorizontal:{style:docx.BorderStyle.SINGLE,size:3,color:'D7E3E1'},insideVertical:{style:docx.BorderStyle.SINGLE,size:3,color:'D7E3E1'}}});
+ };
+ const paraFrom=(text,bullet=false)=>new docx.Paragraph({
+   bidirectional:true,alignment:docx.AlignmentType.RIGHT,
+   indent:bullet?{right:260}:undefined,
+   bullet:bullet?{level:0}:undefined,
+   spacing:{after:95,line:330},
+   children:[new docx.TextRun({text:String(text||'').trim(),font,size:21,color:'344B58',rightToLeft:true})]
+ });
+ const collect=(root,out)=>{
+   for(const el of [...root.children]){
+     const tag=el.tagName;
+     if(tag==='H2'){out.push(rtlHeading(el.innerText,1));continue;}
+     if(tag==='H3'){out.push(rtlHeading(el.innerText,2));continue;}
+     if(tag==='P'){if(el.innerText.trim()) out.push(paraFrom(el.innerText));continue;}
+     if(tag==='UL'||tag==='OL'){[...el.children].forEach(li=>out.push(paraFrom('•  '+li.innerText,true)));continue;}
+     if(tag==='TABLE'){const t=makeTable(el);if(t)out.push(t);continue;}
+     if(el.classList.contains('cards')||el.classList.contains('numbered')){
+       [...el.querySelectorAll('.mini')].forEach(card=>{const b=card.querySelector('b');if(b)out.push(rtlHeading(b.innerText,2));const p=card.querySelector('p');if(p)out.push(paraFrom(p.innerText));});
+       continue;
+     }
+     if(el.classList.contains('kpi-grid')){
+       [...el.querySelectorAll('.kpi')].forEach(k=>{out.push(rtlHeading(k.querySelector('b')?.innerText||'',2));out.push(paraFrom(k.querySelector('span')?.innerText||''));});
+       continue;
+     }
+     if(el.classList.contains('roadmap')){
+       [...el.querySelectorAll('.phase')].forEach(p=>{out.push(rtlHeading((p.querySelector('strong')?.innerText||'')+' — '+(p.querySelector('b')?.innerText||''),2));out.push(paraFrom(p.querySelector('span')?.innerText||''));});
+       continue;
+     }
+     if(el.classList.contains('diagram-wrap')){
+       const title=el.querySelector('.diagram-title')?.innerText;if(title)out.push(rtlHeading(title,2));
+       const note=el.querySelector('.diagram-note')?.innerText;if(note)out.push(paraFrom(note));
+       const svg=el.querySelector('svg');if(svg?.getAttribute('aria-label'))out.push(paraFrom('نمای شماتیک: '+svg.getAttribute('aria-label')));
+       continue;
+     }
+     if(el.classList.contains('callout')){
+       const b=el.querySelector('b');if(b)out.push(rtlHeading(b.innerText,2));
+       [...el.querySelectorAll('p')].forEach(p=>out.push(paraFrom(p.innerText)));
+       continue;
+     }
+     if(el.classList.contains('manager-screen')){
+       out.push(rtlHeading('نمای نمونه داشبورد مدیریتی',2));
+       out.push(paraFrom(el.innerText));
+       continue;
+     }
+     if(el.classList.contains('footer-doc')) continue;
+     collect(el,out);
+   }
+ };
+ const rtlHeading=(text,level)=>new docx.Paragraph({
+   bidirectional:true,alignment:docx.AlignmentType.RIGHT,
+   heading:level===1?docx.HeadingLevel.HEADING_1:docx.HeadingLevel.HEADING_2,
+   keepNext:true,spacing:{before:level===1?300:180,after:120},
+   children:[new docx.TextRun({text:String(text||'').trim(),font,size:level===1?30:24,bold:true,color:level===1?color:'47785B',rightToLeft:true})]
+ });
+ async function addDashboardImage(children){
+   const img=document.querySelector('.pharma-original-dashboard');
+   if(!img) return;
+   try{
+     const response=await fetch(img.src,{mode:'cors'});
+     if(!response.ok) throw new Error('image response');
+     const data=new Uint8Array(await response.arrayBuffer());
+     let w=img.naturalWidth||900,h=img.naturalHeight||600;
+     const scale=Math.min(620/w,720/h,1);
+     children.push(new docx.Paragraph({pageBreakBefore:true,bidirectional:true,alignment:docx.AlignmentType.CENTER,children:[
+       new docx.ImageRun({data,transformation:{width:Math.round(w*scale),height:Math.round(h*scale)}})
+     ]}));
+   }catch(e){
+     children.push(new docx.Paragraph({pageBreakBefore:true,bidirectional:true,alignment:docx.AlignmentType.CENTER,children:[
+       new docx.TextRun({text:'[تصویر داشبورد در دسترس نبود؛ پس از دانلود می‌توانید تصویر را در این محل درج کنید.]',font,size:20,color:'667B85',rightToLeft:true})
+     ]}));
+   }
+ }
+ button.addEventListener('click',async()=>{
+   if(!window.docx){alert('کتابخانه ساخت Word بارگذاری نشد. اتصال اینترنت را بررسی و دوباره تلاش کنید.');return;}
+   const old=button.innerText;button.disabled=true;button.innerText='در حال آماده‌سازی فایل Word…';
+   try{
+     const children=[];
+     children.push(new docx.Paragraph({alignment:docx.AlignmentType.CENTER,bidirectional:true,spacing:{before:900,after:250},children:[new docx.TextRun({text:'ORBITA / PHARMA',font,size:34,bold:true,color:'47785B',rightToLeft:true})]}));
+     children.push(new docx.Paragraph({alignment:docx.AlignmentType.CENTER,bidirectional:true,spacing:{after:250},children:[new docx.TextRun({text:'پروپوزال جامع طراحی و استقرار سامانه هوشمندی، مدیریت و پایش عملیات داروسازی',font,size:34,bold:true,color:color,rightToLeft:true})]}));
+     children.push(new docx.Paragraph({alignment:docx.AlignmentType.CENTER,bidirectional:true,spacing:{after:900},children:[new docx.TextRun({text:'نسخه ۱.۰  |  پیش‌نویس قابل سفارشی‌سازی  |  آذر ۱۴۰۵',font,size:20,color:'667B85',rightToLeft:true})]}));
+     const cover=document.querySelector('.cover');
+     if(cover?.innerText) children.push(paraFrom(cover.innerText));
+     await addDashboardImage(children);
+     const body=document.querySelector('#proposal-document .doc-body');
+     if(body) collect(body,children);
+     children.push(new docx.Paragraph({alignment:docx.AlignmentType.CENTER,bidirectional:true,spacing:{before:300},children:[new docx.TextRun({text:'ORBITA PHARMA  |  پروپوزال جامع  |  نسخه ۱.۰',font,size:18,color:'71838A',rightToLeft:true})]}));
+     const documentFile=new docx.Document({
+       styles:{default:{document:{run:{font,size:21,color:'344B58'},paragraph:{bidirectional:true,alignment:docx.AlignmentType.RIGHT,spacing:{line:330,after:120}}},paragraphStyles:[
+         {id:'Heading1',name:'Heading 1',basedOn:'Normal',next:'Normal',run:{font:'Tahoma',bold:true,size:30,color},paragraph:{bidirectional:true,alignment:docx.AlignmentType.RIGHT,spacing:{before:300,after:120},keepNext:true}},
+         {id:'Heading2',name:'Heading 2',basedOn:'Normal',next:'Normal',run:{font:'Tahoma',bold:true,size:24,color:'47785B'},paragraph:{bidirectional:true,alignment:docx.AlignmentType.RIGHT,spacing:{before:180,after:100},keepNext:true}}
+       ]}},
+       sections:[{properties:{page:{size:{width:11906,height:16838},margin:{top:900,right:850,bottom:900,left:850,header:400,footer:400}}},children}]
+     });
+     const blob=await docx.Packer.toBlob(documentFile);
+     const url=URL.createObjectURL(blob);
+     const a=document.createElement('a');a.href=url;a.download='ORBITA-Pharma-Proposal.docx';document.body.appendChild(a);a.click();a.remove();
+     setTimeout(()=>URL.revokeObjectURL(url),2000);
+     button.innerText='فایل Word آماده شد';
+   }catch(err){
+     console.error(err);alert('ساخت فایل Word با خطا روبه‌رو شد. لطفاً صفحه را تازه‌سازی و دوباره امتحان کنید.');
+     button.innerText=old;
+   }finally{button.disabled=false;if(button.innerText==='در حال آماده‌سازی فایل Word…')button.innerText=old;}
+ });
+})();
+</script>
 </body></html>
