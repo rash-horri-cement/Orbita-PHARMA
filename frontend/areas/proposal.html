@@ -357,10 +357,10 @@ table{width:100%;border-collapse:collapse;margin:12px 0;font-size:10.5px;line-he
    const win=window.open('','_blank');
    if(!win){alert('پنجره چاپ مسدود شده است؛ اجازه بازشدن پنجره جدید را در مرورگر فعال کنید.');return;}
    const css=`
-     @page{size:A4 portrait;margin:14mm 13mm 16mm}
+     @page{size:A4 portrait;margin:0}
      *{box-sizing:border-box}
-     html,body{margin:0;padding:0;background:#fff;color:#243b45;font-family:Tahoma,Arial,sans-serif;direction:rtl;text-align:right}
-     body{font-size:10pt;line-height:1.85}
+     html,body{margin:0;padding:0;background:#fff;color:#243b45;font-family:'B Titr','B Titr Bold',Tahoma,Arial,sans-serif;direction:rtl;text-align:right}body{padding:14mm 13mm 16mm!important}
+     body{font-family:'B Titr','B Titr Bold',Tahoma,Arial,sans-serif;font-size:10pt;line-height:1.85}
      .print-cover{height:265mm;page-break-after:always;break-after:page;padding:22mm 17mm 17mm;background:#173c4a;color:#fff;display:flex;flex-direction:column;justify-content:space-between}
      .print-cover .brandline{font-size:14pt;font-weight:bold;color:#b9d8d1}
      .print-cover .cover-kicker{font-size:9pt;color:#b9d8d1;margin-top:30mm}
@@ -373,8 +373,8 @@ table{width:100%;border-collapse:collapse;margin:12px 0;font-size:10.5px;line-he
      .section{display:block;margin:0 0 7mm;break-inside:auto;page-break-inside:auto}
      .print-start-section-nine,.print-start-section-ten,.print-appendix-start{break-before:page!important;page-break-before:always!important}
       .footer-doc{display:none!important}
-      h2{font-size:15pt;line-height:1.7;color:#173c4a;border-bottom:1.5pt solid #47785b;padding-bottom:2mm;margin:0 0 3mm;break-after:avoid-page;page-break-after:avoid}
-     h3{font-size:11pt;color:#173c4a;margin:5mm 0 2mm;break-after:avoid-page}
+      h2{font-family:'B Titr','B Titr Bold',Tahoma,Arial,sans-serif;font-size:15pt;line-height:1.7;color:#173c4a;border-bottom:1.5pt solid #47785b;padding-bottom:2mm;margin:0 0 3mm;break-after:avoid-page;page-break-after:avoid}
+     h3{font-family:'B Titr','B Titr Bold',Tahoma,Arial,sans-serif;font-size:11pt;color:#173c4a;margin:5mm 0 2mm;break-after:avoid-page}
      p{font-size:9.5pt;line-height:1.9;margin:2mm 0;orphans:3;widows:3}
      .lead{font-size:10.5pt;font-weight:normal}
      ul,ol{padding-right:7mm;margin:2mm 0}
