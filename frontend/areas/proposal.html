@@ -79,32 +79,31 @@ table{width:100%;border-collapse:collapse;margin:12px 0;font-size:10.5px;line-he
  #orbita-sidebar,.side,.top,.no-print,.actions{display:none!important}
  .content{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
  .doc{display:block!important;width:100%!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;overflow:visible!important;background:#fff!important}
- .cover{min-height:270mm!important;height:270mm!important;margin:0!important;padding:22mm 17mm 17mm!important;break-after:page!important;page-break-after:always!important;print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important}
- .pharma-image-page{display:flex!important;width:100%!important;height:270mm!important;min-height:270mm!important;max-height:270mm!important;margin:0!important;padding:4mm!important;overflow:hidden!important;break-after:page!important;page-break-after:always!important}
- .pharma-original-dashboard{display:block!important;width:100%!important;max-width:100%!important;height:auto!important;max-height:260mm!important;object-fit:contain!important}
+ .cover{height:auto!important;min-height:250mm!important;margin:0!important;padding:20mm 16mm 16mm!important;break-after:page!important;page-break-after:always!important;print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important}
+ .pharma-image-page{display:flex!important;width:100%!important;height:auto!important;min-height:250mm!important;max-height:none!important;margin:0!important;padding:3mm!important;overflow:visible!important;break-after:page!important;page-break-after:always!important}
+ .pharma-original-dashboard{display:block!important;width:100%!important;max-width:100%!important;height:auto!important;max-height:238mm!important;object-fit:contain!important}
  .doc-body{display:block!important;width:100%!important;margin:0!important;padding:0!important}
- .section{display:block!important;margin:0 0 7mm!important;padding:0!important;break-inside:auto!important;page-break-inside:auto!important}
- .section h2{margin:0 0 4mm!important;padding:0 0 2mm!important;font-size:14pt!important;line-height:1.6!important;break-after:avoid-page!important;page-break-after:avoid!important}
- .section h3{font-size:11pt!important;break-after:avoid-page!important;page-break-after:avoid!important}
+ .section{display:block!important;margin:0 0 6mm!important;padding:0!important;break-inside:auto!important;page-break-inside:auto!important}
+ .section h2{margin:0 0 3mm!important;padding:0 0 2mm!important;font-size:13.5pt!important;line-height:1.55!important;break-after:avoid-page!important;page-break-after:avoid!important}
+ .section h3{font-size:10.5pt!important;break-after:avoid-page!important;page-break-after:avoid!important}
  p,li{orphans:3!important;widows:3!important}
- p{font-size:9.5pt!important;line-height:1.9!important}
- .lead{font-size:10.5pt!important;line-height:2!important}
- .list{margin:2mm 0!important}
- .list li{font-size:9pt!important;line-height:1.8!important}
- table{width:100%!important;table-layout:auto!important;border-collapse:collapse!important;font-size:8pt!important;line-height:1.55!important;margin:3mm 0 4mm!important;break-inside:auto!important;page-break-inside:auto!important}
+ p{font-size:9pt!important;line-height:1.8!important}
+ .lead{font-size:10pt!important;line-height:1.9!important}
+ .list{margin:2mm 0!important}.list li{font-size:8.7pt!important;line-height:1.75!important}
+ table{width:100%!important;table-layout:auto!important;border-collapse:collapse!important;font-size:7.8pt!important;line-height:1.5!important;margin:2.5mm 0 3.5mm!important;break-inside:auto!important;page-break-inside:auto!important}
  thead{display:table-header-group!important}tfoot{display:table-footer-group!important}
  tr{break-inside:avoid!important;page-break-inside:avoid!important}
- th,td{padding:1.6mm 1.8mm!important;overflow-wrap:anywhere!important}
- .cards,.numbered,.kpi-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:3mm!important}
+ th,td{padding:1.4mm 1.5mm!important;overflow-wrap:anywhere!important}
+ .cards,.numbered,.kpi-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:2.5mm!important}
  .mini,.kpi,.callout,.phase{break-inside:avoid!important;page-break-inside:avoid!important}
  .roadmap{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:2mm!important}
- .phase{min-height:0!important;padding:2.5mm!important}
+ .phase{min-height:0!important;padding:2mm!important}
  .diagram-wrap,.manager-screen{break-inside:avoid!important;page-break-inside:avoid!important}
  .manager-screen{overflow:visible!important}.manager-body{display:block!important}
  .mstat,.mpanel,.mpanel.sidepanel{display:inline-block!important;vertical-align:top!important;margin:1mm!important}
- .diagram-svg{max-height:95mm!important}
- .pharma-dashboard-page{min-height:0!important;height:270mm!important;margin:0!important;padding:10mm!important;border-radius:0!important;overflow:hidden!important;break-after:page!important;page-break-after:always!important}
- .footer-doc{margin-top:5mm!important;padding-top:2mm!important;font-size:7.5pt!important;break-inside:avoid!important}
+ .diagram-svg{max-height:85mm!important}
+ .pharma-dashboard-page{height:auto!important;min-height:250mm!important;margin:0!important;padding:8mm!important;border-radius:0!important;overflow:visible!important;break-after:page!important;page-break-after:always!important}
+ .footer-doc{margin-top:4mm!important;padding-top:2mm!important;font-size:7pt!important;break-inside:avoid!important}
  a{color:inherit!important;text-decoration:none!important}
 }
 </style>
@@ -453,10 +452,10 @@ table{width:100%;border-collapse:collapse;margin:12px 0;font-size:10.5px;line-he
      if(body) collect(body,children);
      children.push(new docx.Paragraph({alignment:docx.AlignmentType.CENTER,bidirectional:true,spacing:{before:300},children:[new docx.TextRun({text:'ORBITA PHARMA  |  پروپوزال جامع  |  نسخه ۱.۰',font,size:18,color:'71838A',rightToLeft:true})]}));
      const documentFile=new docx.Document({
-       styles:{default:{document:{run:{font,size:21,color:'344B58'},paragraph:{bidirectional:true,alignment:docx.AlignmentType.RIGHT,spacing:{line:330,after:120}}},paragraphStyles:[
+       styles:{default:{document:{run:{font:'Tahoma',size:21,color:'344B58'},paragraph:{bidirectional:true,alignment:docx.AlignmentType.RIGHT,spacing:{line:330,after:120}}}},paragraphStyles:[
          {id:'Heading1',name:'Heading 1',basedOn:'Normal',next:'Normal',run:{font:'Tahoma',bold:true,size:30,color},paragraph:{bidirectional:true,alignment:docx.AlignmentType.RIGHT,spacing:{before:300,after:120},keepNext:true}},
          {id:'Heading2',name:'Heading 2',basedOn:'Normal',next:'Normal',run:{font:'Tahoma',bold:true,size:24,color:'47785B'},paragraph:{bidirectional:true,alignment:docx.AlignmentType.RIGHT,spacing:{before:180,after:100},keepNext:true}}
-       ]}},
+       ]},
        sections:[{properties:{page:{size:{width:11906,height:16838},margin:{top:900,right:850,bottom:900,left:850,header:400,footer:400}}},children}]
      });
      const blob=await docx.Packer.toBlob(documentFile);
