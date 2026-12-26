@@ -112,7 +112,7 @@ table{width:100%;border-collapse:collapse;margin:12px 0;font-size:10.5px;line-he
 <div class="shell">
 <aside class="side" id="orbita-sidebar" aria-label="منوی اصلی"><div class="brand"><img class="brand-logo" src="../orbita-logo.svg" alt="ORBITA"><div class="brand-copy"><b>ORBITA</b><small>یک بستر، دیدی یکپارچه</small></div></div><div class="menu-caption">منوی اصلی</div><nav class="nav"></nav><div class="sidefoot">محیط آزمایشی<br><b>داده‌های نمونه</b></div></aside>
 <main class="main">
-<header class="top no-print"><div class="crumb">ORBITA Pharma / <b>پروپوزال جامع</b></div><div class="actions"><button class="btn" onclick="window.print()">چاپ / ذخیره PDF</button><button class="btn primary" id="downloadWordBtn" type="button">دریافت فایل Word واقعی (.docx)</button></div></header>
+<header class="top no-print"><div class="crumb">ORBITA Pharma / <b>پروپوزال جامع</b></div><div class="actions"><button class="btn" id="printProposalBtn" type="button">چاپ / ذخیره PDF</button><button class="btn primary" id="downloadWordBtn" type="button">دریافت فایل Word واقعی (.docx)</button></div></header>
 <div class="content"><article class="doc" id="proposal-document">
 <section class="cover">
 <div class="brandline">ORBITA / PHARMA</div>
@@ -333,6 +333,77 @@ table{width:100%;border-collapse:collapse;margin:12px 0;font-size:10.5px;line-he
 </div></article></div>
 </main></div>
 <script src="../shared-sidebar.js?v=proposal-1" defer></script>
+<script>
+(function(){
+ const b=document.getElementById('printProposalBtn');
+ if(!b)return;
+ b.addEventListener('click',function(){
+   const doc=document.getElementById('proposal-document');
+   if(!doc){alert('محتوای پروپوزال پیدا نشد.');return;}
+   const cover=doc.querySelector('.cover');
+   const imagePage=doc.querySelector('.pharma-image-page');
+   const body=doc.querySelector('.doc-body');
+   const win=window.open('','_blank');
+   if(!win){alert('پنجره چاپ مسدود شده است؛ اجازه بازشدن پنجره جدید را در مرورگر فعال کنید.');return;}
+   const css=`
+     @page{size:A4 portrait;margin:14mm 13mm 16mm}
+     *{box-sizing:border-box}
+     html,body{margin:0;padding:0;background:#fff;color:#243b45;font-family:Tahoma,Arial,sans-serif;direction:rtl;text-align:right}
+     body{font-size:10pt;line-height:1.85}
+     .print-cover{height:265mm;page-break-after:always;break-after:page;padding:22mm 17mm 17mm;background:#173c4a;color:#fff;display:flex;flex-direction:column;justify-content:space-between}
+     .print-cover .brandline{font-size:14pt;font-weight:bold;color:#b9d8d1}
+     .print-cover .cover-kicker{font-size:9pt;color:#b9d8d1;margin-top:30mm}
+     .print-cover h1{font-size:25pt;line-height:1.9;margin:8mm 0}
+     .print-cover p{font-size:12pt;line-height:2;color:#edf4f2}
+     .print-cover .cover-meta{display:flex;justify-content:space-between;gap:8mm;flex-wrap:wrap;border-top:1px solid #ffffff55;padding-top:7mm;font-size:9pt}
+     .print-image{height:265mm;display:flex;align-items:center;justify-content:center;page-break-after:always;break-after:page}
+     .print-image img{display:block;width:100%;max-height:250mm;object-fit:contain}
+     .doc-body{display:block!important;width:100%!important;padding:0!important;margin:0!important}
+     .section{display:block;margin:0 0 7mm;break-inside:auto;page-break-inside:auto}
+     h2{font-size:15pt;line-height:1.7;color:#173c4a;border-bottom:1.5pt solid #47785b;padding-bottom:2mm;margin:0 0 3mm;break-after:avoid-page;page-break-after:avoid}
+     h3{font-size:11pt;color:#173c4a;margin:5mm 0 2mm;break-after:avoid-page}
+     p{font-size:9.5pt;line-height:1.9;margin:2mm 0;orphans:3;widows:3}
+     .lead{font-size:10.5pt;font-weight:normal}
+     ul,ol{padding-right:7mm;margin:2mm 0}
+     li{font-size:9pt;line-height:1.8;margin:1mm 0}
+     table{width:100%;border-collapse:collapse;table-layout:auto;font-size:8pt;line-height:1.55;margin:3mm 0 4mm;break-inside:auto}
+     thead{display:table-header-group}tfoot{display:table-footer-group}
+     tr{break-inside:avoid;page-break-inside:avoid}
+     th,td{border:1px solid #cbd9d7;padding:2mm;vertical-align:top;overflow-wrap:anywhere}
+     th{background:#eaf2f1;color:#173c4a;font-weight:bold}
+     .cards,.numbered,.kpi-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3mm;margin:3mm 0}
+     .mini,.kpi,.phase,.callout{border:1px solid #d6e2df;padding:3mm;border-radius:2mm;break-inside:avoid;page-break-inside:avoid}
+     .mini b,.kpi b{display:block;color:#173c4a;margin-bottom:1mm}
+     .mini p{font-size:8.5pt;margin:0}
+     .roadmap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2mm}
+     .phase{min-height:0}
+     .callout{background:#f5f8f7;border-right:3px solid #47785b}
+     .warning{border-right-color:#bd8b39}
+     .diagram-wrap,.manager-screen{break-inside:avoid;page-break-inside:avoid;max-width:100%;overflow:visible}
+     svg{max-width:100%;height:auto}
+     .manager-screen{background:#102b38;color:#fff;padding:3mm}
+     .manager-body{display:block}
+     .mstat,.mpanel{display:inline-block;vertical-align:top;width:30%;margin:1mm}
+     .mpanel{width:62%}
+     .footer-doc{margin-top:5mm;padding-top:2mm;border-top:1px solid #d6e2df;font-size:8pt}
+     img{max-width:100%;height:auto}
+     .tagline{font-size:8pt;color:#47785b}
+     *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+   `;
+   const escTitle='ORBITA Pharma | پروپوزال جامع';
+   win.document.open();
+   win.document.write('<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><title>'+escTitle+'</title><style>'+css+'</style></head><body>');
+   if(cover)win.document.write('<section class="print-cover">'+cover.innerHTML+'</section>');
+   if(imagePage){const im=imagePage.querySelector('img');if(im)win.document.write('<section class="print-image"><img src="'+im.src+'" alt="'+(im.alt||'')+'"></section>');}
+   if(body)win.document.write(body.outerHTML);
+   win.document.write('</body></html>');
+   win.document.close();
+   const imgs=[...win.document.images];
+   Promise.all(imgs.map(im=>im.complete?Promise.resolve():new Promise(resolve=>{im.onload=resolve;im.onerror=resolve;setTimeout(resolve,8000)}))).then(()=>{win.focus();setTimeout(()=>win.print(),500);});
+ });
+})();
+</script>
+
 
 
 <script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
@@ -452,10 +523,6 @@ table{width:100%;border-collapse:collapse;margin:12px 0;font-size:10.5px;line-he
      if(body) collect(body,children);
      children.push(new docx.Paragraph({alignment:docx.AlignmentType.CENTER,bidirectional:true,spacing:{before:300},children:[new docx.TextRun({text:'ORBITA PHARMA  |  پروپوزال جامع  |  نسخه ۱.۰',font,size:18,color:'71838A',rightToLeft:true})]}));
      const documentFile=new docx.Document({
-       styles:{default:{document:{run:{font:'Tahoma',size:21,color:'344B58'},paragraph:{bidirectional:true,alignment:docx.AlignmentType.RIGHT,spacing:{line:330,after:120}}}},paragraphStyles:[
-         {id:'Heading1',name:'Heading 1',basedOn:'Normal',next:'Normal',run:{font:'Tahoma',bold:true,size:30,color},paragraph:{bidirectional:true,alignment:docx.AlignmentType.RIGHT,spacing:{before:300,after:120},keepNext:true}},
-         {id:'Heading2',name:'Heading 2',basedOn:'Normal',next:'Normal',run:{font:'Tahoma',bold:true,size:24,color:'47785B'},paragraph:{bidirectional:true,alignment:docx.AlignmentType.RIGHT,spacing:{before:180,after:100},keepNext:true}}
-       ]},
        sections:[{properties:{page:{size:{width:11906,height:16838},margin:{top:900,right:850,bottom:900,left:850,header:400,footer:400}}},children}]
      });
      const blob=await docx.Packer.toBlob(documentFile);
