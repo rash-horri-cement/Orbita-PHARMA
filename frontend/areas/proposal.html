@@ -70,6 +70,44 @@ table{width:100%;border-collapse:collapse;margin:12px 0;font-size:10.5px;line-he
 .pharma-image-page{min-height:255mm;display:flex;align-items:center;justify-content:center;padding:8mm 4mm;page-break-after:always;break-after:page;background:#fff;overflow:hidden}.pharma-original-dashboard{display:block;width:100%;height:auto;max-height:240mm;object-fit:contain;margin:0 auto}
 @media print{.pharma-image-page{min-height:255mm;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style>
+<style id="orbita-print-layout-fix">
+@page { size: A4 portrait; margin: 12mm 13mm 14mm; }
+@media print {
+ html,body{width:auto!important;min-width:0!important;margin:0!important;padding:0!important;background:#fff!important;font-family:Tahoma,Arial,sans-serif!important}
+ *{box-shadow:none!important;text-shadow:none!important}
+ .shell,.main{display:block!important;width:100%!important;min-width:0!important;margin:0!important;padding:0!important}
+ #orbita-sidebar,.side,.top,.no-print,.actions{display:none!important}
+ .content{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+ .doc{display:block!important;width:100%!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;overflow:visible!important;background:#fff!important}
+ .cover{min-height:270mm!important;height:270mm!important;margin:0!important;padding:22mm 17mm 17mm!important;break-after:page!important;page-break-after:always!important;print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important}
+ .pharma-image-page{display:flex!important;width:100%!important;height:270mm!important;min-height:270mm!important;max-height:270mm!important;margin:0!important;padding:4mm!important;overflow:hidden!important;break-after:page!important;page-break-after:always!important}
+ .pharma-original-dashboard{display:block!important;width:100%!important;max-width:100%!important;height:auto!important;max-height:260mm!important;object-fit:contain!important}
+ .doc-body{display:block!important;width:100%!important;margin:0!important;padding:0!important}
+ .section{display:block!important;margin:0 0 7mm!important;padding:0!important;break-inside:auto!important;page-break-inside:auto!important}
+ .section h2{margin:0 0 4mm!important;padding:0 0 2mm!important;font-size:14pt!important;line-height:1.6!important;break-after:avoid-page!important;page-break-after:avoid!important}
+ .section h3{font-size:11pt!important;break-after:avoid-page!important;page-break-after:avoid!important}
+ p,li{orphans:3!important;widows:3!important}
+ p{font-size:9.5pt!important;line-height:1.9!important}
+ .lead{font-size:10.5pt!important;line-height:2!important}
+ .list{margin:2mm 0!important}
+ .list li{font-size:9pt!important;line-height:1.8!important}
+ table{width:100%!important;table-layout:auto!important;border-collapse:collapse!important;font-size:8pt!important;line-height:1.55!important;margin:3mm 0 4mm!important;break-inside:auto!important;page-break-inside:auto!important}
+ thead{display:table-header-group!important}tfoot{display:table-footer-group!important}
+ tr{break-inside:avoid!important;page-break-inside:avoid!important}
+ th,td{padding:1.6mm 1.8mm!important;overflow-wrap:anywhere!important}
+ .cards,.numbered,.kpi-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:3mm!important}
+ .mini,.kpi,.callout,.phase{break-inside:avoid!important;page-break-inside:avoid!important}
+ .roadmap{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:2mm!important}
+ .phase{min-height:0!important;padding:2.5mm!important}
+ .diagram-wrap,.manager-screen{break-inside:avoid!important;page-break-inside:avoid!important}
+ .manager-screen{overflow:visible!important}.manager-body{display:block!important}
+ .mstat,.mpanel,.mpanel.sidepanel{display:inline-block!important;vertical-align:top!important;margin:1mm!important}
+ .diagram-svg{max-height:95mm!important}
+ .pharma-dashboard-page{min-height:0!important;height:270mm!important;margin:0!important;padding:10mm!important;border-radius:0!important;overflow:hidden!important;break-after:page!important;page-break-after:always!important}
+ .footer-doc{margin-top:5mm!important;padding-top:2mm!important;font-size:7.5pt!important;break-inside:avoid!important}
+ a{color:inherit!important;text-decoration:none!important}
+}
+</style>
 </head>
 <body>
 <div class="shell">
