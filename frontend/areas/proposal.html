@@ -20,7 +20,7 @@ table{width:100%;border-collapse:collapse;margin:12px 0;font-size:10.5px;line-he
 .footer-doc{border-top:1px solid #dce8e7;padding:15px 0 0;margin-top:30px;color:#71838a;font-size:9px;display:flex;justify-content:space-between;gap:10px}
 .contents-list{columns:2;column-gap:35px;padding-right:18px}.contents-list li{font-size:11px;line-height:2.1;break-inside:avoid}
 @media(max-width:850px){.content{padding:12px}.cover{padding:42px 28px;min-height:480px}.cover h1{font-size:27px}.doc-body{padding:28px 22px}.roadmap{grid-template-columns:repeat(2,1fr)}.cards,.numbered{grid-template-columns:1fr}.kpi-grid{grid-template-columns:1fr 1fr}.top{padding:10px 12px}}
-@media print{ @page{size:A4;margin:16mm 15mm 17mm}html,body{background:white!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}#orbita-sidebar,.top,.no-print{display:none!important}.shell{display:block!important}.main{width:100%!important}.content{max-width:none!important;margin:0!important;padding:0!important}.doc{border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important}.cover{min-height:255mm;page-break-after:always;break-after:page;padding:22mm 18mm 17mm}.doc-body{padding:0!important}.section{margin-bottom:20px}.section h2{break-after:avoid}.mini,.phase,.callout,tr{break-inside:avoid}.roadmap{grid-template-columns:repeat(3,1fr)}.footer-doc{break-inside:avoid}a{color:inherit;text-decoration:none}}
+@media print{ @page{size:A4;margin:20mm}html,body{background:white!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}#orbita-sidebar,.top,.no-print{display:none!important}.shell{display:block!important}.main{width:100%!important}.content{max-width:none!important;margin:0!important;padding:0!important}.doc{border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important}.cover{min-height:255mm;page-break-after:always;break-after:page;padding:22mm 18mm 17mm}.doc-body{padding:0!important}.section{margin-bottom:20px}.section h2{break-after:avoid}.mini,.phase,.callout,tr{break-inside:avoid}.roadmap{grid-template-columns:repeat(3,1fr)}.footer-doc{break-inside:avoid}a{color:inherit;text-decoration:none}}
 
 /* اختصاصی‌سازی شماتیک‌ها و نمای مدیریتی */
 .diagram-wrap{margin:18px 0 22px;padding:14px;border:1px solid #d8e6e3;border-radius:12px;background:linear-gradient(180deg,#fbfdfc,#f3f8f6);break-inside:avoid}
@@ -67,11 +67,11 @@ table{width:100%;border-collapse:collapse;margin:12px 0;font-size:10.5px;line-he
 @media print{.pharma-dashboard-page{border-radius:0;min-height:255mm;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 
 
-.pharma-image-page{min-height:255mm;display:flex;align-items:center;justify-content:center;padding:8mm 4mm;page-break-after:always;break-after:page;background:#fff;overflow:hidden}.pharma-original-dashboard{display:block;width:100%;height:auto;max-height:240mm;object-fit:contain;margin:0 auto}
+.pharma-image-page{min-height:255mm;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:8mm 4mm;page-break-after:always;break-after:page;background:#fff;overflow:hidden}.pharma-image-heading{font-size:15px;line-height:1.9;color:#173c4a;margin:0 0 3mm;padding:0 0 2mm;border-bottom:2px solid #47785b}.pharma-image-description{font-size:10px;line-height:1.9;color:#526a73;margin:0 0 5mm}.pharma-original-dashboard{display:block;width:100%;height:auto;max-height:220mm;object-fit:contain;margin:0 auto}
 @media print{.pharma-image-page{min-height:255mm;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style>
 <style id="orbita-print-layout-fix">
-@page { size: A4 portrait; margin: 12mm 13mm 14mm; }
+@page { size: A4 portrait; margin: 20mm; }
 @media print {
  html,body{width:auto!important;min-width:0!important;margin:0!important;padding:0!important;background:#fff!important;font-family:Tahoma,Arial,sans-serif!important}
  *{box-shadow:none!important;text-shadow:none!important}
@@ -121,6 +121,8 @@ table{width:100%;border-collapse:collapse;margin:12px 0;font-size:10.5px;line-he
 </section>
 
 <section class="pharma-image-page">
+<h2 class="pharma-image-heading">نمونه نمای داشبورد مانیتورینگ و پایش عملیات کارخانه داروسازی</h2>
+<p class="pharma-image-description">این تصویر، نمونه‌ای مفهومی از محیط نرم‌افزار ORBITA Pharma را نشان می‌دهد؛ شامل نمایش یکپارچه وضعیت خطوط تولید، شاخص‌های کلیدی عملکرد، وضعیت تجهیزات و هشدارهای عملیاتی. اطلاعات نمایشی، نمونه و غیرزنده هستند و تصویر به‌منظور معرفی قابلیت‌ها و شکل کلی داشبورد ارائه شده است.</p>
 <img class="pharma-original-dashboard" src="https://raw.githubusercontent.com/rash-horri-cement/Orbita-PHARMA/main/frontend/areas/Persian%20Pharma%20Factory%20Dashboard.png" alt="تصویر اصلی داشبورد مانیتورینگ ORBITA Pharma">
 </section>
 <div class="doc-body">
@@ -357,18 +359,18 @@ table{width:100%;border-collapse:collapse;margin:12px 0;font-size:10.5px;line-he
    const win=window.open('','_blank');
    if(!win){alert('پنجره چاپ مسدود شده است؛ اجازه بازشدن پنجره جدید را در مرورگر فعال کنید.');return;}
    const css=`
-     @page{size:A4 portrait;margin:0}
+     @page{size:A4 portrait;margin:20mm}
      *{box-sizing:border-box}
-     html,body{margin:0;padding:0;background:#fff;color:#243b45;font-family:'B Titr','B Titr Bold',Tahoma,Arial,sans-serif;direction:rtl;text-align:right}body{padding:14mm 13mm 16mm!important}
+     html,body{margin:0;padding:0;background:#fff;color:#243b45;font-family:'B Titr','B Titr Bold',Tahoma,Arial,sans-serif;direction:rtl;text-align:right}body{padding:0!important}
      body{font-family:'B Titr','B Titr Bold',Tahoma,Arial,sans-serif;font-size:10pt;line-height:1.85}
-     .print-cover{height:265mm;page-break-after:always;break-after:page;padding:22mm 17mm 17mm;background:#173c4a;color:#fff;display:flex;flex-direction:column;justify-content:space-between}
+     .print-cover{height:257mm;page-break-after:always;break-after:page;padding:22mm 17mm 17mm;background:#173c4a;color:#fff;display:flex;flex-direction:column;justify-content:space-between}
      .print-cover .brandline{font-size:14pt;font-weight:bold;color:#b9d8d1}
      .print-cover .cover-kicker{font-size:9pt;color:#b9d8d1;margin-top:30mm}
      .print-cover h1{font-size:25pt;line-height:1.9;margin:8mm 0}
      .print-cover p{font-size:12pt;line-height:2;color:#edf4f2}
      .print-cover .cover-meta{display:flex;justify-content:space-between;gap:8mm;flex-wrap:wrap;border-top:1px solid #ffffff55;padding-top:7mm;font-size:9pt}
-     .print-image{height:265mm;display:flex;align-items:center;justify-content:center;page-break-after:always;break-after:page}
-     .print-image img{display:block;width:100%;max-height:250mm;object-fit:contain}
+     .print-image{height:257mm;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;page-break-after:always;break-after:page} .print-image h2{font-size:15pt;line-height:1.8;color:#173c4a;border-bottom:1.5pt solid #47785b;padding-bottom:2mm;margin:0 0 2mm} .print-image p{font-size:9pt;line-height:1.8;color:#526a73;margin:0 0 4mm}
+     .print-image img{display:block;width:100%;max-height:218mm;object-fit:contain}
      .doc-body{display:block!important;width:100%!important;padding:0!important;margin:0!important}
      .section{display:block;margin:0 0 7mm;break-inside:auto;page-break-inside:auto}
      .print-start-section-nine,.print-start-section-ten,.print-appendix-start{break-before:page!important;page-break-before:always!important}
@@ -407,7 +409,7 @@ table{width:100%;border-collapse:collapse;margin:12px 0;font-size:10.5px;line-he
    win.document.open();
    win.document.write('<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><title>'+escTitle+'</title><style>'+css+'</style></head><body>');
    if(cover)win.document.write('<section class="print-cover">'+cover.innerHTML+'</section>');
-   if(imagePage){const im=imagePage.querySelector('img');if(im)win.document.write('<section class="print-image"><img src="'+im.src+'" alt="'+(im.alt||'')+'"></section>');}
+   if(imagePage){const im=imagePage.querySelector('img');const heading=imagePage.querySelector('.pharma-image-heading');const description=imagePage.querySelector('.pharma-image-description');if(im)win.document.write('<section class="print-image">'+(heading?'<h2>'+heading.innerHTML+'</h2>':'')+(description?'<p>'+description.innerHTML+'</p>':'')+'<img src="'+im.src+'" alt="'+(im.alt||'')+'"></section>');}
    if(printableBody)win.document.write(printableBody.outerHTML);
    win.document.write('</body></html>');
    win.document.close();
