@@ -406,7 +406,6 @@ table{width:100%;border-collapse:collapse;margin:12px 0;font-size:10.5px;line-he
 
 
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html-docx-js/0.3.1/html-docx.js"></script>
 <script>
 (function(){
  const button=document.getElementById('downloadWordBtn');
@@ -435,6 +434,30 @@ table{width:100%;border-collapse:collapse;margin:12px 0;font-size:10.5px;line-he
    img{max-width:100%;height:auto}
    .footer-doc{border-top:1px solid #d6e2df;margin-top:20px;padding-top:10px}
  `;
+ let libraryPromise=null;
+ function loadWordLibrary(){
+   if(window.htmlDocx&&typeof window.htmlDocx.asBlob==='function')return Promise.resolve(true);
+   if(libraryPromise)return libraryPromise;
+   const sources=[
+     'https://cdn.jsdelivr.net/npm/html-docx-js@0.3.1/dist/html-docx.js',
+     'https://unpkg.com/html-docx-js@0.3.1/dist/html-docx.js',
+     'https://cdnjs.cloudflare.com/ajax/libs/html-docx-js/0.3.1/html-docx.js'
+   ];
+   libraryPromise=(async()=>{
+     for(const src of sources){
+       const loaded=await new Promise(resolve=>{
+         const script=document.createElement('script');
+         script.src=src;script.async=true;
+         script.onload=()=>resolve(!!(window.htmlDocx&&typeof window.htmlDocx.asBlob==='function'));
+         script.onerror=()=>resolve(false);
+         document.head.appendChild(script);
+       });
+       if(loaded)return true;
+     }
+     return false;
+   })();
+   return libraryPromise;
+ }
  async function imageToDataUrl(img){
    if(!img)return null;
    try{
@@ -447,12 +470,11 @@ table{width:100%;border-collapse:collapse;margin:12px 0;font-size:10.5px;line-he
  }
  button.addEventListener('click',async()=>{
    const old=button.innerText;
-   if(!window.htmlDocx||typeof window.htmlDocx.asBlob!=='function'){
-     alert('کتابخانه ساخت Word بارگذاری نشده است. صفحه را با اینترنت فعال تازه‌سازی کنید.');
-     return;
-   }
-   button.disabled=true;button.innerText='در حال ساخت فایل Word…';
+   button.disabled=true;button.innerText='در حال بارگذاری ابزار Word…';
    try{
+     const ready=await loadWordLibrary();
+     if(!ready)throw new Error('Word library could not be loaded from any available CDN');
+     button.innerText='در حال ساخت فایل Word…';
      const doc=document.getElementById('proposal-document');
      if(!doc)throw new Error('proposal document missing');
      const clone=doc.cloneNode(true);
@@ -474,7 +496,7 @@ table{width:100%;border-collapse:collapse;margin:12px 0;font-size:10.5px;line-he
      button.innerText='دریافت Word آماده شد';
    }catch(err){
      console.error('ORBITA DOCX export error:',err);
-     alert('ساخت فایل Word ناموفق بود. لطفاً اتصال اینترنت و بارگذاری کتابخانه را بررسی کنید.');
+     alert('ساخت فایل Word انجام نشد. دسترسی مرورگر به سرویس‌های کتابخانه خارجی ممکن است محدود باشد.');
      button.innerText=old;
    }finally{
      button.disabled=false;
