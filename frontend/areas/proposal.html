@@ -17,7 +17,7 @@ table{width:100%;border-collapse:collapse;margin:12px 0;font-size:10.5px;line-he
 .callout{background:#f5f8f7;border-right:4px solid var(--orb-primary);padding:14px 16px;margin:14px 0;border-radius:6px}.warning{border-right-color:#c18c35;background:#fffaf0}.callout b{font-size:11px}.callout p{margin:5px 0 0;font-size:11px}
 .list{padding-right:18px;margin:8px 0}.list li{font-size:11.5px;line-height:2;margin:4px 0;color:#344b58}
 .kpi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.kpi{padding:12px;border:1px solid #dce8e7;border-radius:8px}.kpi b{font-size:11px;display:block}.kpi span{font-size:10px;color:#60757e;line-height:1.8}
-.footer-doc{border-top:1px solid #dce8e7;padding:15px 0 0;margin-top:30px;color:#71838a;font-size:9px;display:flex;justify-content:space-between;gap:10px}
+.proposal-thanks{text-align:center;font-size:12px;font-weight:bold;color:#173c4a;margin:24px 0 8px;padding:14px 8px;border-top:1px solid #dce8e7;break-inside:avoid}.footer-doc{border-top:1px solid #dce8e7;padding:15px 0 0;margin-top:30px;color:#71838a;font-size:9px;display:flex;justify-content:space-between;gap:10px}
 .contents-list{columns:2;column-gap:35px;padding-right:18px}.contents-list li{font-size:11px;line-height:2.1;break-inside:avoid}
 @media(max-width:850px){.content{padding:12px}.cover{padding:42px 28px;min-height:480px}.cover h1{font-size:27px}.doc-body{padding:28px 22px}.roadmap{grid-template-columns:repeat(2,1fr)}.cards,.numbered{grid-template-columns:1fr}.kpi-grid{grid-template-columns:1fr 1fr}.top{padding:10px 12px}}
 @media print{ @page{size:A4;margin:20mm}html,body{background:white!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}#orbita-sidebar,.top,.no-print{display:none!important}.shell{display:block!important}.main{width:100%!important}.content{max-width:none!important;margin:0!important;padding:0!important}.doc{border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important}.cover{min-height:255mm;page-break-after:always;break-after:page;padding:22mm 18mm 17mm}.doc-body{padding:0!important}.section{margin-bottom:20px}.section h2{break-after:avoid}.mini,.phase,.callout,tr{break-inside:avoid}.roadmap{grid-template-columns:repeat(3,1fr)}.footer-doc{break-inside:avoid}a{color:inherit;text-decoration:none}}
@@ -103,6 +103,8 @@ table{width:100%;border-collapse:collapse;margin:12px 0;font-size:10.5px;line-he
  .mstat,.mpanel,.mpanel.sidepanel{display:inline-block!important;vertical-align:top!important;margin:1mm!important}
  .diagram-svg{max-height:85mm!important}
  .pharma-dashboard-page{height:auto!important;min-height:250mm!important;margin:0!important;padding:8mm!important;border-radius:0!important;overflow:visible!important;break-after:page!important;page-break-after:always!important}
+ .print-start-section-seventeen{break-before:page!important;page-break-before:always!important}
+ .proposal-thanks{text-align:center;font-weight:bold;color:#173c4a;margin:8mm 0 4mm;padding:4mm;border-top:1px solid #d6e2df;break-inside:avoid!important}
  .footer-doc{margin-top:4mm!important;padding-top:2mm!important;font-size:7pt!important;break-inside:avoid!important}
  a{color:inherit!important;text-decoration:none!important}
 }
@@ -310,7 +312,7 @@ table{width:100%;border-collapse:collapse;margin:12px 0;font-size:10.5px;line-he
 </tbody></table>
 <p class="muted">هزینه تجهیزات شبکه، مجوز نرم‌افزارهای ثالث، خدمات سازندگان تجهیزات، تغییرات زیرساخت کارخانه و فعالیت‌های مستقل معتبرسازی باید جداگانه شناسایی و توافق شوند.</p>
 </section>
-<section class="section"><h2>۱۷. جمع‌بندی و درخواست تصمیم</h2>
+<section class="section print-start-section-seventeen"><h2>۱۷. جمع‌بندی و درخواست تصمیم</h2>
 <p class="lead">ORBITA Pharma می‌تواند به‌عنوان لایه‌ای یکپارچه برای مشاهده‌پذیری و تحلیل عملیات، ارتباط میان اطلاعات فنی و مدیریتی را منسجم‌تر کند؛ مشروط بر آنکه استقرار بر اساس نیاز واقعی، کیفیت داده، امنیت صنعتی و حاکمیت اطلاعات طراحی شود.</p>
 <p>پیشنهاد این سند، آغاز با یک مرحله شناخت و امکان‌سنجی رسمی است. در این مرحله محدوده پایلوت، منابع داده، معماری، الزامات امنیت و کیفیت، معیارهای پذیرش، برنامه زمانی و برآورد مالی تدوین و برای تصویب ارائه می‌شود.</p>
 <div class="callout"><b>تصمیم‌های مورد درخواست</b><p>۱) معرفی حامی و نمایندگان واحدهای کلیدی؛ ۲) موافقت با برگزاری جلسات شناخت؛ ۳) انتخاب حوزه پایلوت؛ ۴) اجازه بررسی مستندات و رابط‌های فقط‌خواندنی؛ ۵) تعیین نمایندگان IT/OT، امنیت و کیفیت برای بررسی معماری و کاربرد موردنظر.</p></div>
@@ -330,6 +332,7 @@ table{width:100%;border-collapse:collapse;margin:12px 0;font-size:10.5px;line-he
 <tr><td>KPI / OEE</td><td>شاخص کلیدی عملکرد / اثربخشی کلی تجهیزات</td></tr>
 </tbody></table>
 </section>
+<div class="proposal-thanks">از توجه و زمانی که برای بررسی این پیشنهاد اختصاص می‌دهید، سپاسگزاریم.</div>
 
 <div class="footer-doc"><span>ORBITA PHARMA · پروپوزال جامع</span><span>سند پیشنهادی قابل سفارشی‌سازی · نسخه ۱.۰</span></div>
 </div></article></div>
@@ -373,7 +376,7 @@ table{width:100%;border-collapse:collapse;margin:12px 0;font-size:10.5px;line-he
      .print-image img{display:block;width:100%;max-height:218mm;object-fit:contain}
      .doc-body{display:block!important;width:100%!important;padding:0!important;margin:0!important}
      .section{display:block;margin:0 0 7mm;break-inside:auto;page-break-inside:auto}
-     .print-start-section-nine,.print-start-section-ten,.print-appendix-start{break-before:page!important;page-break-before:always!important}
+     .print-start-section-nine,.print-start-section-ten,.print-start-section-seventeen,.print-appendix-start{break-before:page!important;page-break-before:always!important}
       .footer-doc{display:none!important}
       h2{font-family:'B Titr','B Titr Bold',Tahoma,Arial,sans-serif;font-size:15pt;line-height:1.7;color:#173c4a;border-bottom:1.5pt solid #47785b;padding-bottom:2mm;margin:0 0 3mm;break-after:avoid-page;page-break-after:avoid}
      h3{font-family:'B Titr','B Titr Bold',Tahoma,Arial,sans-serif;font-size:11pt;color:#173c4a;margin:5mm 0 2mm;break-after:avoid-page}
@@ -400,7 +403,7 @@ table{width:100%;border-collapse:collapse;margin:12px 0;font-size:10.5px;line-he
      .manager-body{display:block}
      .mstat,.mpanel{display:inline-block;vertical-align:top;width:30%;margin:1mm}
      .mpanel{width:62%}
-     .footer-doc{margin-top:5mm;padding-top:2mm;border-top:1px solid #d6e2df;font-size:8pt}
+     .proposal-thanks{text-align:center;font-weight:bold;color:#173c4a;margin:8mm 0 4mm;padding:4mm;border-top:1px solid #d6e2df;break-inside:avoid}.footer-doc{margin-top:5mm;padding-top:2mm;border-top:1px solid #d6e2df;font-size:8pt}
      img{max-width:100%;height:auto}
      .tagline{font-size:8pt;color:#47785b}
      *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -439,7 +442,7 @@ table{width:100%;border-collapse:collapse;margin:12px 0;font-size:10.5px;line-he
    .pharma-image-page{page-break-after:always;text-align:center;padding:20px}
    .pharma-image-page img{max-width:100%;max-height:900px}
    .doc-body{padding:10px}
-   .section{margin-bottom:28px}
+   .section{margin-bottom:28px}.print-start-section-seventeen{page-break-before:always;break-before:page}
    .cards,.numbered,.kpi-grid{display:block}
    .mini,.kpi,.phase,.callout{border:1px solid #d6e2df;padding:10px;margin:8px 0}
    .callout{background:#f5f8f7;border-right:4px solid #47785b}
