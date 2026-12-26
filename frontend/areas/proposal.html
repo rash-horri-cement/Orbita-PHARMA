@@ -343,6 +343,17 @@ table{width:100%;border-collapse:collapse;margin:12px 0;font-size:10.5px;line-he
    const cover=doc.querySelector('.cover');
    const imagePage=doc.querySelector('.pharma-image-page');
    const body=doc.querySelector('.doc-body');
+   const printableBody=body?body.cloneNode(true):null;
+   if(printableBody){
+     printableBody.querySelectorAll('.section').forEach(section=>{
+       const heading=section.querySelector('h2');
+       const title=heading?heading.innerText.trim():'';
+       if(title.startsWith('۹.')||title.startsWith('9.'))section.classList.add('print-start-section-nine');
+       if(title.startsWith('۱۰.')||title.startsWith('10.'))section.classList.add('print-start-section-ten');
+       if(title.startsWith('پیوست'))section.classList.add('print-appendix-start');
+     });
+     printableBody.querySelectorAll('.footer-doc').forEach(el=>el.remove());
+   }
    const win=window.open('','_blank');
    if(!win){alert('پنجره چاپ مسدود شده است؛ اجازه بازشدن پنجره جدید را در مرورگر فعال کنید.');return;}
    const css=`
@@ -360,7 +371,9 @@ table{width:100%;border-collapse:collapse;margin:12px 0;font-size:10.5px;line-he
      .print-image img{display:block;width:100%;max-height:250mm;object-fit:contain}
      .doc-body{display:block!important;width:100%!important;padding:0!important;margin:0!important}
      .section{display:block;margin:0 0 7mm;break-inside:auto;page-break-inside:auto}
-     h2{font-size:15pt;line-height:1.7;color:#173c4a;border-bottom:1.5pt solid #47785b;padding-bottom:2mm;margin:0 0 3mm;break-after:avoid-page;page-break-after:avoid}
+     .print-start-section-nine,.print-start-section-ten,.print-appendix-start{break-before:page!important;page-break-before:always!important}
+      .footer-doc{display:none!important}
+      h2{font-size:15pt;line-height:1.7;color:#173c4a;border-bottom:1.5pt solid #47785b;padding-bottom:2mm;margin:0 0 3mm;break-after:avoid-page;page-break-after:avoid}
      h3{font-size:11pt;color:#173c4a;margin:5mm 0 2mm;break-after:avoid-page}
      p{font-size:9.5pt;line-height:1.9;margin:2mm 0;orphans:3;widows:3}
      .lead{font-size:10.5pt;font-weight:normal}
@@ -395,7 +408,7 @@ table{width:100%;border-collapse:collapse;margin:12px 0;font-size:10.5px;line-he
    win.document.write('<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><title>'+escTitle+'</title><style>'+css+'</style></head><body>');
    if(cover)win.document.write('<section class="print-cover">'+cover.innerHTML+'</section>');
    if(imagePage){const im=imagePage.querySelector('img');if(im)win.document.write('<section class="print-image"><img src="'+im.src+'" alt="'+(im.alt||'')+'"></section>');}
-   if(body)win.document.write(body.outerHTML);
+   if(printableBody)win.document.write(printableBody.outerHTML);
    win.document.write('</body></html>');
    win.document.close();
    const imgs=[...win.document.images];
